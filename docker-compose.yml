@@ -1,0 +1,17 @@
+services:
+  web:
+    image: fincera:latest
+    restart: unless-stopped
+    env_file: .env
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile.docker:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - web

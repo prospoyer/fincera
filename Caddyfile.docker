@@ -1,0 +1,12 @@
+# Docker Compose on EC2 — Caddy on :80 → app on :3000
+# Access: http://<EC2_PUBLIC_IP>
+
+:80 {
+	encode gzip zstd
+	reverse_proxy web:3000
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

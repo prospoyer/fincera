@@ -1,0 +1,36 @@
+# dependencies
+node_modules
+npm-debug.log*
+
+# build
+.next
+out
+build
+
+# git & local
+.git
+.gitignore
+.ec2-instance.json
+*.pem
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# agent / IDE tooling
+.agents
+.claude
+.cursor
+.impeccable
+
+# docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# misc
+README.md
+DESIGN.md
+PRODUCT.md
+scripts/ec2-provision.sh
