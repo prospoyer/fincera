@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
-# Deploy Fincera to EC2 via git (only tracked files)
+# Deploy Fincera to EC2 — only git-tracked files (git archive)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 STATE_FILE="$ROOT/.ec2-instance.json"
-REPO_URL="${DEPLOY_REPO_URL:-https://github.com/prospoyer/fincera.git}"
-BRANCH="${DEPLOY_BRANCH:-main}"
 
 if [[ ! -f "$STATE_FILE" ]]; then
   echo "Run ./scripts/ec2-provision.sh first"
@@ -18,50 +16,37 @@ KEY_PATH=$(python3 -c "import json; print(json.load(open('$STATE_FILE'))['keyPat
 SSH="ssh -i $KEY_PATH -o StrictHostKeyChecking=no ec2-user@$PUBLIC_IP"
 SCP="scp -i $KEY_PATH -o StrictHostKeyChecking=no"
 
-echo "→ Ensuring local branch is committed..."
 if ! git diff --quiet || ! git diff --cached --quiet; then
-  echo "⚠ Uncommitted changes — commit before deploy or set SKIP_GIT_CHECK=1"
-  [[ "${SKIP_GIT_CHECK:-}" == "1" ]] || exit 1
+  echo "⚠ Commit all changes before deploy."
+  exit 1
 fi
 
-echo "→ Pushing to origin/$BRANCH..."
-git push -u origin "$BRANCH"
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+echo "→ Deploying branch $BRANCH ($(git rev-parse --short HEAD)) via git archive..."
 
-echo "→ Waiting for SSH..."
 for _ in $(seq 1 20); do
   $SSH "echo ok" &>/dev/null && break
   sleep 5
 done
 
-echo "→ Syncing repo on EC2 (git only)..."
-$SSH bash -s <<REMOTE
-set -euo pipefail
-REPO_URL='$REPO_URL'
-BRANCH='$BRANCH'
-if [[ ! -d /opt/fincera/.git ]]; then
-  sudo rm -rf /opt/fincera/*
-  git clone --branch "\$BRANCH" --depth 1 "\$REPO_URL" /opt/fincera
-else
-  cd /opt/fincera
-  git fetch origin "\$BRANCH"
-  git reset --hard "origin/\$BRANCH"
-  git clean -fdx -e node_modules -e .next -e .env
-fi
-chown -R ec2-user:ec2-user /opt/fincera
-REMOTE
+$SSH "mkdir -p /opt/fincera && rm -rf /opt/fincera/* /opt/fincera/.[!.]* 2>/dev/null || true"
 
-echo "→ Uploading production .env (strips AWS keys)..."
+git archive HEAD | $SSH "tar -x -C /opt/fincera"
+$SSH "sudo chown -R ec2-user:ec2-user /opt/fincera"
+
+echo "→ Uploading production .env (AWS keys stripped)..."
+ENV_FILE=/tmp/fincera.env.production
 if [[ -f .env ]]; then
-  grep -v '^AWS_' .env | grep -v '^#' > /tmp/fincera.env.production
-  $SCP /tmp/fincera.env.production "ec2-user@$PUBLIC_IP:/opt/fincera/.env"
-  rm -f /tmp/fincera.env.production
+  grep -v '^AWS_' .env | grep -v '^#' > "$ENV_FILE" || true
 elif [[ -f .env.local ]]; then
-  grep -v '^AWS_' .env.local | grep -v '^#' > /tmp/fincera.env.production
-  $SCP /tmp/fincera.env.production "ec2-user@$PUBLIC_IP:/opt/fincera/.env"
-  rm -f /tmp/fincera.env.production
+  grep -v '^AWS_' .env.local | grep -v '^#' > "$ENV_FILE" || true
+else
+  cp .env.example "$ENV_FILE"
 fi
+$SCP "$ENV_FILE" "ec2-user@$PUBLIC_IP:/opt/fincera/.env"
+rm -f "$ENV_FILE"
 
-echo "→ Build and restart..."
+echo "→ Build and restart on EC2..."
 $SSH bash -s <<'REMOTE'
 set -euo pipefail
 cd /opt/fincera
@@ -70,12 +55,12 @@ npm ci --include=dev
 npm run build
 sudo systemctl restart fincera
 sudo systemctl restart caddy-fincera
-sleep 2
-curl -sf -o /dev/null -w "Next.js: %{http_code}\n" http://127.0.0.1:3000 || true
-curl -sf -o /dev/null -w "Caddy:   %{http_code}\n" http://127.0.0.1:80 || true
+sleep 3
+curl -sf -o /dev/null -w "Next.js: %{http_code}\n" http://127.0.0.1:3000
+curl -sf -o /dev/null -w "Caddy:   %{http_code}\n" http://127.0.0.1:80
 REMOTE
 
 echo ""
-echo "✓ Deployed from git"
+echo "✓ Deployed (git archive — tracked files only)"
 echo "  Site: http://$PUBLIC_IP"
 echo "  SSH:  ssh -i $KEY_PATH ec2-user@$PUBLIC_IP"
