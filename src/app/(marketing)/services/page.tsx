@@ -1,80 +1,73 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  BookOpen,
-  LineChart,
-  TrendingUp,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { services } from "@/lib/site-config";
-import { SectionLabel } from "@/components/marketing/section-label";
+import { serviceIconMap } from "@/lib/service-icons";
+import { PageIntro } from "@/components/marketing/page-intro";
 import { CtaSection } from "@/components/marketing/cta-section";
+import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Bookkeeping, accounts payable, accounts receivable, payroll, and fractional CFO services for growing businesses.",
-};
-
-const iconMap: Record<string, LucideIcon> = {
-  BookOpen,
-  ArrowUpRight,
-  TrendingUp,
-  LineChart,
-  Users,
+    "Bookkeeping, AP/AR, payroll, tax preparation, business tax advisory, and fractional CFO services for growing businesses.",
+  openGraph: {
+    title: "Services",
+    description:
+      "Bookkeeping, AP/AR, payroll, tax preparation, business tax advisory, and fractional CFO services for growing businesses.",
+  },
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-border py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="border-b border-border section-pad pb-16 lg:pb-20">
+        <SiteShell>
           <Reveal>
-            <SectionLabel>Services</SectionLabel>
-            <h1 className="mt-4 max-w-4xl font-display text-5xl tracking-tight sm:text-6xl">
-              Everything your back office needs—
-              <span className="headline-gradient italic"> in one partner</span>
+            <PageIntro label="Services" />
+            <h1 className="display-xl mt-4 max-w-5xl font-display">
+              Everything your back office needs in one partner
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-              From daily bookkeeping to board-ready CFO guidance, Fincera
-              combines dedicated accountants with modern automation so you can
-              scale without the spreadsheet chaos.
+            <p className="mt-6 max-w-3xl text-lg text-muted-foreground lg:text-xl">
+              From daily bookkeeping to tax compliance and board-ready CFO
+              guidance, Fincera combines dedicated accountants with modern
+              automation so you can scale without spreadsheet chaos.
             </p>
           </Reveal>
-        </div>
+        </SiteShell>
       </section>
 
-      <section className="py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="space-y-6">
+      <section className="section-pad">
+        <SiteShell>
+          <div className="divide-y divide-border border-y border-border">
             {services.map((service, index) => {
-              const Icon = iconMap[service.icon] ?? BookOpen;
-              const isEven = index % 2 === 0;
+              const Icon = serviceIconMap[service.icon] ?? BookOpen;
               return (
-                <Reveal key={service.slug} delay={index * 0.05}>
+                <Reveal key={service.slug} delay={index * 0.04}>
                   <article
-                    className={`grid items-center gap-8 rounded-[2rem] border border-border bg-card/40 p-8 lg:grid-cols-12 lg:p-12 ${
-                      isEven ? "" : "lg:[&>div:first-child]:order-2"
-                    }`}
+                    id={service.slug}
+                    className="scroll-mt-28 grid items-start gap-10 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20"
                   >
                     <div className="lg:col-span-5">
-                      <Icon className="h-8 w-8 text-copper" />
-                      <h2 className="mt-4 font-display text-3xl sm:text-4xl">
+                      <Icon className="h-8 w-8 text-primary" />
+                      <h2 className="mt-5 font-display text-3xl sm:text-4xl lg:text-5xl">
                         {service.title}
                       </h2>
-                      <p className="mt-2 font-mono-stat text-xs uppercase tracking-[0.18em] text-copper">
+                      <p className="mt-3 text-base font-medium text-accent">
                         {service.tagline}
                       </p>
                     </div>
                     <div className="lg:col-span-7">
-                      <p className="text-base leading-relaxed text-muted-foreground">
+                      <p className="text-lg leading-relaxed text-muted-foreground lg:text-xl">
                         {service.description}
                       </p>
-                      <Button asChild variant="link" className="mt-4 px-0 text-copper">
+                      <Button
+                        asChild
+                        variant="link"
+                        className="mt-6 h-auto px-0 text-base text-primary"
+                      >
                         <Link href="/book">
                           Discuss {service.title.toLowerCase()}
                           <ArrowUpRight className="h-4 w-4" />
@@ -86,7 +79,7 @@ export default function ServicesPage() {
               );
             })}
           </div>
-        </div>
+        </SiteShell>
       </section>
 
       <CtaSection />

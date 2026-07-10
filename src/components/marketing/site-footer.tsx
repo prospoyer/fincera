@@ -1,27 +1,69 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { industries, navLinks, services, siteConfig } from "@/lib/site-config";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  YouTubeIcon,
+} from "@/components/icons/social-icons";
+import {
+  industries,
+  footerLinks,
+  legalLinks,
+  navLinks,
+  services,
+  siteConfig,
+} from "@/lib/site-config";
+import { SiteShell } from "@/components/marketing/site-shell";
 import { Separator } from "@/components/ui/separator";
+
+const socialLinks = [
+  { href: siteConfig.social.facebook, label: "Facebook", icon: FacebookIcon },
+  { href: siteConfig.social.instagram, label: "Instagram", icon: InstagramIcon },
+  { href: siteConfig.social.linkedin, label: "LinkedIn", icon: LinkedInIcon },
+  { href: siteConfig.social.youtube, label: "YouTube", icon: YouTubeIcon },
+] as const;
 
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-border bg-ink grain">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
+    <footer className="border-t border-border bg-background">
+      <SiteShell className="py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="font-display text-3xl tracking-tight">
-              Fincera
+            <Link href="/">
+              <Image
+                src="/brand/logo.png"
+                alt="Fincera Accounting"
+                width={180}
+                height={52}
+                className="h-11 w-auto"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {siteConfig.description}
             </p>
+            <div className="mt-6 flex gap-3">
+              {socialLinks.map(({ href, label, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-primary hover:text-accent"
+                >
+                  <Icon className="h-4 w-4 fill-current" />
+                </a>
+              ))}
+            </div>
             <div className="mt-6 space-y-2 text-sm text-muted-foreground">
               <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-copper" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 {siteConfig.address}
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-copper" />
+                <Phone className="h-4 w-4 text-primary" />
                 <a
                   href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
                   className="transition hover:text-foreground"
@@ -30,7 +72,7 @@ export function SiteFooter() {
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-copper" />
+                <Mail className="h-4 w-4 text-primary" />
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="transition hover:text-foreground"
@@ -43,15 +85,13 @@ export function SiteFooter() {
 
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h3 className="font-mono-stat text-[11px] uppercase tracking-[0.2em] text-copper">
-                Services
-              </h3>
+              <h3 className="text-sm font-semibold text-foreground">Services</h3>
               <ul className="mt-4 space-y-2">
                 {services.map((service) => (
                   <li key={service.slug}>
                     <Link
-                      href="/services"
-                      className="text-sm text-muted-foreground transition hover:text-foreground"
+                      href={`/services#${service.slug}`}
+                      className="text-sm text-muted-foreground transition hover:text-accent"
                     >
                       {service.title}
                     </Link>
@@ -61,11 +101,11 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="font-mono-stat text-[11px] uppercase tracking-[0.2em] text-copper">
+              <h3 className="text-sm font-semibold text-foreground">
                 Industries
               </h3>
               <ul className="mt-4 space-y-2">
-                {industries.slice(0, 6).map((industry) => (
+                {industries.slice(0, 8).map((industry) => (
                   <li key={industry}>
                     <span className="text-sm text-muted-foreground">
                       {industry}
@@ -73,21 +113,46 @@ export function SiteFooter() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-sm text-muted-foreground">
+                {siteConfig.hoursDetail.weekdays}
+                <br />
+                {siteConfig.hoursDetail.thursday}
+                <br />
+                {siteConfig.hoursDetail.weekend}
+              </p>
             </div>
 
             <div>
-              <h3 className="font-mono-stat text-[11px] uppercase tracking-[0.2em] text-copper">
-                Company
-              </h3>
+              <h3 className="text-sm font-semibold text-foreground">Company</h3>
               <ul className="mt-4 space-y-2">
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
+                      className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-accent"
                     >
                       {link.label}
-                      <ArrowUpRight className="h-3 w-3 opacity-0 transition group-hover:opacity-100" />
+                      <ArrowUpRight className="h-3 w-3" />
+                    </Link>
+                  </li>
+                ))}
+                {footerLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition hover:text-accent"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+                {legalLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition hover:text-accent"
+                    >
+                      {link.label}
                     </Link>
                   </li>
                 ))}
@@ -99,15 +164,10 @@ export function SiteFooter() {
         <Separator className="my-10 bg-border" />
 
         <div className="flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.legalName}. All rights
-            reserved.
-          </p>
-          <p className="font-mono-stat text-xs uppercase tracking-[0.16em]">
-            Mon–Fri · 8am–6pm ET
-          </p>
+          <p>© 2026 {siteConfig.legalName}. All rights reserved.</p>
+          <p>{siteConfig.hours}</p>
         </div>
-      </div>
+      </SiteShell>
     </footer>
   );
 }

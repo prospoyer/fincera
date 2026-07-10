@@ -10,6 +10,16 @@ Modern marketing website for [Fincera Accounting Services](https://finceraaccoun
 - **Framer Motion** (client-side scroll reveals)
 - **Zod** + **React Hook Form** (contact form on `/book`)
 
+## Design system
+
+This project uses [Impeccable](https://impeccable.style) for design vocabulary and anti-slop detection.
+
+- `PRODUCT.md` — brand register, users, anti-references
+- `DESIGN.md` — tokens, typography, motion rules
+- `npx impeccable detect src/` — run before commits (44 deterministic rules)
+
+Impeccable skill installed in `.cursor/skills/impeccable`. Use `/impeccable live` for in-browser variant iteration.
+
 ## Getting started
 
 ```bash
@@ -51,16 +61,21 @@ src/
 - `/` — Homepage
 - `/services` — Service offerings
 - `/pricing` — Pricing tiers
-- `/about` — Team & company story
-- `/book` — Consultation request form
+- `/about` — Founder & company story
+- `/reviews` — Verified Google reviews
+- `/faq` — Frequently asked questions
+- `/book` — Consultation request + Calendly
 
-## Deployment
+## Deployment (Caddy)
 
-Configured for static export compatibility. EC2 deployment can use `npm run build && npm run start` behind nginx, or `output: 'export'` for pure static hosting.
+```bash
+npm run build
+npm start          # listens on :3000
 
-## Roadmap
+# In another terminal (or use scripts/deploy.sh on the server):
+caddy run --config Caddyfile
+```
 
-- [ ] Calendly embed on `/book`
-- [ ] `/tools` hub with calculators (burn rate, cash flow)
-- [ ] MDX insights/blog migration
-- [ ] CMS integration (Sanity/Payload)
+`Caddyfile` proxies `finceraaccounting.com` → `localhost:3000` with automatic HTTPS.
+
+Set `RESEND_API_KEY` in `.env.local` before production contact form email goes live.

@@ -1,106 +1,142 @@
 import type { Metadata } from "next";
-import { Calendar, Clock, Phone } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
-import { SectionLabel } from "@/components/marketing/section-label";
+import Link from "next/link";
+import { Calendar, Clock, Mail, MapPin, Phone, Shield } from "lucide-react";
+import { contactPage, siteConfig } from "@/lib/site-config";
+import { PageIntro } from "@/components/marketing/page-intro";
 import { ContactForm } from "@/components/forms/contact-form";
+import { CalendlyEmbed } from "@/components/marketing/calendly-embed";
+import { CtaSection } from "@/components/marketing/cta-section";
+import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
-  title: "Book a Call",
+  title: "Contact",
   description:
-    "Schedule a free consultation with a Fincera CPA. We'll assess your books, software, and goals with no obligation.",
+    "Schedule a free 30-minute discovery call with a Fincera CPA in New York. Book online, call (646) 347-4827, or email info@finceraaccounting.com.",
+  openGraph: {
+    title: "Contact",
+    description:
+      "Schedule a free consultation with a Fincera CPA. Book online or reach us at info@finceraaccounting.com.",
+  },
 };
-
-const highlights = [
-  {
-    icon: Calendar,
-    title: "Free 30-minute consultation",
-    body: "A CPA-led discovery call to understand your business, stack, and timeline.",
-  },
-  {
-    icon: Clock,
-    title: "Response within 24 hours",
-    body: "Prefer async? Submit the form and we'll reach out by the next business day.",
-  },
-  {
-    icon: Phone,
-    title: "Or call us directly",
-    body: siteConfig.phone,
-  },
-] as const;
 
 export default function BookPage() {
   return (
     <>
-      <section className="border-b border-border py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="border-b border-border section-pad pb-16 lg:pb-20">
+        <SiteShell>
           <Reveal>
-            <SectionLabel>Book a call</SectionLabel>
-            <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-tight sm:text-6xl">
-              Start with a conversation—
-              <span className="headline-gradient italic"> not a contract</span>
+            <PageIntro label={contactPage.eyebrow} />
+            <h1 className="display-xl mt-4 max-w-5xl font-display">
+              {contactPage.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-              Tell us where you are today. We&apos;ll map what great looks like
-              for your books, compliance, and growth plans.
+            <p className="mt-6 max-w-3xl text-lg text-muted-foreground lg:text-xl">
+              {contactPage.subtitle}
             </p>
           </Reveal>
-        </div>
+        </SiteShell>
       </section>
 
-      <section className="py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-          <div className="lg:col-span-5">
-            <Reveal>
-              <div className="space-y-6">
-                {highlights.map((item) => (
-                  <article
-                    key={item.title}
-                    className="rounded-2xl border border-border bg-card/40 p-6"
-                  >
-                    <item.icon className="h-5 w-5 text-copper" />
-                    <h2 className="mt-3 font-display text-xl">{item.title}</h2>
+      <section className="section-pad">
+        <SiteShell>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <div className="rounded-2xl border border-border bg-card/30 p-8">
+                  <h2 className="font-display text-2xl">
+                    {contactPage.reachTitle}
+                  </h2>
+                  <ul className="mt-6 space-y-4 text-base text-muted-foreground">
+                    <li className="flex items-start gap-3">
+                      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                      {siteConfig.address}
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <Phone className="h-5 w-5 text-primary" />
+                      <a
+                        href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
+                        className="transition hover:text-foreground"
+                      >
+                        {siteConfig.phone}
+                      </a>
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <Mail className="h-5 w-5 text-primary" />
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="transition hover:text-foreground"
+                      >
+                        {siteConfig.email}
+                      </a>
+                    </li>
+                  </ul>
+                  <p className="mt-6 text-sm text-muted-foreground">
+                    {siteConfig.hoursDetail.weekdays}
+                    <br />
+                    {siteConfig.hoursDetail.weekend}
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-4">
+                  <article className="rounded-2xl border border-border bg-card/30 p-6">
+                    <Calendar className="h-5 w-5 text-primary" />
+                    <h3 className="mt-3 font-display text-lg">Discovery call</h3>
                     <p className="mt-2 text-sm text-muted-foreground">
-                      {item.body}
+                      {contactPage.calendlyNote}
                     </p>
                   </article>
-                ))}
-              </div>
-
-              <div className="mt-8 rounded-3xl border border-dashed border-copper/30 bg-copper/5 p-6">
-                <p className="font-mono-stat text-[11px] uppercase tracking-[0.2em] text-copper">
-                  Calendly integration
-                </p>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Embed your Calendly scheduler here in phase 2. For now, use the
-                  form or call{" "}
-                  <a
-                    href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                    className="text-foreground underline-offset-4 hover:underline"
-                  >
-                    {siteConfig.phone}
-                  </a>
-                  .
-                </p>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-7">
-            <Reveal delay={0.1}>
-              <div className="rounded-[2rem] border border-border bg-card/50 p-8 lg:p-10">
-                <h2 className="font-display text-2xl">Request a consultation</h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  All fields marked required help us prepare for your call.
-                </p>
-                <div className="mt-8">
-                  <ContactForm />
+                  <article className="rounded-2xl border border-border bg-card/30 p-6">
+                    <Clock className="h-5 w-5 text-primary" />
+                    <h3 className="mt-3 font-display text-lg">Fast response</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      If you reach out directly, we aim to call you back within
+                      15 minutes during business hours.
+                    </p>
+                  </article>
+                  <article className="rounded-2xl border border-border bg-card/30 p-6">
+                    <Shield className="h-5 w-5 text-primary" />
+                    <h3 className="mt-3 font-display text-lg">
+                      {contactPage.techTitle}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {contactPage.techBody}
+                    </p>
+                  </article>
                 </div>
-              </div>
-            </Reveal>
+
+                <div className="mt-8">
+                  <CalendlyEmbed url={siteConfig.calendlyUrl} />
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-7" id="contact-form">
+              <Reveal delay={0.1}>
+                <div className="rounded-2xl border border-border bg-card/40 p-8 lg:p-12">
+                  <h2 className="font-display text-3xl">
+                    Or send us a message
+                  </h2>
+                  <p className="mt-3 text-base text-muted-foreground">
+                    Prefer email? We&apos;ll respond within 24 hours at{" "}
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="text-foreground underline-offset-4 hover:underline"
+                    >
+                      {siteConfig.email}
+                    </a>
+                    .
+                  </p>
+                  <div className="mt-10">
+                    <ContactForm />
+                  </div>
+                </div>
+              </Reveal>
+            </div>
           </div>
-        </div>
+        </SiteShell>
       </section>
+
+      <CtaSection />
     </>
   );
 }

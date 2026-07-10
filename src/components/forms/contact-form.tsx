@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import { submitContactForm } from "@/app/actions/contact";
+import { serviceOptions } from "@/lib/site-config";
 import {
   contactFormSchema,
   type ContactFormValues,
@@ -11,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
   FormControl,
@@ -19,16 +23,14 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-
-const serviceOptions = [
-  { value: "bookkeeping", label: "Bookkeeping" },
-  { value: "accounts-payable", label: "Accounts Payable" },
-  { value: "accounts-receivable", label: "Accounts Receivable" },
-  { value: "fractional-cfo", label: "Fractional CFO" },
-  { value: "payroll", label: "Payroll" },
-  { value: "not-sure", label: "Not sure yet" },
-] as const;
 
 type ContactFormProps = {
   className?: string;
@@ -36,6 +38,8 @@ type ContactFormProps = {
 
 export function ContactForm({ className }: ContactFormProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -45,24 +49,31 @@ export function ContactForm({ className }: ContactFormProps) {
       phone: "",
       service: "not-sure",
       message: "",
+      consent: false,
     },
   });
 
   async function onSubmit(values: ContactFormValues) {
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    console.info("Contact form submission", values);
-    setSubmitted(true);
+    setServerError(null);
+    const result = await submitContactForm(values);
+    if (result.ok) {
+      setSubmitted(true);
+      return;
+    }
+    setServerError(result.error ?? "Something went wrong. Please try again.");
   }
 
   if (submitted) {
     return (
       <div
+        role="status"
+        aria-live="polite"
         className={cn(
-          "flex flex-col items-center justify-center rounded-3xl border border-copper/20 bg-copper/5 px-8 py-16 text-center",
+          "flex flex-col items-center justify-center rounded-2xl border border-primary/20 bg-primary/5 px-8 py-16 text-center",
           className
         )}
       >
-        <CheckCircle2 className="h-12 w-12 text-copper" aria-hidden />
+        <CheckCircle2 className="h-12 w-12 text-primary" aria-hidden />
         <h3 className="mt-4 font-display text-2xl">We&apos;ll be in touch</h3>
         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
           Thanks for reaching out. A member of our team will respond within 24
@@ -75,6 +86,7 @@ export function ContactForm({ className }: ContactFormProps) {
   return (
     <Form {...form}>
       <form
+        id="contact-form"
         onSubmit={form.handleSubmit(onSubmit)}
         className={cn("space-y-5", className)}
         noValidate
@@ -165,18 +177,20 @@ export function ContactForm({ className }: ContactFormProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel>What do you need help with?</FormLabel>
-              <FormControl>
-                <select
-                  className="flex h-10 w-full rounded-xl border border-border bg-background/60 px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                  {...field}
-                >
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger className="w-full rounded-xl border-border bg-background/60">
+                    <SelectValue placeholder="Select a service" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
                   {serviceOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <SelectItem key={option.value} value={option.value}>
                       {option.label}
-                    </option>
+                    </SelectItem>
                   ))}
-                </select>
-              </FormControl>
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}
@@ -201,11 +215,47 @@ export function ContactForm({ className }: ContactFormProps) {
           )}
         />
 
+        <FormField
+          control={form.control}
+          name="consent"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start gap-3 space-y-0">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={(checked) =>
+                    field.onChange(checked === true)
+                  }
+                />
+              </FormControl>
+              <div className="space-y-1 leading-none">
+                <FormLabel className="text-sm font-normal text-muted-foreground">
+                  I agree to the{" "}
+                  <Link
+                    href="/privacy"
+                    className="text-foreground underline-offset-4 hover:underline"
+                  >
+                    Privacy Policy
+                  </Link>{" "}
+                  and consent to Fincera contacting me about my inquiry.
+                </FormLabel>
+                <FormMessage />
+              </div>
+            </FormItem>
+          )}
+        />
+
+        {serverError ? (
+          <p role="alert" className="text-sm text-destructive">
+            {serverError}
+          </p>
+        ) : null}
+
         <Button
           type="submit"
           size="lg"
           disabled={form.formState.isSubmitting}
-          className="glow-copper w-full rounded-full sm:w-auto"
+          className="glow-brand w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto"
         >
           {form.formState.isSubmitting ? (
             <>

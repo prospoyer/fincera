@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { pricingTiers } from "@/lib/site-config";
-import { SectionLabel } from "@/components/marketing/section-label";
+import { PageIntro } from "@/components/marketing/page-intro";
 import { CtaSection } from "@/components/marketing/cta-section";
+import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,65 +14,66 @@ export const metadata: Metadata = {
   title: "Pricing",
   description:
     "Transparent accounting and bookkeeping pricing with no hidden fees. Plans for essentials, growth, and executive CFO support.",
+  openGraph: {
+    title: "Pricing",
+    description:
+      "Transparent accounting and bookkeeping pricing with no hidden fees. Plans for essentials, growth, and executive CFO support.",
+  },
 };
 
 export default function PricingPage() {
   return (
     <>
-      <section className="border-b border-border py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="border-b border-border section-pad pb-16 lg:pb-20">
+        <SiteShell>
           <Reveal>
-            <SectionLabel>Pricing</SectionLabel>
-            <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-tight sm:text-6xl">
-              Transparent pricing.
-              <span className="block text-muted-foreground">No surprises.</span>
+            <PageIntro label="Pricing" />
+            <h1 className="display-xl mt-4 max-w-5xl font-display">
+              Transparent pricing. No surprises.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-              Flat-rate plans built around your transaction volume and complexity.
-              Every engagement starts with a free consultation to scope the right
-              fit.
+            <p className="mt-6 max-w-3xl text-lg text-muted-foreground lg:text-xl">
+              Flat-rate plans built around your transaction volume and
+              complexity. Every engagement starts with a free consultation.
             </p>
           </Reveal>
-        </div>
+        </SiteShell>
       </section>
 
-      <section className="py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-3">
+      <section className="section-pad">
+        <SiteShell>
+          <div className="grid gap-8 lg:grid-cols-3 lg:gap-10">
             {pricingTiers.map((tier, index) => (
               <Reveal key={tier.name} delay={index * 0.08}>
                 <article
                   className={cn(
-                    "relative flex h-full flex-col rounded-[2rem] border p-8 lg:p-10",
+                    "relative flex h-full flex-col rounded-2xl border p-8 lg:p-10 xl:p-12",
                     tier.highlighted
-                      ? "border-copper/40 bg-copper/5 glow-copper"
-                      : "border-border bg-card/40"
+                      ? "border-accent/40 bg-accent/8 glow-brand"
+                      : "border-border bg-card/30"
                   )}
                 >
                   {tier.highlighted && (
-                    <Badge className="absolute -top-3 left-8 rounded-full bg-copper text-copper-foreground">
+                    <Badge className="absolute -top-3 left-8 rounded-full bg-accent text-accent-foreground">
                       Most popular
                     </Badge>
                   )}
-                  <h2 className="font-display text-2xl">{tier.name}</h2>
-                  <div className="mt-4 flex items-baseline gap-1">
-                    <span className="font-mono-stat text-4xl text-foreground">
-                      {tier.price}
-                    </span>
-                    <span className="text-sm text-muted-foreground">
+                  <h2 className="font-display text-3xl">{tier.name}</h2>
+                  <div className="mt-5 flex items-baseline gap-1">
+                    <span className="font-mono-stat text-5xl">{tier.price}</span>
+                    <span className="text-base text-muted-foreground">
                       {tier.period}
                     </span>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-5 text-base leading-relaxed text-muted-foreground">
                     {tier.description}
                   </p>
-                  <ul className="mt-8 flex-1 space-y-3">
+                  <ul className="mt-8 flex-1 space-y-4">
                     {tier.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-3 text-sm text-foreground/90"
+                        className="flex items-start gap-3 text-base"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-copper" />
+                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                         {feature}
                       </li>
                     ))}
@@ -79,10 +81,12 @@ export default function PricingPage() {
                   <Button
                     asChild
                     className={cn(
-                      "mt-8 rounded-full",
-                      tier.highlighted && "glow-copper"
+                      "mt-10 h-12 rounded-full lg:h-14",
+                      tier.highlighted &&
+                        "glow-brand bg-accent text-accent-foreground hover:bg-accent/90"
                     )}
                     variant={tier.highlighted ? "default" : "outline"}
+                    size="lg"
                   >
                     <Link href="/book">Get started</Link>
                   </Button>
@@ -92,13 +96,13 @@ export default function PricingPage() {
           </div>
 
           <Reveal>
-            <p className="mx-auto mt-12 max-w-2xl text-center text-sm text-muted-foreground">
+            <p className="mt-14 max-w-3xl text-base text-muted-foreground lg:text-lg">
               Need catch-up bookkeeping or a custom scope? We offer project-based
               cleanup and industry-specific packages—ask during your free
               consultation.
             </p>
           </Reveal>
-        </div>
+        </SiteShell>
       </section>
 
       <CtaSection />

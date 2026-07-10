@@ -1,151 +1,122 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { stats } from "@/lib/site-config";
+import { SiteShell } from "@/components/marketing/site-shell";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+
+const heroBullets = [
+  "Big-4 supervised quality control",
+  "Industry-specific chart of accounts",
+  "Response in under 24 hours",
+] as const;
 
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute inset-0 grid-finance opacity-40" aria-hidden />
-      <div
-        className="absolute -right-32 top-20 h-[28rem] w-[28rem] rounded-full bg-copper/10 blur-3xl"
-        aria-hidden
-      />
-      <div
-        className="absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-sage/10 blur-3xl"
-        aria-hidden
-      />
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero.jpg"
+          alt="Modern office workspace with glass walls and natural light"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1920px"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-background/55 sm:via-background/80 lg:bg-gradient-to-r lg:from-background lg:from-20% lg:via-background/88 lg:to-background/35"
+          aria-hidden
+        />
+      </div>
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-16 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-32 lg:pt-24">
-        <div className="lg:col-span-7">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <Badge
-              variant="outline"
-              className="mb-6 rounded-full border-copper/30 bg-copper/10 px-4 py-1.5 text-copper"
-            >
-              Big-4 expertise · NYC · Dedicated accountants
-            </Badge>
-          </motion.div>
-
-          <motion.h1
-            className="font-display text-balance text-5xl leading-[0.95] tracking-tight sm:text-6xl lg:text-[4.5rem]"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            If you&apos;re buried in{" "}
-            <span className="headline-gradient italic">bookkeeping</span>, who&apos;s
-            leading the company?
-          </motion.h1>
-
-          <motion.p
-            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-          >
-            We manage your books, AP, AR, payroll, and strategic finance—so you
-            get real-time clarity and a dedicated expert in your corner, not a
-            shared inbox.
-          </motion.p>
-
-          <motion.div
-            className="mt-10 flex flex-wrap items-center gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-          >
-            <Button asChild size="lg" className="glow-copper rounded-full px-7">
-              <Link href="/book">
-                Book Free Consultation
-                <ArrowUpRight className="ml-1 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="rounded-full border-border bg-secondary/40"
-            >
-              <Link href="/services">Explore Services</Link>
-            </Button>
-          </motion.div>
-        </div>
-
-        <motion.aside
-          className="relative lg:col-span-5 lg:pt-8"
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="diagonal-accent relative overflow-hidden rounded-3xl border border-border bg-card/80 p-6 backdrop-blur-sm grain lg:p-8">
-            <p className="font-mono-stat text-[11px] uppercase tracking-[0.2em] text-copper">
-              Live financial snapshot
+      <SiteShell className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-end pb-6 pt-24 sm:min-h-[calc(100svh-4.5rem)] sm:pb-8 sm:pt-28 lg:min-h-screen lg:pb-0 lg:pt-32">
+        <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="w-full min-w-0 lg:col-span-8 xl:col-span-7">
+            <p className="motion-safe-fade-up mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:mb-6 sm:text-sm sm:tracking-[0.2em]">
+              Big-4 expertise · New York · Dedicated accountants
             </p>
-            <div className="mt-6 space-y-5">
-              <div className="flex items-end justify-between border-b border-border pb-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Cash position</p>
-                  <p className="font-mono-stat mt-1 text-3xl text-foreground">
-                    $284,920
-                  </p>
-                </div>
-                <span className="rounded-full bg-sage/15 px-2.5 py-1 font-mono-stat text-xs text-sage">
-                  +12.4%
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl border border-border bg-background/50 p-4">
-                  <p className="text-xs text-muted-foreground">AP due (7d)</p>
-                  <p className="font-mono-stat mt-2 text-xl">$18,240</p>
-                </div>
-                <div className="rounded-2xl border border-border bg-background/50 p-4">
-                  <p className="text-xs text-muted-foreground">AR outstanding</p>
-                  <p className="font-mono-stat mt-2 text-xl">$42,680</p>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-copper/20 bg-copper/5 p-4">
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  &ldquo;Your dedicated accountant closed March books 4 days early
-                  with zero reconciliation exceptions.&rdquo;
-                </p>
-              </div>
+
+            <h1 className="display-xl motion-safe-fade-up font-display [animation-delay:80ms]">
+              We manage your accounting.
+              <span className="block text-muted-foreground">
+                You focus on growth.
+              </span>
+            </h1>
+
+            <p className="motion-safe-fade-up mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground [animation-delay:160ms] sm:mt-8 sm:text-lg lg:max-w-4xl lg:text-2xl lg:leading-relaxed">
+              We simplify accounting for you, turning chaos into clarity so you
+              can scale confidently—with expert-backed solutions and cutting-edge
+              technology.
+            </p>
+
+            <div className="motion-safe-fade-up mt-8 flex w-full flex-col gap-3 [animation-delay:240ms] sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <Button
+                asChild
+                size="lg"
+                className="glow-brand h-12 w-full rounded-full bg-accent text-base text-accent-foreground hover:bg-accent/90 sm:w-auto sm:px-8 lg:h-14 lg:px-10 lg:text-lg"
+              >
+                <Link href="/book">
+                  Book free consultation
+                  <ArrowUpRight className="ml-1 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="h-12 w-full rounded-full border-border/80 bg-background/40 text-base backdrop-blur-sm sm:w-auto sm:px-8 lg:h-14 lg:px-10 lg:text-lg"
+              >
+                <Link href="/services">Explore services</Link>
+              </Button>
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-primary/25 bg-background/60 p-6 backdrop-blur-md lg:hidden">
+              <p className="text-sm font-semibold text-primary">
+                Your dedicated accountant
+              </p>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                {heroBullets.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {stats.slice(0, 2).map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-border bg-secondary/30 px-4 py-3"
-              >
-                <p className="font-mono-stat text-2xl text-copper">{stat.value}</p>
-                <p className="mt-1 text-xs leading-snug text-muted-foreground">
-                  {stat.label}
-                </p>
+          <div className="hidden lg:col-span-4 lg:block xl:col-span-5">
+            <div className="rounded-2xl border border-primary/25 bg-background/50 p-8 backdrop-blur-md">
+              <p className="text-sm font-semibold text-primary">
+                Your dedicated accountant
+              </p>
+              <p className="mt-4 font-display text-2xl leading-snug">
+                One named expert who knows your books—not a rotating support
+                queue.
+              </p>
+              <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+                {heroBullets.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </SiteShell>
+
+      <div className="relative mt-10 w-full border-y border-border/80 bg-background/85 backdrop-blur-sm sm:mt-14 lg:mt-20">
+        <SiteShell className="py-6 sm:py-8 lg:py-10">
+          <dl className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4 lg:gap-12">
+            {stats.map((item) => (
+              <div key={item.label}>
+                <dt className="font-mono-stat text-2xl text-accent sm:text-3xl lg:text-4xl xl:text-5xl">
+                  {item.value}
+                </dt>
+                <dd className="mt-1 text-xs text-muted-foreground sm:mt-2 sm:text-sm lg:text-base">
+                  {item.label}
+                </dd>
               </div>
             ))}
-          </div>
-        </motion.aside>
+          </dl>
+        </SiteShell>
       </div>
-
-      <motion.div
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 lg:block"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-        aria-hidden
-      >
-        <ArrowDown className="h-5 w-5 animate-bounce text-muted-foreground" />
-      </motion.div>
     </section>
   );
 }

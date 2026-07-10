@@ -1,4 +1,10 @@
 import { z } from "zod";
+import { serviceOptions } from "@/lib/site-config";
+
+const serviceValues = serviceOptions.map((o) => o.value) as [
+  string,
+  ...string[],
+];
 
 export const contactFormSchema = z.object({
   name: z
@@ -17,18 +23,16 @@ export const contactFormSchema = z.object({
       (value) => !value || /^[\d\s()+-]{7,20}$/.test(value),
       "Please enter a valid phone number."
     ),
-  service: z.enum([
-    "bookkeeping",
-    "accounts-payable",
-    "accounts-receivable",
-    "fractional-cfo",
-    "payroll",
-    "not-sure",
-  ]),
+  service: z.enum(serviceValues),
   message: z
     .string()
     .min(10, "Tell us a bit more about your needs (at least 10 characters).")
     .max(2000, "Message is too long."),
+  consent: z
+    .boolean()
+    .refine((value) => value === true, {
+      message: "You must agree to the privacy policy to submit this form.",
+    }),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;

@@ -1,0 +1,145 @@
+export const GOOGLE_MAPS_REVIEWS_URL =
+  "https://www.google.com/maps/place/Fincera+Accounting/@40.745264,-73.988382,17z/data=!3m1!5s0x89c259a60f43ee5f:0x1bc56a0e8bbfa86b!4m8!3m7!1s0x89c259070d440705:0x354cb99446a10760!8m2!3d40.745264!4d-73.988382!9m1!1b1!16s%2Fg%2F11wyb014p5?entry=ttu";
+
+export type GoogleReview = {
+  id: string;
+  author: string;
+  quote: string;
+  role?: string;
+  relativeDate: string;
+  rating: 5;
+  featured?: boolean;
+};
+
+/** Verified Google reviews for Fincera Accounting (formerly listed as Stellar Accounting). */
+export const googleReviews: GoogleReview[] = [
+  {
+    id: "scott-burch",
+    author: "Scott Burch",
+    quote:
+      "I was so stressed about my company finance until I met Stellar Accounting—they are professional, reliable, and true team players. They answered all my questions and cleared all my worries about QuickBooks. My accounting has never been better. Thank you Stellar Accounting.",
+    relativeDate: "a year ago",
+    rating: 5,
+    featured: true,
+  },
+  {
+    id: "rafay-ashraf",
+    author: "Rafay Ashraf",
+    quote:
+      "We hired them for a short term project for bookkeeping catch up work. They were so professional that now they handle our full accounting function at very reasonable rates.",
+    relativeDate: "a year ago",
+    rating: 5,
+    featured: true,
+  },
+  {
+    id: "ron-waltz",
+    author: "Ron Waltz",
+    role: "Small business owner",
+    quote:
+      "Stellar has been a great organization to work with. Key is their responsiveness and follow through and accuracy, which is important as I am a small business. They give a lot for a very fair price.",
+    relativeDate: "a year ago",
+    rating: 5,
+    featured: true,
+  },
+  {
+    id: "arthur-tracy-cutler",
+    author: "Arthur and Tracy Cutler",
+    role: "Nonprofit President & CEO",
+    quote:
+      "As a nonprofit President & CEO, we needed a bookkeeper who understood our unique needs. Hamza's team has been incredible. They're knowledgeable, reliable, and always go the extra mile. Highly recommend their nonprofit bookkeeping services.",
+    relativeDate: "a year ago",
+    rating: 5,
+    featured: true,
+  },
+  {
+    id: "rana-mujtaba",
+    author: "Rana mujtaba",
+    role: "E-commerce operator",
+    quote:
+      "Running an eCommerce store means handling hundreds of transactions every day, which can make bookkeeping a nightmare. Ever since Hamza's team took over, it's been a game-changer. They truly understand the ins and outs of eCommerce, and their detailed yet easy-to-read reports give me complete clarity over my finances. For the first time, I feel fully in control of my numbers—and that peace of mind is priceless.",
+    relativeDate: "a year ago",
+    rating: 5,
+    featured: true,
+  },
+  {
+    id: "muhammad-umar",
+    author: "Muhammad Umar",
+    role: "Small business owner",
+    quote:
+      "I was so stressed trying to handle my books while running my small business. Then I found Hamza and his team. They're amazing! Everything is done online, so I don't have to worry about meeting in person. Hamza explained everything so clearly, and now my books are always up-to-date. I finally have time to focus on my business instead of stressing over numbers. Great team.",
+    relativeDate: "a year ago",
+    rating: 5,
+    featured: true,
+  },
+  {
+    id: "muhammad-adil",
+    author: "muhammad adil",
+    quote:
+      "I was nervous about hiring someone online, but Hamza and his team made it so easy! They're super responsive, and my books have never been cleaner. Highly recommend their remote bookkeeping services!",
+    relativeDate: "a year ago",
+    rating: 5,
+  },
+  {
+    id: "h-s",
+    author: "H S",
+    quote:
+      "I was drowning in paperwork when a friend recommended Hamza's remote bookkeeping services, and it's been a game-changer. They're quick, accurate, and always available when I need them. Hamza even helped me save on taxes last year. If you're looking for reliable remote bookkeepers, this is the team!",
+    relativeDate: "a year ago",
+    rating: 5,
+  },
+  {
+    id: "robert-kurland",
+    author: "Robert Kurland",
+    quote:
+      "I hired Stellar Accounting to help me close the books on one of the five companies that I manage. They are very professional, reasonably priced, and once they completed that scope of work, I've now given them two more companies to assist me with.",
+    relativeDate: "a year ago",
+    rating: 5,
+  },
+  {
+    id: "mussa-kashif",
+    author: "Mussa Kashif",
+    role: "Independent contractor",
+    quote:
+      "As an independent contractor, I needed a bookkeeper who understood my unique needs. The Stellar Accounting team has been incredible—they're fast, accurate, and always available to answer my questions.",
+    relativeDate: "a year ago",
+    rating: 5,
+  },
+  {
+    id: "sam-samsonov",
+    author: "Sam Samsonov",
+    quote:
+      "Hamza and Julia were very quick and responsive. They were able get to my budget and get the work done fast and efficiently.",
+    relativeDate: "a year ago",
+    rating: 5,
+  },
+  {
+    id: "michael-spooner",
+    author: "Michael Spooner",
+    quote:
+      "Exceptional bookkeeping services company that has significantly saved us time by keeping up with records. Highly recommended for bookkeeping!",
+    relativeDate: "a year ago",
+    rating: 5,
+  },
+  {
+    id: "silver-bullet",
+    author: "Silver Bullet Holdings Inc.",
+    quote: "Good work. No problems. Would recommend.",
+    relativeDate: "a year ago",
+    rating: 5,
+  },
+  {
+    id: "ravinell-wilson",
+    author: "Ravinell Wilson",
+    quote: "Service WAY beyond my expectations! Thank you, thank you!",
+    relativeDate: "a year ago",
+    rating: 5,
+  },
+];
+
+export const featuredGoogleReviews = googleReviews.filter((r) => r.featured);
+
+export const googleReviewStats = {
+  rating: 5,
+  count: 15,
+  distribution: { 5: 15, 4: 0, 3: 0, 2: 0, 1: 0 },
+} as const;

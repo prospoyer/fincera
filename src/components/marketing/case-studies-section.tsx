@@ -1,49 +1,43 @@
 import { caseStudies } from "@/lib/site-config";
-import { SectionLabel } from "@/components/marketing/section-label";
+import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 
 export function CaseStudiesSection() {
   return (
-    <section className="py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="section-pad">
+      <SiteShell>
         <Reveal>
-          <SectionLabel>Proof from the field</SectionLabel>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl tracking-tight sm:text-5xl">
-            We solve the problems keeping founders up at night
+          <h2 className="display-lg max-w-5xl font-display">
+            Problems we solve for founders who can&apos;t afford to guess
           </h2>
         </Reveal>
 
-        <div className="mt-14 space-y-8">
+        <div className="mt-16 divide-y divide-border border-y border-border">
           {caseStudies.map((study, index) => (
-            <Reveal key={study.industry} delay={index * 0.08}>
-              <article className="grid overflow-hidden rounded-3xl border border-border bg-card/50 lg:grid-cols-12">
-                <div className="border-b border-border p-8 lg:col-span-4 lg:border-b-0 lg:border-r lg:p-10">
-                  <p className="font-mono-stat text-[11px] uppercase tracking-[0.2em] text-copper">
+            <Reveal key={study.industry} delay={index * 0.06}>
+              <article className="grid gap-10 py-12 lg:grid-cols-12 lg:gap-16 lg:py-16">
+                <div className="lg:col-span-5">
+                  <span className="inline-block rounded-full bg-primary/15 px-4 py-1.5 text-sm font-medium text-primary">
                     {study.industry}
-                  </p>
-                  <blockquote className="mt-6 font-display text-2xl leading-snug italic text-foreground/90">
+                  </span>
+                  <blockquote className="mt-8 font-display text-2xl leading-snug lg:text-3xl">
                     &ldquo;{study.quote}&rdquo;
                   </blockquote>
-                  <footer className="mt-6 text-sm text-muted-foreground">
-                    — {study.author}, {study.role}
+                  <footer className="mt-6 text-base text-muted-foreground">
+                    {study.author}, {study.role}
                   </footer>
                 </div>
-                <div className="grid gap-0 sm:grid-cols-3 lg:col-span-8">
+                <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
                   {[
-                    { label: "The problem", text: study.problem },
-                    { label: "What we built", text: study.solution },
-                    { label: "The result", text: study.result },
-                  ].map((block, blockIndex) => (
-                    <div
-                      key={block.label}
-                      className={`p-8 lg:p-10 ${
-                        blockIndex < 2 ? "border-b border-border sm:border-b-0 sm:border-r" : ""
-                      }`}
-                    >
-                      <p className="font-mono-stat text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                    { label: "Problem", text: study.problem },
+                    { label: "Approach", text: study.solution },
+                    { label: "Outcome", text: study.result },
+                  ].map((block) => (
+                    <div key={block.label}>
+                      <p className="text-base font-semibold text-foreground">
                         {block.label}
                       </p>
-                      <p className="mt-3 text-sm leading-relaxed text-foreground/85">
+                      <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                         {block.text}
                       </p>
                     </div>
@@ -53,7 +47,7 @@ export function CaseStudiesSection() {
             </Reveal>
           ))}
         </div>
-      </div>
+      </SiteShell>
     </section>
   );
 }

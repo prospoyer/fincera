@@ -1,21 +1,23 @@
-import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree, JetBrains_Mono, Montserrat } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
+import { JsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const montserrat = Montserrat({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
-const sourceSans = Source_Sans_3({
+const figtree = Figtree({
   variable: "--font-source",
   subsets: ["latin"],
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -29,6 +31,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  icons: {
+    icon: "/brand/logo.png",
+  },
   openGraph: {
     title: siteConfig.name,
     description: siteConfig.description,
@@ -37,6 +42,17 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -47,9 +63,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${fraunces.variable} ${sourceSans.variable} ${ibmPlexMono.variable} h-full`}
+      className={`dark ${montserrat.variable} ${figtree.variable} ${jetbrainsMono.variable} h-full overflow-x-hidden`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full w-full overflow-x-hidden">
+        <JsonLd />
+        {children}
+      </body>
     </html>
   );
 }
