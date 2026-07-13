@@ -26,13 +26,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | Accounting for Growth-Minded Businesses`,
+    default: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight in New York`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: "/",
+  },
   icons: {
-    icon: "/brand/logo.png",
+    icon: [
+      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/brand/icon-192.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/brand/favicon-32.png",
   },
   openGraph: {
     title: siteConfig.name,

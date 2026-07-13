@@ -3,13 +3,13 @@ import {
   LineChart,
   TrendingUp,
   Users,
-  ArrowUpRight,
+  Receipt,
   type LucideIcon,
 } from "lucide-react";
 
 export const serviceIconMap: Record<string, LucideIcon> = {
   BookOpen,
-  ArrowUpRight,
+  Receipt,
   TrendingUp,
   LineChart,
   Users,

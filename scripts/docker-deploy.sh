@@ -14,6 +14,7 @@ if [[ ! -f "$STATE_FILE" ]]; then
 fi
 
 PUBLIC_IP=$(python3 -c "import json; print(json.load(open('$STATE_FILE'))['publicIp'])")
+SSLIP_HOST="${PUBLIC_IP//./-}.sslip.io"
 KEY_PATH=$(python3 -c "import json; print(json.load(open('$STATE_FILE'))['keyPath'])")
 SSH="ssh -i $KEY_PATH -o StrictHostKeyChecking=no -o ConnectTimeout=15 ec2-user@$PUBLIC_IP"
 SCP="scp -i $KEY_PATH -o StrictHostKeyChecking=no"
@@ -61,6 +62,7 @@ elif [[ -f .env.local ]]; then
 else
   cp .env.example "$ENV_FILE"
 fi
+echo "PUBLIC_HOSTNAME=$SSLIP_HOST" >> "$ENV_FILE"
 $SCP "$ENV_FILE" "ec2-user@$PUBLIC_IP:/opt/fincera/.env"
 rm -f "$ENV_FILE"
 
@@ -77,6 +79,7 @@ REMOTE
 
 echo ""
 echo "✓ Docker deploy complete"
-echo "  Site: http://$PUBLIC_IP"
+echo "  Site: https://$SSLIP_HOST"
+echo "  IP:   http://$PUBLIC_IP"
 echo "  SSH:  ssh -i $KEY_PATH ec2-user@$PUBLIC_IP"
 echo "  Logs: ssh ... 'cd /opt/fincera && sudo docker compose logs -f'"

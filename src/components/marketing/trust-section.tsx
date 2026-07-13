@@ -9,15 +9,12 @@ export function TrustSection() {
     <section className="border-y border-border bg-card/20 section-pad">
       <SiteShell>
         <Reveal>
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">
-            Businesses who trust Fincera Accounting
-          </p>
-          <h2 className="display-lg mt-4 max-w-4xl font-display">
-            Innovative financial services partners
+          <h2 className="display-lg max-w-3xl font-display text-balance">
+            Built for operators who need proof, not promises
           </h2>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-            Big-4 expertise, dedicated accountants, and modern technology—built
-            for New York businesses and beyond.
+          <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground">
+            CPA oversight, ProAdvisor bookkeepers, encrypted access, and a 5.0
+            Google rating from clients who already handed over their books.
           </p>
         </Reveal>
 

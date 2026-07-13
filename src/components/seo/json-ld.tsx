@@ -11,6 +11,15 @@ export function JsonLd() {
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: siteConfig.phone,
+    logo: `${siteConfig.url}/brand/mark.png`,
+    image: `${siteConfig.url}/images/hero.jpg`,
+    sameAs: [
+      siteConfig.social.facebook,
+      siteConfig.social.instagram,
+      siteConfig.social.linkedin,
+      siteConfig.social.youtube,
+      siteConfig.reviewLinks.googleMaps,
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "1178 Broadway, 3rd Floor #247",

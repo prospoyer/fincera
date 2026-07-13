@@ -102,7 +102,7 @@ export function ContactForm({ className }: ContactFormProps) {
                   <Input
                     placeholder="Jane Smith"
                     autoComplete="name"
-                    className="rounded-xl border-border bg-background/60"
+                    className="h-11 rounded-xl border-border bg-background/60"
                     {...field}
                   />
                 </FormControl>
@@ -121,7 +121,7 @@ export function ContactForm({ className }: ContactFormProps) {
                     type="email"
                     placeholder="jane@company.com"
                     autoComplete="email"
-                    className="rounded-xl border-border bg-background/60"
+                    className="h-11 rounded-xl border-border bg-background/60"
                     {...field}
                   />
                 </FormControl>
@@ -142,7 +142,7 @@ export function ContactForm({ className }: ContactFormProps) {
                   <Input
                     placeholder="Acme Inc."
                     autoComplete="organization"
-                    className="rounded-xl border-border bg-background/60"
+                    className="h-11 rounded-xl border-border bg-background/60"
                     {...field}
                   />
                 </FormControl>
@@ -161,7 +161,7 @@ export function ContactForm({ className }: ContactFormProps) {
                     type="tel"
                     placeholder="(646) 555-0100"
                     autoComplete="tel"
-                    className="rounded-xl border-border bg-background/60"
+                    className="h-11 rounded-xl border-border bg-background/60"
                     {...field}
                   />
                 </FormControl>
@@ -179,7 +179,7 @@ export function ContactForm({ className }: ContactFormProps) {
               <FormLabel>What do you need help with?</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
-                  <SelectTrigger className="w-full rounded-xl border-border bg-background/60">
+                  <SelectTrigger className="h-11 w-full rounded-xl border-border bg-background/60">
                     <SelectValue placeholder="Select a service" />
                   </SelectTrigger>
                 </FormControl>
@@ -255,7 +255,7 @@ export function ContactForm({ className }: ContactFormProps) {
           type="submit"
           size="lg"
           disabled={form.formState.isSubmitting}
-          className="glow-brand w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto"
+          className="glow-brand h-12 w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto"
         >
           {form.formState.isSubmitting ? (
             <>

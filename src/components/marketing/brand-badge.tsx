@@ -26,7 +26,7 @@ export function BrandBadge({
   const content = (
     <span
       className={cn(
-        "inline-flex items-center justify-center rounded-xl border border-border bg-background/80 px-4 py-3 transition",
+        "inline-flex items-center justify-center rounded-xl border border-border bg-card px-4 py-3 transition",
         !confirmed && "opacity-50 grayscale",
         href && "hover:border-primary/50",
         className
@@ -37,8 +37,9 @@ export function BrandBadge({
         alt={alt}
         width={width}
         height={height}
-        className={cn("h-8 w-auto object-contain lg:h-9", imageClassName)}
+        className={cn("h-8 w-auto max-w-[9rem] object-contain object-left lg:h-9", imageClassName)}
       />
+      <span className="sr-only">{alt}</span>
     </span>
   );
 

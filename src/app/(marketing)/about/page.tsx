@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, Award, Shield, Star, Users } from "lucide-react";
 import { founder, industries, siteConfig } from "@/lib/site-config";
 import { GOOGLE_MAPS_REVIEWS_URL, googleReviewStats } from "@/lib/google-reviews";
-import { PageIntro } from "@/components/marketing/page-intro";
+import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Award, Shield, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Fincera Accounting combines Big-4-trained expertise with dedicated accountants and modern technology for NYC businesses and beyond.",
+    "Meet Hamza K., CPA and former Ernst & Young accountant, and the Fincera team behind dedicated bookkeeping for New York and U.S. growth businesses.",
   openGraph: {
-    title: "About",
+    title: "About Fincera Accounting",
     description:
-      "Fincera Accounting combines Big-4-trained expertise with dedicated accountants and modern technology for NYC businesses and beyond.",
+      "Meet Hamza K., CPA and former Ernst & Young accountant, and the dedicated bookkeeping team behind Fincera.",
   },
 };
 
@@ -26,15 +25,15 @@ const values = [
   {
     icon: Award,
     title: "Big-4 rigor",
-    body: "CPA-supervised workflows rooted in Ernst & Young discipline—applied with the agility of a dedicated partner.",
+    body: "CPA-supervised workflows shaped by Ernst & Young discipline—delivered with the speed of a boutique partner.",
   },
   {
     icon: Shield,
     title: "Security first",
-    body: "256-bit encryption, MFA, and strict access controls protect your financial data at every step.",
+    body: "256-bit encryption, MFA, and limited access so only people on your engagement see your data.",
   },
   {
-    icon: Sparkles,
+    icon: Users,
     title: "Built to scale",
     body: "Systems and staffing that grow with you—from first hire to multi-entity complexity.",
   },
@@ -43,21 +42,11 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-border section-pad pb-16 lg:pb-20">
-        <SiteShell>
-          <Reveal>
-            <PageIntro label="About Fincera" />
-            <h1 className="display-xl mt-4 max-w-5xl font-display">
-              Accounting that feels like your team—not a vendor
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground lg:text-xl">
-              Based in New York, we serve growth-minded businesses who need more
-              than data entry. You get a named accountant, proactive
-              communication, and books you can stake your reputation on.
-            </p>
-          </Reveal>
-        </SiteShell>
-      </section>
+      <PageHero
+        label="About Fincera"
+        title="A New York firm built for founders who outgrew DIY books"
+        description="Fincera exists so operators stop reconciling on weekends. You get a named accountant, CPA oversight, and books you can take to a bank, board, or buyer without a scramble."
+      />
 
       <section className="section-pad">
         <SiteShell>
@@ -88,35 +77,40 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal className="lg:col-span-7" delay={0.06}>
-              <p className="text-lg leading-relaxed text-muted-foreground lg:text-xl">
+              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
                 {founder.bio}
               </p>
               <div className="mt-8">
                 <p className="text-sm font-semibold uppercase tracking-wide text-foreground">
                   Specializations
                 </p>
-                <div className="mt-4 flex flex-wrap gap-3">
+                <div className="mt-4 flex flex-wrap gap-2 sm:gap-3">
                   {founder.specializations.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-border px-4 py-2 text-sm"
+                      className="rounded-full border border-border px-3 py-1.5 text-sm sm:px-4 sm:py-2"
                     >
                       {item}
                     </span>
                   ))}
                 </div>
               </div>
-              <blockquote className="mt-10 border-l-2 border-accent pl-6 font-display text-2xl leading-snug text-foreground/90">
-                &ldquo;Hamza turns complexity into clarity.&rdquo;
-              </blockquote>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button asChild className="h-12 rounded-full" size="lg">
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                <Button
+                  asChild
+                  className="h-12 w-full rounded-full sm:w-auto lg:h-14"
+                  size="lg"
+                >
                   <Link href="/book">
                     Book a free call
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </Button>
-                <Button asChild variant="outline" className="h-12 rounded-full">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-12 w-full rounded-full sm:w-auto lg:h-14"
+                >
                   <Link
                     href={GOOGLE_MAPS_REVIEWS_URL}
                     target="_blank"
@@ -132,11 +126,26 @@ export default function AboutPage() {
         </SiteShell>
       </section>
 
-      <section className="border-y border-border bg-card/20 section-pad">
+      <section className="border-y border-border bg-card/25 section-pad">
+        <SiteShell>
+          <Reveal>
+            <blockquote className="max-w-4xl border-l-2 border-accent pl-6 lg:pl-10">
+              <p className="font-display text-2xl leading-snug text-balance sm:text-3xl lg:text-4xl xl:text-5xl">
+                &ldquo;Hamza turns complexity into clarity.&rdquo;
+              </p>
+              <footer className="mt-6 text-sm text-muted-foreground sm:mt-8 sm:text-base">
+                How clients describe the work after the first clean close
+              </footer>
+            </blockquote>
+          </Reveal>
+        </SiteShell>
+      </section>
+
+      <section className="section-pad">
         <SiteShell>
           <Reveal>
             <h2 className="display-lg font-display">Your dedicated accounting team</h2>
-            <p className="mt-6 max-w-3xl text-lg text-muted-foreground lg:text-xl">
+            <p className="mt-6 max-w-3xl text-base text-muted-foreground sm:text-lg lg:text-xl">
               Behind every engagement is a team of QuickBooks ProAdvisors and
               industry specialists supervised by {founder.name}, {founder.role}.
               When you call {siteConfig.phone}, you reach people who already know
@@ -144,13 +153,15 @@ export default function AboutPage() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-16">
+          <div className="mt-14 space-y-0 divide-y divide-border border-y border-border">
             {values.map((value, index) => (
-              <Reveal key={value.title} delay={index * 0.08}>
-                <article className="border-t border-primary/30 pt-8">
-                  <value.icon className="h-7 w-7 text-primary" />
-                  <h3 className="mt-5 font-display text-3xl">{value.title}</h3>
-                  <p className="mt-4 text-base leading-relaxed text-muted-foreground lg:text-lg">
+              <Reveal key={value.title} delay={index * 0.06}>
+                <article className="grid gap-4 py-10 sm:grid-cols-[3rem_1fr] sm:gap-8 lg:grid-cols-[4rem_minmax(0,14rem)_1fr] lg:items-start lg:gap-12 lg:py-12">
+                  <value.icon className="h-7 w-7 text-primary" aria-hidden />
+                  <h3 className="font-display text-2xl lg:text-3xl">
+                    {value.title}
+                  </h3>
+                  <p className="max-w-prose text-base leading-relaxed text-muted-foreground sm:col-span-2 lg:col-span-1 lg:text-lg">
                     {value.body}
                   </p>
                 </article>
@@ -167,17 +178,21 @@ export default function AboutPage() {
               Specialized for how you operate
             </h2>
           </Reveal>
-          <div className="mt-12 flex flex-wrap gap-4">
+          <div className="mt-10 flex flex-wrap gap-2 sm:mt-12 sm:gap-3 lg:gap-4">
             {industries.map((industry) => (
               <span
                 key={industry}
-                className="rounded-full border border-border px-6 py-3 text-base"
+                className="rounded-full border border-border px-4 py-2 text-sm sm:px-5 sm:py-2.5 sm:text-base lg:px-6 lg:py-3"
               >
                 {industry}
               </span>
             ))}
           </div>
-          <Button asChild className="mt-12 h-12 rounded-full lg:h-14" size="lg">
+          <Button
+            asChild
+            className="mt-10 h-12 w-full rounded-full sm:mt-12 sm:w-auto lg:h-14"
+            size="lg"
+          >
             <Link href="/book">
               Meet your accountant
               <ArrowUpRight className="h-4 w-4" />

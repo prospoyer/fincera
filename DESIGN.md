@@ -48,6 +48,6 @@ Committed brand on pure black. **Teal** (`primary`) for Fincera identity; **gold
 
 ## Layout
 
-- Max content width: 80rem (`max-w-7xl`)
-- Prose max: 65ch
-- Responsive grids: `repeat(auto-fit, minmax(280px, 1fr))` where grids are needed
+- Max content width: 100rem (~1600px) with fluid side padding (`px-5` → `2xl:px-20`)
+- Narrow prose pages: `max-w-3xl`
+- Body measure still capped with local `max-w-*` on paragraphs (≈45–65ch)

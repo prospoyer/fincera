@@ -31,7 +31,7 @@ Calm authority. Human precision. NYC institutional trust without coldness.
 2. **Committed color, restrained surface** — teal + gold from the logo on pure black; no off-brand warm/copper tones.
 3. **One voice per fold** — each section earns attention; no identical card grids or repeated section scaffolds.
 4. **Imagery when the brief implies place** — NYC, offices, teams; photography over decorative UI panels.
-5. **Expert confidence in copy** — direct, specific, no hype adjectives.
+5. **Expert confidence in copy** — direct, specific, no hype adjectives. Preserve facts (services, reviews, pricing, founder credentials); rewrite marketing language as storytelling, never clone the old site verbatim.
 
 ## Accessibility & Inclusion
 

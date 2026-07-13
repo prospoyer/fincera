@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
-import { PromoBanner } from "@/components/marketing/promo-banner";
 
 export default function MarketingLayout({
   children,
@@ -16,13 +15,10 @@ export default function MarketingLayout({
       >
         Skip to main content
       </Link>
-      <div className="fixed inset-x-0 top-0 z-50">
-        <PromoBanner />
-        <SiteHeader />
-      </div>
+      <SiteHeader />
       <main
         id="main-content"
-        className="min-h-screen w-full overflow-x-hidden pt-[6.75rem] lg:pt-[7.25rem]"
+        className="min-h-screen w-full overflow-x-hidden pt-16 lg:pt-[4.75rem]"
       >
         {children}
       </main>

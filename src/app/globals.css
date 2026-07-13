@@ -143,16 +143,19 @@
   }
 
   .display-xl {
-    font-size: clamp(2.125rem, 7.5vw, 6.25rem);
-    line-height: 1.05;
+    font-size: clamp(1.875rem, 5.5vw + 0.5rem, 5rem);
+    line-height: 1.08;
     letter-spacing: -0.03em;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    hyphens: none;
   }
 
   .display-lg {
-    font-size: clamp(1.875rem, 5vw, 4.25rem);
-    line-height: 1.08;
+    font-size: clamp(1.625rem, 3.5vw + 0.5rem, 3.5rem);
+    line-height: 1.1;
     letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+    hyphens: none;
   }
 
   .section-pad {

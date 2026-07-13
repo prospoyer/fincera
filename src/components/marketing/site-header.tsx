@@ -34,14 +34,16 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <SiteShell className="flex h-16 items-center justify-between lg:h-[4.75rem]">
-        <Link href="/" className="group flex items-center gap-3">
+        <Link
+          href="/"
+          className="group flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
           <Image
             src="/brand/logo.png"
             alt="Fincera Accounting"
             width={168}
             height={48}
             className="h-9 w-auto transition group-hover:opacity-90 lg:h-10"
-            priority
           />
         </Link>
 
@@ -51,7 +53,10 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className={linkClass(link.href, link.href === "/book")}
+              className={cn(
+                linkClass(link.href, link.href === "/book"),
+                "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              )}
             >
               {link.label}
             </Link>
@@ -61,14 +66,14 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Phone className="h-4 w-4 text-primary" aria-hidden />
             {siteConfig.phone}
           </a>
           <Button
             asChild
-            className="glow-brand rounded-full bg-accent px-5 text-accent-foreground hover:bg-accent/90"
+            className="glow-brand h-11 rounded-full bg-accent px-5 text-accent-foreground hover:bg-accent/90"
           >
             <Link href="/book">Free Consultation</Link>
           </Button>
@@ -85,18 +90,27 @@ export function SiteHeader() {
               <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="border-border bg-background">
-            <SheetHeader>
+          <SheetContent
+            side="right"
+            className="w-[min(100%,20rem)] gap-0 border-border bg-background p-0 sm:max-w-sm"
+          >
+            <SheetHeader className="flex-row items-center justify-between border-b border-border px-5 py-4 pr-14">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <Image
-                src="/brand/logo.png"
-                alt="Fincera Accounting"
-                width={140}
-                height={40}
-                className="h-8 w-auto"
-              />
+              <Link href="/" onClick={() => setOpen(false)}>
+                <Image
+                  src="/brand/logo.png"
+                  alt="Fincera Accounting"
+                  width={168}
+                  height={48}
+                  className="h-8 w-auto max-w-[9.5rem] object-contain object-left"
+                />
+              </Link>
             </SheetHeader>
-            <nav className="mt-8 flex flex-col gap-4" aria-label="Mobile">
+
+            <nav
+              className="flex flex-1 flex-col px-3 py-4"
+              aria-label="Mobile"
+            >
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -104,28 +118,34 @@ export function SiteHeader() {
                   aria-current={pathname === link.href ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "font-display text-2xl font-semibold transition hover:text-accent",
-                    pathname === link.href ? "text-accent" : "text-foreground"
+                    "rounded-lg px-3 py-3.5 text-base font-medium transition",
+                    pathname === link.href
+                      ? "bg-primary/15 text-accent"
+                      : "text-foreground hover:bg-muted/60 hover:text-accent"
                   )}
                 >
                   {link.label}
                 </Link>
               ))}
+            </nav>
+
+            <div className="mt-auto border-t border-border px-5 py-5">
               <a
                 href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                className="mt-4 text-sm text-muted-foreground"
+                className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
               >
+                <Phone className="h-4 w-4 text-primary" aria-hidden />
                 {siteConfig.phone}
               </a>
               <Button
                 asChild
-                className="mt-4 rounded-full bg-accent text-accent-foreground hover:bg-accent/90"
+                className="mt-4 h-12 w-full rounded-full bg-accent text-base text-accent-foreground hover:bg-accent/90"
               >
                 <Link href="/book" onClick={() => setOpen(false)}>
                   Free Consultation
                 </Link>
               </Button>
-            </nav>
+            </div>
           </SheetContent>
         </Sheet>
       </SiteShell>

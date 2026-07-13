@@ -1,12 +1,21 @@
-# Docker Compose on EC2 — Caddy on :80 → app on :3000
-# Access: http://<EC2_PUBLIC_IP>
+# sslip.io — works immediately (PUBLIC_HOSTNAME in .env)
+# Add finceraaccounting.com once DNS A records point to EC2
 
-:80 {
+{
+	email info@finceraaccounting.com
+}
+
+(fincera_proxy) {
 	encode gzip zstd
 	reverse_proxy web:3000
 	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "SAMEORIGIN"
 		Referrer-Policy "strict-origin-when-cross-origin"
 	}
+}
+
+{$PUBLIC_HOSTNAME} {
+	import fincera_proxy
 }

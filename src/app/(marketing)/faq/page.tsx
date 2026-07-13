@@ -3,9 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FaqSection } from "@/components/marketing/faq-section";
 import { CtaSection } from "@/components/marketing/cta-section";
-import { PageIntro } from "@/components/marketing/page-intro";
-import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal } from "@/components/motion/reveal";
+import { PageHero } from "@/components/marketing/page-hero";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -22,28 +20,24 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <>
-      <section className="border-b border-border section-pad pb-12 lg:pb-16">
-        <SiteShell>
-          <Reveal>
-            <PageIntro label="FAQ" />
-            <h1 className="display-xl mt-4 max-w-4xl font-display">
-              Questions before you hand off your books
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground lg:text-xl">
-              Everything founders ask about qualifications, security, pricing, and
-              getting started with Fincera Accounting in New York.
-            </p>
-            <Button asChild className="mt-8 h-12 rounded-full lg:h-14" size="lg">
-              <Link href="/book">
-                Book a free CPA call
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </Reveal>
-        </SiteShell>
-      </section>
+      <PageHero
+        label="FAQ"
+        title="Questions before you hand off your books"
+        description="Everything founders ask about qualifications, security, pricing, and getting started with Fincera Accounting in New York."
+      >
+        <Button
+          asChild
+          className="h-12 w-full rounded-full sm:w-auto lg:h-14"
+          size="lg"
+        >
+          <Link href="/book">
+            Book a free CPA call
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </Button>
+      </PageHero>
 
-      <FaqSection />
+      <FaqSection variant="page" />
       <CtaSection />
     </>
   );

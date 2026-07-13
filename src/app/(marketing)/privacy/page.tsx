@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/marketing/page-intro";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { siteConfig } from "@/lib/site-config";
 
@@ -11,13 +12,16 @@ export default function PrivacyPage() {
   return (
     <section className="section-pad">
       <SiteShell narrow>
-        <h1 className="display-lg font-display">Privacy Policy</h1>
+        <PageIntro label="Legal" />
+        <h1 className="display-lg mt-4 font-display text-balance">
+          Privacy Policy
+        </h1>
         <p className="mt-4 text-sm text-muted-foreground">
           Last updated: July 10, 2026
         </p>
 
-        <div className="prose-width mt-10 space-y-8 text-base leading-relaxed text-muted-foreground">
-          <section>
+        <div className="prose-width mt-10 divide-y divide-border border-y border-border text-base leading-relaxed text-muted-foreground">
+          <section className="py-8">
             <h2 className="font-display text-2xl text-foreground">
               Information we collect
             </h2>
@@ -29,7 +33,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
+          <section className="py-8">
             <h2 className="font-display text-2xl text-foreground">
               How we use your information
             </h2>
@@ -40,7 +44,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
+          <section className="py-8">
             <h2 className="font-display text-2xl text-foreground">
               Data security
             </h2>
@@ -51,10 +55,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2 className="font-display text-2xl text-foreground">
-              Contact
-            </h2>
+          <section className="py-8">
+            <h2 className="font-display text-2xl text-foreground">Contact</h2>
             <p className="mt-3">
               Questions about this policy? Email{" "}
               <a

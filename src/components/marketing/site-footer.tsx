@@ -85,7 +85,7 @@ export function SiteFooter() {
 
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h3 className="text-sm font-semibold text-foreground">Services</h3>
+              <p className="text-sm font-semibold text-foreground">Services</p>
               <ul className="mt-4 space-y-2">
                 {services.map((service) => (
                   <li key={service.slug}>
@@ -101,9 +101,9 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-foreground">
+              <p className="text-sm font-semibold text-foreground">
                 Industries
-              </h3>
+              </p>
               <ul className="mt-4 space-y-2">
                 {industries.slice(0, 8).map((industry) => (
                   <li key={industry}>
@@ -123,7 +123,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-foreground">Company</h3>
+              <p className="text-sm font-semibold text-foreground">Company</p>
               <ul className="mt-4 space-y-2">
                 {navLinks.map((link) => (
                   <li key={link.href}>

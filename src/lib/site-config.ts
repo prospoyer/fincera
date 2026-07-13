@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Fincera",
   legalName: "Fincera Accounting Services",
   description:
-    "Fincera Accounting revolutionizes outdated, manual accounting through cutting-edge technology—syncing your books with management goals via top-tier accountants fluent in the software you already use.",
+    "Fincera is a New York accounting firm for founders who need a dedicated bookkeeper and CPA oversight—not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
   url: "https://finceraaccounting.com",
   phone: "(646) 347-4827",
   email: "info@finceraaccounting.com",
@@ -15,7 +15,7 @@ export const siteConfig = {
   },
   location: "New York",
   promo:
-    "Dedicated bookkeeper for $25/hour — limited slots available",
+    "Limited onboarding slots — dedicated bookkeeper with CPA oversight",
   calendlyUrl:
     process.env.NEXT_PUBLIC_CALENDLY_URL ??
     "https://calendly.com/finceraaccounting/discovery-call",
@@ -57,45 +57,100 @@ export const legalLinks = [
   { href: "/terms", label: "Terms of Service" },
 ] as const;
 
+/** Homepage story beats — narrative, not feature lists */
+export const storyBeats = {
+  hero: {
+    kicker: "New York · CPA-supervised · One named accountant",
+    title: "You built the company.",
+    titleMuted: "Someone should own the books.",
+    body: "Fincera pairs you with a dedicated bookkeeper—QuickBooks ProAdvisor, reviewed by a Big-4-trained CPA—so cash, invoices, and close aren't still on your calendar every Sunday night.",
+    bullets: [
+      "Named expert who learns your chart of accounts",
+      "Industry-aware setup from day one",
+      "Answers in under a day, not a ticket queue",
+    ],
+  },
+  recognition: {
+    title: "Most weeks start the same way",
+    body: "A founder opens the bank feed, skims unpaid invoices, and wonders whether last month's close is even trustworthy. The business is growing. The books are not.",
+    before: [
+      {
+        title: "Cash feels like a mystery",
+        body: "Money moves. You only learn where it went after the month ends—if then.",
+      },
+      {
+        title: "AP and AR eat the week",
+        body: "Vendors chase you. Clients delay. Nobody owns the aging report.",
+      },
+      {
+        title: "Reports arrive too late",
+        body: "By the time the P&L lands, the decision you needed it for is already made.",
+      },
+      {
+        title: "You are the bottleneck",
+        body: "Every number still routes through the person who should be selling, hiring, or leading.",
+      },
+    ],
+    after: [
+      {
+        title: "Cash you can act on",
+        body: "Weekly visibility into position and burn—without building the spreadsheet yourself.",
+      },
+      {
+        title: "Payables and receivables that run",
+        body: "Bills paid on time, invoices chased with a process, aging that stays current.",
+      },
+      {
+        title: "Close that keeps pace",
+        body: "Statements delivered while the month still matters for pricing, hiring, and runway.",
+      },
+      {
+        title: "A partner on the books",
+        body: "One accountant who knows your stack, your industry quirks, and your goals.",
+      },
+    ],
+  },
+} as const;
+
 export const services = [
   {
     slug: "bookkeeping",
     title: "Online Bookkeeping",
-    tagline: "Real-time records, expert review",
+    tagline: "Books that stay current while you run the company",
     description:
-      "Your financial records are updated in real time using advanced automation and expert review, giving you instant access to accurate financial data.",
+      "Transaction categorization, bank and credit-card reconciliation, and a clean monthly close—reviewed by experts who live in QuickBooks, Xero, or Wave the way your team already does.",
     icon: "BookOpen",
   },
   {
     slug: "accounts-payable",
     title: "Accounts Payable",
-    tagline: "Hassle-free AP services",
+    tagline: "Vendors paid correctly, on schedule",
     description:
-      "Fast, automated AP that ensures timely payments, zero errors, and positive vendor relationships every time.",
-    icon: "ArrowUpRight",
+      "Bill intake, approval workflows, and payment runs that protect vendor relationships and keep surprises out of your cash forecast.",
+    icon: "Receipt",
   },
   {
     slug: "accounts-receivable",
     title: "Accounts Receivable",
-    tagline: "Optimized AR services",
+    tagline: "Invoices that turn into cash faster",
     description:
-      "Accelerate cash flow with accurate invoicing, proactive collections, and AR aging you can act on—not just stare at.",
+      "Accurate invoicing, disciplined follow-up, and AR aging you can act on—so revenue isn't trapped in someone's inbox.",
     icon: "TrendingUp",
   },
   {
     slug: "fractional-cfo",
     title: "Fractional CFO",
-    tagline: "Reliable CFO services",
+    tagline: "Numbers that inform the next hire and the next raise",
     description:
-      "Stay ahead with comprehensive, tailored financial reports and strategic guidance that inform every major decision.",
+      "Cash forecasting, KPI packages, and board-ready narratives from a finance partner who already knows how your books are built.",
     icon: "LineChart",
   },
   {
     slug: "payroll",
     title: "Payroll",
-    tagline: "Compliant, predictable, painless",
+    tagline: "On-time pay, multi-state compliance",
     description:
-      "Multi-state payroll processing with the accuracy your team and regulators expect.",
+      "Payroll processing with the accuracy your team and state rules expect—so payday is routine, not a scramble.",
     icon: "Users",
   },
 ] as const;
@@ -123,16 +178,16 @@ export const industries = [
 ] as const;
 
 export const stats = [
-  { value: "20%", label: "Average cost savings for clients" },
-  { value: "<24h", label: "Average response time to inquiries" },
-  { value: "100%", label: "Error-free bookkeeping delivery rate" },
-  { value: "50+", label: "Years of collective accounting expertise" },
+  { value: "~20%", label: "Typical cost reduction vs. in-house bookkeeping" },
+  { value: "<24h", label: "Typical response time on client questions" },
+  { value: "5.0", label: "Google rating from verified client reviews" },
+  { value: "50+", label: "Years of combined accounting experience on the team" },
 ] as const;
 
 export const trustBadges = [
   {
     title: "QuickBooks ProAdvisor",
-    body: "Every bookkeeper is a QuickBooks ProAdvisor with 5+ years of US accounting experience.",
+    body: "Every bookkeeper is a QuickBooks ProAdvisor with multi-year U.S. accounting experience.",
     image: "/badges/quickbooks.svg",
     imageAlt: "QuickBooks ProAdvisor",
     width: 140,
@@ -140,7 +195,7 @@ export const trustBadges = [
   },
   {
     title: "Big-4 CPA Supervised",
-    body: "Work reviewed by a CPA with Ernst & Young LLP background and rigorous quality control.",
+    body: "Work reviewed under CPA oversight rooted in Ernst & Young LLP experience.",
     image: "/badges/cpa.svg",
     imageAlt: "CPA supervised",
     width: 48,
@@ -148,7 +203,7 @@ export const trustBadges = [
   },
   {
     title: "Google Verified Reviews",
-    body: "Rated 5.0 by real clients on Google—responsive, accurate, and fairly priced.",
+    body: "5.0 average from real clients on Google—responsive, accurate, fairly priced.",
     image: "/badges/google-g.svg",
     imageAlt: "Google reviews",
     width: 48,
@@ -156,7 +211,7 @@ export const trustBadges = [
   },
   {
     title: "Bank-Grade Security",
-    body: "256-bit encryption and multi-factor authentication protect your financial data.",
+    body: "256-bit encryption and multi-factor authentication around your financial data.",
     image: "/badges/security.svg",
     imageAlt: "Bank-grade security",
     width: 48,
@@ -229,50 +284,51 @@ export const certificationBadges = [
 
 export const whyChoose = [
   {
-    title: "Dedicated accountant support, always",
-    subtitle: "Expert accounting support, at your side",
-    body: "We work as part of your in-house accounting team—managing day-to-day finances while keeping you compliant and ready for what's next.",
+    title: "One accountant who stays with you",
+    subtitle: "Continuity",
+    body: "You work with a named bookkeeper who learns your vendors, payroll rhythm, and quirks—not a rotating inbox of whoever is free.",
   },
   {
-    title: "Comprehensive accounting coverage",
-    subtitle: "We take care of everything",
-    body: "Bookkeeping, AP, AR, payroll, and CFO guidance under one roof so you can focus on growth, innovation, and success.",
+    title: "Full-stack back office, one relationship",
+    subtitle: "Coverage",
+    body: "Bookkeeping, AP, AR, payroll, and CFO guidance under one roof so handoffs don't leak context between firms.",
   },
   {
-    title: "Big-4 expertise, personalized support",
-    subtitle: "The team to drive your vision",
-    body: "Big-4 expert-led firm providing continuous financial expertise and personalized support from day one.",
+    title: "Big-4 discipline, boutique attention",
+    subtitle: "Quality",
+    body: "CPA review culture shaped by Ernst & Young experience—applied with the responsiveness of a small partner team.",
   },
   {
-    title: "Efficient processes",
-    subtitle: "Cutting-edge technology & operational excellence",
-    body: "We integrate QuickBooks Online, Xero, Wave, and modern automation into workflows your team actually uses.",
+    title: "Your stack, already fluent",
+    subtitle: "Fit",
+    body: "We meet you in QuickBooks Online, Xero, or Wave and tighten the workflow around how your team actually works.",
   },
   {
-    title: "Scaling, simplified",
-    subtitle: "Built to match your progress",
-    body: "Flexible solutions that adapt as you hire, raise, expand into new markets, or add entities.",
+    title: "Built for the next stage, not last year's books",
+    subtitle: "Scale",
+    body: "Engagements flex when you hire, raise, add entities, or expand markets—without restarting from scratch.",
   },
 ] as const;
 
 export const edgePillars = [
   {
-    title: "The Human Touch",
-    subtitle: "The trust factor",
-    body: "Technology streamlines, but people empower. We combine advanced financial tools with expert insights for a hands-on, tailored experience.",
+    title: "People first",
+    subtitle: "The relationship",
+    body: "Software moves transactions. Judgment moves decisions. You get both: a human who owns your books and tools that keep the busywork from landing on your desk.",
   },
   {
-    title: "The Workflow",
-    subtitle: "Your growth engine",
-    body: "Expert-backed workflows that flex to your company's demands—from kickoff to steady support with speed, precision, and room to grow.",
+    title: "A clear operating rhythm",
+    subtitle: "The cadence",
+    body: "Kickoff, cleanup if needed, then a steady close cycle with check-ins that match how fast your business moves—weekly when cash is tight, monthly when you're stable.",
   },
   {
-    title: "The Smart Tech",
-    subtitle: "Your tech powerhouse",
-    body: "Top-tier finance tools shaped to fit your firm—proven, perfected, and fused into one seamless system by Fincera.",
+    title: "Tech that fits, not fights",
+    subtitle: "The stack",
+    body: "We don't force a new platform. We harden the one you already trust and connect the pieces that actually save you hours.",
   },
 ] as const;
 
+/** @deprecated narrative moved to storyBeats — kept for any stray imports */
 export const painPoints = [
   "Where is our cash disappearing?",
   "Managing AP and AR is a nightmare.",
@@ -297,24 +353,24 @@ export const caseStudies = [
   {
     industry: "E-Commerce",
     problem:
-      "Hundreds of daily transactions made books a nightmare—reports were slow and cash position unclear.",
+      "Hundreds of daily channel transactions left cash position unclear and month-end always late.",
     solution:
-      "Automated reconciliation, channel-specific reporting, and weekly cash snapshots.",
+      "Automated reconciliation, channel-aware reporting, and a weekly cash snapshot the founder could trust.",
     result:
-      "Complete clarity over finances for the first time—with books that stay investor-ready.",
+      "Books stayed investor-ready—and the operator stopped guessing where the week’s cash had gone.",
     quote:
       "For the first time, I feel fully in control of my numbers—and that peace of mind is priceless.",
-    author: "Rana mujtaba",
+    author: "Rana Mujtaba",
     role: "E-commerce operator",
   },
   {
     industry: "Nonprofit",
     problem:
-      "Grant tracking and fund accounting created compliance risk and board reporting delays.",
+      "Restricted funds and grant tracking created board-report delays and compliance anxiety.",
     solution:
-      "Nonprofit chart of accounts, restricted fund workflows, and audit-ready monthly closes.",
+      "Nonprofit chart of accounts, restricted-fund workflows, and an audit-minded monthly close.",
     result:
-      "Timely board packages and confidence that every donor dollar is accounted for.",
+      "Board packages arrived on time with a clear story for every donor dollar.",
     quote:
       "They're knowledgeable, reliable, and always go the extra mile. Highly recommend their nonprofit bookkeeping services.",
     author: "Arthur and Tracy Cutler",
@@ -323,11 +379,11 @@ export const caseStudies = [
   {
     industry: "Small Business",
     problem:
-      "The founder was the bottleneck—pulling every number while trying to grow the firm.",
+      "The founder was still the close process—pulling every number while trying to grow the firm.",
     solution:
-      "Dedicated bookkeeper, KPI dashboard, and CFO-ready monthly reporting.",
+      "A dedicated bookkeeper, a simple KPI pack, and monthly reporting ready for advisory conversations.",
     result:
-      "Time back to sell, hire, and lead—without sacrificing financial discipline.",
+      "Hours returned to selling and hiring—without giving up financial discipline.",
     quote:
       "I finally have time to focus on my business instead of stressing over numbers. Great team.",
     author: "Muhammad Umar",
@@ -338,28 +394,28 @@ export const caseStudies = [
 export const processSteps = [
   {
     step: "01",
-    title: "Discovery Call",
-    body: "Book a call with a CPA. We assess your accounting stack, planning, tech, and compliance needs to fit your goals.",
+    title: "Discovery",
+    body: "A short call with a CPA. We map your stack, transaction volume, industry needs, and what “caught up” should mean for you.",
   },
   {
     step: "02",
-    title: "Onboarding & Core Setup",
-    body: "We probe your current software, forecasts, automation, and compliance needs for a seamless handoff.",
+    title: "Access & diagnosis",
+    body: "We review your current books and software, flag cleanup if needed, and agree on a close calendar you can live with.",
   },
   {
     step: "03",
-    title: "Your Fincera Accountant",
-    body: "A dedicated industry expert connects with you, learns your challenges, and plans for short- and long-term wins.",
+    title: "Meet your accountant",
+    body: "Your dedicated bookkeeper joins early—learns your vendors, payroll rhythm, and the questions you ask every month.",
   },
   {
     step: "04",
-    title: "Strategic Setup",
-    body: "We integrate top software and workflows—focused on quality, communication, and delivery as you grow.",
+    title: "Stabilize the system",
+    body: "Chart of accounts, bank feeds, and workflows get tightened so the next close is quieter than the last.",
   },
   {
     step: "05",
-    title: "Ongoing Partnership",
-    body: "Your dedicated accountant is your direct line. Reach us anytime and get proactive feedback.",
+    title: "Ongoing partnership",
+    body: "Steady closes, proactive flags, and a direct line when something material changes in the business.",
   },
 ] as const;
 
@@ -368,7 +424,8 @@ export const pricingTiers = [
     name: "Essentials",
     price: "From $499",
     period: "/ month",
-    description: "For solo operators and lean teams getting their books in order.",
+    description:
+      "For solo operators and lean teams who need clean monthly books and a named bookkeeper.",
     features: [
       "Monthly bookkeeping & reconciliation",
       "Dedicated bookkeeper",
@@ -381,7 +438,8 @@ export const pricingTiers = [
     name: "Growth",
     price: "From $899",
     period: "/ month",
-    description: "For businesses hiring, raising, or managing complex AP/AR.",
+    description:
+      "For businesses hiring, raising, or wrestling with complex AP and AR.",
     features: [
       "Everything in Essentials",
       "AP & AR management",
@@ -395,7 +453,8 @@ export const pricingTiers = [
     name: "Executive",
     price: "Custom",
     period: "",
-    description: "Fractional CFO partnership for strategic finance leadership.",
+    description:
+      "Fractional CFO partnership when you need forecast, board, and strategy alongside the books.",
     features: [
       "Everything in Growth",
       "Fractional CFO advisory",
@@ -411,7 +470,7 @@ export const founder = {
   name: "Hamza K.",
   role: "Founder & CPA",
   credentials: "Ex Ernst & Young · CPA · Accounting & Finance",
-  bio: "Over 10 years in accounting and bookkeeping with Big-4 experience at Ernst & Young. Hamza leads Fincera with a collaborative approach—integrating global and local standards while turning complex challenges into actionable steps. Clients across real estate, hospitality, medical, nonprofits, and law firms rely on his team for clarity and compliance.",
+  bio: "Hamza spent more than a decade in accounting—including Big-4 work at Ernst & Young—before building Fincera for operators who needed a partner, not a portal. He leads with the same standard he used in large firms: accurate books, clear communication, and systems that survive growth. Clients in real estate, hospitality, healthcare, nonprofits, and professional services work with his team for clarity they can take to a board or a bank.",
   specializations: [
     "Real estate",
     "Hospitality",
@@ -425,54 +484,54 @@ export const faqs = [
   {
     question: "How do I know your remote bookkeepers are qualified?",
     answer:
-      "Every bookkeeper is a QuickBooks ProAdvisor with 5+ years of US accounting experience, supervised by a CPA with Big-4 (Ernst & Young LLP) background. We conduct background checks and ongoing training.",
+      "Every bookkeeper is a QuickBooks ProAdvisor with multi-year U.S. accounting experience, supervised by a CPA with Big-4 (Ernst & Young LLP) background. We run background checks and ongoing training—not a free-for-all contractor pool.",
   },
   {
     question: "Is my financial data safe with you?",
     answer:
-      "Yes. We use 256-bit encryption and multi-factor authentication. Our IT infrastructure is built to keep your financial information secure at all times.",
+      "Yes. We use 256-bit encryption and multi-factor authentication. Access is limited to the people working your engagement.",
   },
   {
     question: "What if I need help outside business hours?",
     answer:
-      "We offer availability aligned with your operational schedule. Your dedicated bookkeeper is an email or call away—including early mornings, late nights, or weekends when needed.",
+      "Our core hours are Mon–Wed & Fri, 8am–6pm ET (closed Thursday). For urgent items, your dedicated bookkeeper can arrange coverage outside that window when the work requires it.",
   },
   {
     question: "How does your pricing work? Are there hidden fees?",
     answer:
-      "Transparent, flat-rate pricing with no hidden fees. During your free consultation we assess your needs and provide a clear cost breakdown.",
+      "Flat-rate monthly pricing scoped to your volume and complexity. The free consultation produces a clear scope—no surprise line items for routine work.",
   },
   {
     question: "Can you handle my industry-specific accounting needs?",
     answer:
-      "Yes. We work with e-commerce, retail, professional services, healthcare, real estate, nonprofits, law firms, startups, SaaS, and more—tailored to your compliance requirements.",
+      "Yes. We work across e-commerce, professional services, healthcare, real estate, nonprofits, law firms, startups, SaaS, and more—with charts of accounts and workflows matched to how those businesses actually earn and spend.",
   },
   {
     question: "What if my current books are a mess?",
     answer:
-      "We specialize in cleanup engagements—organizing records, migrating data, and setting up streamlined systems so everything is accurate and up to date.",
+      "Cleanup is a normal first chapter. We organize history, migrate what matters, and lock in a close process so you are not stuck in permanent catch-up.",
   },
   {
     question: "How quickly can you get started?",
     answer:
-      "Most clients onboard within 1–2 business days with minimal disruption to your operations.",
+      "Most clients begin within one to two business days after access is granted, with a plan that minimizes disruption to your operations.",
   },
   {
     question: "What if I'm not tech-savvy?",
     answer:
-      "Remote accounting made simple. Your dedicated bookkeeper guides you through QuickBooks Online, Xero, or Wave—and can send customized monthly reports if you prefer not to log in.",
+      "You do not need to become a QuickBooks power user. Your bookkeeper guides setup and can deliver monthly reports by email if you prefer not to live in the software.",
   },
 ] as const;
 
 export const contactPage = {
-  eyebrow: "Let's build a brighter future for your business—together",
-  title: "Work with New York's top accounting experts",
+  eyebrow: "Start with a conversation",
+  title: "Thirty minutes. A clear picture of your books.",
   subtitle:
-    "Schedule your free consultation with our CPA. Choose a time below or send us a message—we'll respond within 24 hours.",
+    "Book a free discovery call with a Fincera CPA, or send a note—we typically reply within a day. Bring questions about cleanup, pricing, or whether Growth vs. Essentials fits.",
   calendlyNote:
     "30-minute discovery call. Web conferencing details provided upon confirmation. Google Meet invite sent after booking.",
-  reachTitle: "Reach us anytime",
-  techTitle: "Optimizing finances with smart technology",
+  reachTitle: "Talk to us directly",
+  techTitle: "We work inside your tools",
   techBody:
-    "Our professionals provide remote financial services with advanced tools for efficient operations, automation, and real-time data clarity.",
+    "QuickBooks Online, Xero, Wave, and the banks and apps already feeding your books. The goal is less tool sprawl—not another login to manage.",
 } as const;

@@ -4,7 +4,7 @@ import { ArrowUpRight, BookOpen, HelpCircle, Star } from "lucide-react";
 import { faqs, siteConfig } from "@/lib/site-config";
 import { GOOGLE_MAPS_REVIEWS_URL, googleReviewStats } from "@/lib/google-reviews";
 import { CtaSection } from "@/components/marketing/cta-section";
-import { PageIntro } from "@/components/marketing/page-intro";
+import { PageHero } from "@/components/marketing/page-hero";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
@@ -56,42 +56,38 @@ const resourceLinks = [
 export default function ResourcesPage() {
   return (
     <>
-      <section className="border-b border-border section-pad pb-12 lg:pb-16">
-        <SiteShell>
-          <Reveal>
-            <PageIntro label="Resources" />
-            <h1 className="display-xl mt-4 max-w-4xl font-display">
-              Financial clarity for growing businesses
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground lg:text-xl">
-              Start with verified client reviews and FAQs from {siteConfig.legalName}.
-              Long-form insights are on the roadmap.
-            </p>
-          </Reveal>
-        </SiteShell>
-      </section>
+      <PageHero
+        label="Resources"
+        title="Clarity before you commit"
+        description={`Verified client reviews and straight answers from ${siteConfig.legalName}. Long-form guides are on the roadmap.`}
+      />
 
       <section className="section-pad">
         <SiteShell>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="divide-y divide-border border-y border-border">
             {resourceLinks.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.05}>
+              <Reveal key={item.title} delay={index * 0.04}>
                 <Link
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-card/40 p-8 transition hover:border-primary/40"
+                  className="group grid gap-4 py-8 transition sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-8 sm:py-10"
                 >
-                  <item.icon className="h-6 w-6 text-primary" aria-hidden />
-                  <h2 className="mt-4 font-display text-2xl transition group-hover:text-accent">
-                    {item.title}
-                  </h2>
-                  <p className="mt-3 flex-1 text-base leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                  <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                  <item.icon
+                    className="h-6 w-6 text-primary"
+                    aria-hidden
+                  />
+                  <div>
+                    <h2 className="font-display text-2xl transition group-hover:text-accent lg:text-3xl">
+                      {item.title}
+                    </h2>
+                    <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent sm:justify-self-end">
                     Open
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               </Reveal>
@@ -104,17 +100,19 @@ export default function ResourcesPage() {
         <SiteShell>
           <Reveal>
             <h2 className="display-lg font-display">Quick answers</h2>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
               Top questions from founders evaluating remote bookkeeping.
             </p>
           </Reveal>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="mt-10 divide-y divide-border border-y border-border">
             {faqs.slice(0, 4).map((faq, index) => (
               <Reveal key={faq.question} delay={index * 0.04}>
-                <article className="rounded-2xl border border-border bg-background/50 p-6">
-                  <h3 className="font-display text-xl">{faq.question}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <article className="grid gap-3 py-8 lg:grid-cols-12 lg:gap-10">
+                  <h3 className="font-display text-xl lg:col-span-5 lg:text-2xl">
+                    {faq.question}
+                  </h3>
+                  <p className="text-base leading-relaxed text-muted-foreground lg:col-span-7 lg:text-lg">
                     {faq.answer}
                   </p>
                 </article>
@@ -122,7 +120,11 @@ export default function ResourcesPage() {
             ))}
           </div>
 
-          <Button asChild className="mt-10 h-12 rounded-full" size="lg">
+          <Button
+            asChild
+            className="mt-10 h-12 w-full rounded-full sm:w-auto"
+            size="lg"
+          >
             <Link href="/faq">
               View all FAQs
               <ArrowUpRight className="h-4 w-4" />

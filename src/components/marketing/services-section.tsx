@@ -17,12 +17,16 @@ export function ServicesSection() {
         <Reveal>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-4xl">
-              <h2 className="display-lg font-display">
-                Complete financial oversight.
-                <span className="block text-muted-foreground">
-                  Zero complexity.
+              <h2 className="display-lg max-w-3xl font-display text-balance">
+                Five chapters of the back office.
+                <span className="mt-2 block text-muted-foreground">
+                  One partner through all of them.
                 </span>
               </h2>
+              <p className="mt-4 max-w-xl text-base text-muted-foreground lg:text-lg">
+                Start with bookkeeping. Add AP, AR, payroll, or fractional CFO
+                when the business asks for more—without switching firms.
+              </p>
             </div>
             <Button asChild variant="outline" className="rounded-full">
               <Link href="/services">

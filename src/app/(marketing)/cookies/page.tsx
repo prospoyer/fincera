@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/marketing/page-intro";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { siteConfig } from "@/lib/site-config";
 
@@ -11,13 +12,16 @@ export default function CookiesPage() {
   return (
     <section className="section-pad">
       <SiteShell narrow>
-        <h1 className="display-lg font-display">Cookies Policy</h1>
+        <PageIntro label="Legal" />
+        <h1 className="display-lg mt-4 font-display text-balance">
+          Cookies Policy
+        </h1>
         <p className="mt-4 text-sm text-muted-foreground">
           Last updated: July 10, 2026
         </p>
 
-        <div className="prose-width mt-10 space-y-8 text-base leading-relaxed text-muted-foreground">
-          <section>
+        <div className="prose-width mt-10 divide-y divide-border border-y border-border text-base leading-relaxed text-muted-foreground">
+          <section className="py-8">
             <h2 className="font-display text-2xl text-foreground">
               What are cookies?
             </h2>
@@ -28,7 +32,7 @@ export default function CookiesPage() {
             </p>
           </section>
 
-          <section>
+          <section className="py-8">
             <h2 className="font-display text-2xl text-foreground">
               How we use cookies
             </h2>
@@ -39,7 +43,7 @@ export default function CookiesPage() {
             </p>
           </section>
 
-          <section>
+          <section className="py-8">
             <h2 className="font-display text-2xl text-foreground">
               Your choices
             </h2>
@@ -49,7 +53,7 @@ export default function CookiesPage() {
             </p>
           </section>
 
-          <section>
+          <section className="py-8">
             <h2 className="font-display text-2xl text-foreground">Contact</h2>
             <p className="mt-3">
               Questions? Email{" "}
