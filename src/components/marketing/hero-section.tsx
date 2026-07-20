@@ -9,48 +9,30 @@ const { hero } = storyBeats;
 
 export function HeroSection() {
   return (
-    <section
-      className="relative flex h-[calc(100svh-4rem)] max-h-[calc(100svh-4rem)] flex-col overflow-hidden lg:h-[calc(100svh-4.75rem)] lg:max-h-[calc(100svh-4.75rem)]"
-      aria-label="Introduction"
-    >
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero.jpg"
-          alt="Modern New York loft office at dusk—long conference table, floor-to-ceiling windows, and soft city lights"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        <div
-          className="absolute inset-0 bg-[linear-gradient(to_top,var(--background)_8%,color-mix(in_oklch,var(--background)_88%,transparent)_45%,color-mix(in_oklch,var(--background)_50%,transparent)_100%)] sm:bg-[linear-gradient(105deg,var(--background)_10%,color-mix(in_oklch,var(--background)_85%,transparent)_50%,color-mix(in_oklch,var(--background)_30%,transparent)_100%)]"
-          aria-hidden
-        />
-      </div>
-
-      <SiteShell className="relative flex min-h-0 flex-1 flex-col justify-end pb-5 pt-3 sm:pb-6 sm:pt-4 lg:pb-8 lg:pt-6">
-        <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-          <div className="w-full min-w-0 lg:col-span-7">
-            <p className="motion-safe-fade-up mb-2 text-xs font-medium text-accent sm:mb-3 sm:text-sm">
+    <section className="relative overflow-hidden" aria-label="Introduction">
+      <SiteShell className="pt-10 pb-6 sm:pt-14 lg:pt-20 lg:pb-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-20">
+          <div className="w-full min-w-0 lg:col-span-6">
+            <p className="motion-safe-fade-up mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
               {hero.kicker}
             </p>
 
-            <h1 className="motion-safe-fade-up font-display text-balance text-[clamp(1.85rem,4.8vw,3.5rem)] leading-[1.06] tracking-[-0.03em] [animation-delay:80ms]">
+            <h1 className="motion-safe-fade-up font-display text-balance text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] tracking-[-0.03em] [animation-delay:80ms]">
               {hero.title}
               <span className="mt-1 block text-muted-foreground">
                 {hero.titleMuted}
               </span>
             </h1>
 
-            <p className="motion-safe-fade-up mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground [animation-delay:160ms] sm:mt-4 sm:text-base lg:max-w-2xl lg:text-[1.05rem] lg:leading-relaxed">
+            <p className="motion-safe-fade-up mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground [animation-delay:160ms] lg:text-lg">
               {hero.body}
             </p>
 
-            <div className="motion-safe-fade-up mt-5 flex w-full flex-col gap-3 [animation-delay:240ms] sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="motion-safe-fade-up mt-7 flex w-full flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:flex-wrap sm:items-center">
               <Button
                 asChild
                 size="lg"
-                className="glow-brand h-11 w-full rounded-full bg-accent text-sm text-accent-foreground hover:bg-accent/90 sm:w-auto sm:px-7 sm:text-base"
+                className="glow-brand h-12 w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto sm:px-7"
               >
                 <Link href="/book">
                   Book a free discovery call
@@ -61,17 +43,17 @@ export function HeroSection() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="h-11 w-full rounded-full border-border/80 bg-background/40 text-sm backdrop-blur-sm sm:w-auto sm:px-7 sm:text-base"
+                className="h-12 w-full rounded-full sm:w-auto sm:px-7"
               >
                 <Link href="/services">See how we work</Link>
               </Button>
             </div>
 
-            <ul className="motion-safe-fade-up mt-5 space-y-2.5 border-t border-border/60 pt-4 [animation-delay:280ms] lg:hidden">
+            <ul className="motion-safe-fade-up mt-8 grid gap-x-6 gap-y-3 border-t border-border pt-6 [animation-delay:280ms] sm:grid-cols-2">
               {hero.bullets.map((item) => (
                 <li
                   key={item}
-                  className="flex gap-3 text-xs leading-snug text-muted-foreground sm:text-sm"
+                  className="flex gap-3 text-sm leading-snug text-muted-foreground"
                 >
                   <span
                     className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
@@ -83,36 +65,46 @@ export function HeroSection() {
             </ul>
           </div>
 
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="rounded-2xl border border-primary/25 bg-background/50 p-6 backdrop-blur-md xl:p-7">
-              <p className="text-sm font-semibold text-primary">
-                What changes in week one
-              </p>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
-                {hero.bullets.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                      aria-hidden
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+          <div className="motion-safe-fade-up relative lg:col-span-6 [animation-delay:200ms]">
+            <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-border lg:aspect-5/6 xl:aspect-4/5">
+              <Image
+                src="/images/hero.jpg"
+                alt="Modern New York loft office at dusk—long conference table, floor-to-ceiling windows, and soft city lights"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="(min-width: 1024px) 45vw, 100vw"
+              />
+              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-primary/85 p-5 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                  What changes in week one
+                </p>
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-primary-foreground/90">
+                  {hero.bullets.slice(0, 2).map((item) => (
+                    <li key={item} className="flex gap-2.5">
+                      <span
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+                        aria-hidden
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </SiteShell>
 
-      <div className="relative shrink-0 border-t border-border/80 bg-background/90 backdrop-blur-sm">
-        <SiteShell className="py-3.5 sm:py-4 lg:py-5">
-          <dl className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-8">
+      <div className="border-y border-border bg-muted/50">
+        <SiteShell className="py-5 lg:py-6">
+          <dl className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 lg:gap-10">
             {stats.map((item) => (
               <div key={item.label}>
-                <dt className="font-mono-stat text-lg text-accent sm:text-xl lg:text-2xl">
+                <dt className="font-mono-stat text-xl text-primary sm:text-2xl lg:text-3xl">
                   {item.value}
                 </dt>
-                <dd className="mt-0.5 text-[0.65rem] leading-snug text-muted-foreground sm:text-xs lg:text-sm">
+                <dd className="mt-1 text-xs leading-snug text-muted-foreground sm:text-sm">
                   {item.label}
                 </dd>
               </div>

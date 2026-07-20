@@ -54,38 +54,40 @@
 }
 
 :root {
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.96 0.005 95);
-  --card: oklch(0.13 0.02 218);
-  --card-foreground: oklch(0.96 0.005 95);
-  --popover: oklch(0.11 0.018 218);
-  --popover-foreground: oklch(0.96 0.005 95);
-  --primary: oklch(0.56 0.072 218);
-  --primary-foreground: oklch(0.98 0.005 95);
-  --secondary: oklch(0.17 0.025 218);
-  --secondary-foreground: oklch(0.92 0.01 95);
-  --muted: oklch(0.17 0.022 218);
-  --muted-foreground: oklch(0.72 0.02 218);
-  --accent: oklch(0.86 0.15 95);
-  --accent-foreground: oklch(0.22 0.05 95);
-  --destructive: oklch(0.62 0.2 25);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.86 0.15 95 / 45%);
-  --chart-1: oklch(0.56 0.072 218);
-  --chart-2: oklch(0.86 0.15 95);
-  --chart-3: oklch(0.45 0.06 218);
-  --chart-4: oklch(0.78 0.08 95);
-  --chart-5: oklch(0.35 0.04 218);
+  /* Light theme — cool paper white with the logo's navy ink + gold spark.
+     Navy carries authority (text, brand); gold is the highlight (fills, marks). */
+  --background: oklch(0.985 0.003 245);
+  --foreground: oklch(0.24 0.03 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.03 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.03 250);
+  --primary: oklch(0.4 0.082 248);
+  --primary-foreground: oklch(0.99 0.003 245);
+  --secondary: oklch(0.95 0.008 245);
+  --secondary-foreground: oklch(0.3 0.04 250);
+  --muted: oklch(0.955 0.006 245);
+  --muted-foreground: oklch(0.46 0.03 250);
+  --accent: oklch(0.8 0.145 85);
+  --accent-foreground: oklch(0.26 0.045 255);
+  --destructive: oklch(0.58 0.2 25);
+  --border: oklch(0.3 0.04 250 / 12%);
+  --input: oklch(0.3 0.04 250 / 16%);
+  --ring: oklch(0.4 0.082 248 / 45%);
+  --chart-1: oklch(0.4 0.082 248);
+  --chart-2: oklch(0.8 0.145 85);
+  --chart-3: oklch(0.55 0.07 248);
+  --chart-4: oklch(0.66 0.11 85);
+  --chart-5: oklch(0.7 0.05 248);
   --radius: 0.75rem;
-  --sidebar: oklch(0.1 0.018 218);
-  --sidebar-foreground: oklch(0.96 0.005 95);
-  --sidebar-primary: oklch(0.56 0.072 218);
-  --sidebar-primary-foreground: oklch(0.98 0.005 95);
-  --sidebar-accent: oklch(0.17 0.025 218);
-  --sidebar-accent-foreground: oklch(0.96 0.005 95);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.86 0.15 95 / 45%);
+  --sidebar: oklch(0.97 0.005 245);
+  --sidebar-foreground: oklch(0.24 0.03 250);
+  --sidebar-primary: oklch(0.4 0.082 248);
+  --sidebar-primary-foreground: oklch(0.99 0.003 245);
+  --sidebar-accent: oklch(0.95 0.008 245);
+  --sidebar-accent-foreground: oklch(0.24 0.03 250);
+  --sidebar-border: oklch(0.3 0.04 250 / 12%);
+  --sidebar-ring: oklch(0.4 0.082 248 / 45%);
 }
 
 @layer base {
@@ -119,7 +121,7 @@
   }
 
   ::selection {
-    background: oklch(0.86 0.15 95 / 30%);
+    background: oklch(0.8 0.145 85 / 32%);
     color: var(--foreground);
   }
 }
@@ -179,8 +181,8 @@
 
   .glow-brand {
     box-shadow:
-      0 0 0 1px oklch(0.86 0.15 95 / 28%),
-      0 16px 48px -16px oklch(0.86 0.15 95 / 22%);
+      0 1px 2px oklch(0.4 0.082 248 / 0.08),
+      0 14px 34px -14px oklch(0.4 0.082 248 / 0.28);
   }
 
   .animate-marquee {

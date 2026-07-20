@@ -62,6 +62,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#f7f8fb",
 };
 
 export default function RootLayout({
@@ -72,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${montserrat.variable} ${figtree.variable} ${jetbrainsMono.variable} h-full overflow-x-hidden`}
+      className={`${montserrat.variable} ${figtree.variable} ${jetbrainsMono.variable} h-full overflow-x-hidden`}
     >
       <body className="min-h-full w-full overflow-x-hidden">
         <JsonLd />

@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0d0d0d",
-          color: "#f5f5f4",
+          background: "#f7f8fb",
+          color: "#1b3a56",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -26,7 +26,7 @@ export default function OpenGraphImage() {
               fontSize: 28,
               letterSpacing: "0.2em",
               textTransform: "uppercase",
-              color: "#e8c547",
+              color: "#1b3a56",
             }}
           >
             Fincera Accounting
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
             Financial clarity for growth-minded businesses
           </div>
         </div>
-        <div style={{ fontSize: 28, color: "#a8b4bc" }}>
+        <div style={{ fontSize: 28, color: "#5a6b7a" }}>
           Bookkeeping · Tax · Payroll · Fractional CFO · New York
         </div>
       </div>

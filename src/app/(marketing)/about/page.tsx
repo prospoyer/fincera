@@ -57,7 +57,9 @@ export default function AboutPage() {
               <p className="mt-2 font-display text-2xl text-primary">
                 {founder.name}
               </p>
-              <p className="mt-2 text-base text-accent">{founder.role}</p>
+              <p className="mt-2 text-base font-medium text-primary">
+                {founder.role}
+              </p>
               <p className="mt-2 text-sm font-medium text-muted-foreground">
                 {founder.credentials}
               </p>

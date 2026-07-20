@@ -28,7 +28,7 @@ Calm authority. Human precision. NYC institutional trust without coldness.
 ## Design Principles
 
 1. **Show the partnership, not the product chrome** — lead with people, process, and outcomes; avoid dashboard cosplay.
-2. **Committed color, restrained surface** — teal + gold from the logo on pure black; no off-brand warm/copper tones.
+2. **Committed color, restrained surface** — navy + gold from the logo on a cool off-white paper surface; navy carries text/authority, gold is reserved for fills and marks. No off-brand warm/copper tones and no cream/sand body tint.
 3. **One voice per fold** — each section earns attention; no identical card grids or repeated section scaffolds.
 4. **Imagery when the brief implies place** — NYC, offices, teams; photography over decorative UI panels.
 5. **Expert confidence in copy** — direct, specific, no hype adjectives. Preserve facts (services, reviews, pricing, founder credentials); rewrite marketing language as storytelling, never clone the old site verbatim.

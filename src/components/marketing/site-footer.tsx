@@ -51,7 +51,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-primary hover:text-accent"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-primary hover:text-primary"
                 >
                   <Icon className="h-4 w-4 fill-current" />
                 </a>
@@ -91,7 +91,7 @@ export function SiteFooter() {
                   <li key={service.slug}>
                     <Link
                       href={`/services#${service.slug}`}
-                      className="text-sm text-muted-foreground transition hover:text-accent"
+                      className="text-sm text-muted-foreground transition hover:text-primary"
                     >
                       {service.title}
                     </Link>
@@ -129,7 +129,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-accent"
+                      className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-primary"
                     >
                       {link.label}
                       <ArrowUpRight className="h-3 w-3" />
@@ -140,7 +140,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground transition hover:text-accent"
+                      className="text-sm text-muted-foreground transition hover:text-primary"
                     >
                       {link.label}
                     </Link>
@@ -150,7 +150,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground transition hover:text-accent"
+                      className="text-sm text-muted-foreground transition hover:text-primary"
                     >
                       {link.label}
                     </Link>

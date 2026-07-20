@@ -11,7 +11,7 @@ export function ProcessSection() {
       <SiteShell>
         <Reveal>
           <div className="max-w-3xl">
-            <p className="text-sm font-medium uppercase tracking-[0.16em] text-accent">
+            <p className="text-sm font-medium uppercase tracking-[0.16em] text-primary">
               Onboarding
             </p>
             <h2 className="display-lg mt-4 font-display text-balance">
@@ -30,7 +30,7 @@ export function ProcessSection() {
               <Reveal delay={index * 0.04}>
                 <div className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-6 gap-y-3 border-t border-border py-8 sm:gap-x-10 sm:py-10 lg:grid-cols-[8rem_1fr] lg:py-12">
                   <span
-                    className="font-mono-stat text-4xl leading-none text-accent/90 sm:text-5xl lg:text-6xl"
+                    className="font-mono-stat text-4xl leading-none text-primary/85 sm:text-5xl lg:text-6xl"
                     aria-hidden
                   >
                     {step.step}

@@ -45,7 +45,7 @@ export default function ServicesPage() {
                       <h2 className="mt-5 font-display text-3xl text-balance sm:text-4xl lg:text-5xl">
                         {service.title}
                       </h2>
-                      <p className="mt-3 text-base font-medium text-accent">
+                      <p className="mt-3 text-base font-medium text-primary">
                         {service.tagline}
                       </p>
                     </div>

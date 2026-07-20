@@ -27,13 +27,13 @@ export function SiteHeader() {
       pathname === href
         ? "font-medium text-foreground"
         : accent
-          ? "text-accent"
+          ? "font-medium text-primary"
           : "text-muted-foreground"
     );
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <SiteShell className="flex h-16 items-center justify-between lg:h-[4.75rem]">
+      <SiteShell className="flex h-[4.5rem] items-center justify-between lg:h-20">
         <Link
           href="/"
           className="group flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -41,9 +41,10 @@ export function SiteHeader() {
           <Image
             src="/brand/logo.png"
             alt="Fincera Accounting"
-            width={168}
-            height={48}
-            className="h-9 w-auto transition group-hover:opacity-90 lg:h-10"
+            width={210}
+            height={60}
+            priority
+            className="h-11 w-auto transition group-hover:opacity-90 lg:h-14"
           />
         </Link>
 
@@ -100,9 +101,9 @@ export function SiteHeader() {
                 <Image
                   src="/brand/logo.png"
                   alt="Fincera Accounting"
-                  width={168}
-                  height={48}
-                  className="h-8 w-auto max-w-[9.5rem] object-contain object-left"
+                  width={180}
+                  height={52}
+                  className="h-10 w-auto max-w-[11rem] object-contain object-left"
                 />
               </Link>
             </SheetHeader>
@@ -120,8 +121,8 @@ export function SiteHeader() {
                   className={cn(
                     "rounded-lg px-3 py-3.5 text-base font-medium transition",
                     pathname === link.href
-                      ? "bg-primary/15 text-accent"
-                      : "text-foreground hover:bg-muted/60 hover:text-accent"
+                      ? "bg-primary/10 text-primary"
+                      : "text-foreground hover:bg-muted hover:text-primary"
                   )}
                 >
                   {link.label}

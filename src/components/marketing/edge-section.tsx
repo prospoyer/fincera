@@ -12,7 +12,7 @@ export function EdgeSection() {
       <SiteShell>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-20">
           <Reveal className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <p className="text-sm font-medium uppercase tracking-[0.16em] text-accent">
+            <p className="text-sm font-medium uppercase tracking-[0.16em] text-primary">
               The Fincera edge
             </p>
             <h2 className="display-lg mt-4 font-display text-balance">
@@ -36,7 +36,7 @@ export function EdgeSection() {
                   }
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="font-mono-stat text-sm text-accent/80">
+                    <span className="font-mono-stat text-sm text-primary/70">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <p className="text-sm font-medium text-muted-foreground">

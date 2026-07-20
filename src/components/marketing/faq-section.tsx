@@ -61,7 +61,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         <span className="flex min-h-11 items-start justify-between gap-4">
           <span className="text-balance">{question}</span>
           <span
-            className="mt-0.5 shrink-0 text-accent transition group-open:rotate-45"
+            className="mt-0.5 shrink-0 text-primary transition group-open:rotate-45"
             aria-hidden
           >
             +

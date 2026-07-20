@@ -18,7 +18,7 @@ export default function MarketingLayout({
       <SiteHeader />
       <main
         id="main-content"
-        className="min-h-screen w-full overflow-x-hidden pt-16 lg:pt-[4.75rem]"
+        className="min-h-screen w-full overflow-x-hidden pt-[4.5rem] lg:pt-20"
       >
         {children}
       </main>

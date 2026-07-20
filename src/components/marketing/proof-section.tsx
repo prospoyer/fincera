@@ -53,7 +53,7 @@ export function ProofSection() {
                   className="h-7 w-7"
                 />
                 <StarRating />
-                <p className="text-sm font-medium text-accent">
+                <p className="text-sm font-medium text-primary">
                   {googleReviewStats.rating}.0 · {googleReviewStats.count} Google
                   reviews
                 </p>
@@ -80,7 +80,7 @@ export function ProofSection() {
             <div className="absolute inset-y-0 left-0 w-1 bg-accent" aria-hidden />
             <div className="grid gap-10 p-8 sm:p-10 lg:grid-cols-12 lg:gap-16 lg:p-14 xl:p-16">
               <div className="lg:col-span-7">
-                <span className="text-sm font-medium uppercase tracking-[0.14em] text-accent">
+                <span className="text-sm font-medium uppercase tracking-[0.14em] text-primary">
                   {featuredStudy.industry}
                 </span>
                 <blockquote className="mt-6 font-display text-3xl leading-[1.15] text-balance sm:text-4xl lg:text-5xl">

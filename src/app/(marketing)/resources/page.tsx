@@ -78,14 +78,14 @@ export default function ResourcesPage() {
                     aria-hidden
                   />
                   <div>
-                    <h2 className="font-display text-2xl transition group-hover:text-accent lg:text-3xl">
+                    <h2 className="font-display text-2xl transition group-hover:text-primary lg:text-3xl">
                       {item.title}
                     </h2>
                     <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">
                       {item.description}
                     </p>
                   </div>
-                  <span className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent sm:justify-self-end">
+                  <span className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary sm:justify-self-end">
                     Open
                     <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                   </span>

@@ -20,7 +20,7 @@ export function WhyFinceraSection() {
           {whyChoose.map((item) => (
             <StaggerItem key={item.title}>
               <article className="h-full border-t border-accent/30 pt-6">
-                <p className="text-sm font-medium text-accent">{item.subtitle}</p>
+                <p className="text-sm font-medium text-primary">{item.subtitle}</p>
                 <h3 className="mt-3 font-display text-2xl">{item.title}</h3>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                   {item.body}

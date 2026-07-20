@@ -41,7 +41,7 @@ export default function ReviewsPage() {
                 aria-hidden
               />
             ))}
-            <p className="font-display text-xl text-accent sm:text-2xl">
+            <p className="font-display text-xl text-primary sm:text-2xl">
               {googleReviewStats.rating}.0
             </p>
             <p className="text-sm text-muted-foreground sm:text-base">

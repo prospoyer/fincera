@@ -109,7 +109,7 @@ export function CalendlyEmbed({ url }: CalendlyEmbedProps) {
         </p>
         <Link
           href="#contact-form"
-          className="mt-6 inline-block text-sm font-medium text-accent underline-offset-4 hover:underline"
+          className="mt-6 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
         >
           Jump to the form
         </Link>

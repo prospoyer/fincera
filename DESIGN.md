@@ -2,21 +2,24 @@
 
 ## Visual Theme
 
-Committed brand on pure black. **Teal** (`primary`) for Fincera identity; **gold** (`accent`) for ACCOUNTING line, CTAs, and highlights.
+Light institutional finance: a cool off-white paper surface carrying the logo's palette. **Navy** (`primary`) is the authority color — headlines, eyebrows, labels, icons, brand marks. **Gold** (`accent`) is the spark, reserved for *fills* (CTAs, badges, dots, the accent bar) and star ratings — never small body/label text, where it fails contrast on light. Warmth lives in the gold accents and imagery, not the background.
 
 ## Color Palette (OKLCH)
 
 | Role | Token | Value |
 |------|-------|-------|
-| Background | `--background` | `oklch(0.08 0 0)` |
-| Surface | `--card` | `oklch(0.13 0.02 218)` |
-| Ink | `--foreground` | `oklch(0.96 0.005 95)` |
-| Teal (brand) | `--primary` | `oklch(0.56 0.072 218)` |
-| Gold (accent) | `--accent` | `oklch(0.86 0.15 95)` |
-| Gold on fill | `--accent-foreground` | `oklch(0.22 0.05 95)` |
-| Muted text | `--muted-foreground` | `oklch(0.72 0.02 218)` |
+| Background | `--background` | `oklch(0.985 0.003 245)` (cool off-white) |
+| Surface | `--card` | `oklch(1 0 0)` (white) |
+| Ink | `--foreground` | `oklch(0.24 0.03 250)` (deep navy) |
+| Navy (brand) | `--primary` | `oklch(0.4 0.082 248)` |
+| Gold (accent) | `--accent` | `oklch(0.8 0.145 85)` |
+| Navy on gold fill | `--accent-foreground` | `oklch(0.26 0.045 255)` |
+| Muted text | `--muted-foreground` | `oklch(0.46 0.03 250)` |
+| Border | `--border` | `oklch(0.3 0.04 250 / 12%)` (navy alpha) |
 
-**Logo:** `/public/brand/logo.png` — teal F mark + FINCERA / gold ACCOUNTING on black.
+**Contrast rule:** gold is a fill/mark color on light, not a text color. Anything that reads as text or an icon-label uses navy (`text-primary`) or ink (`text-foreground`); gold text only appears on a navy surface (e.g. the hero overlay card).
+
+**Logo:** `/public/brand/logo.png` — navy F mark + FINCERA wordmark / gold ACCOUNTING. Reads cleanly on the off-white body.
 
 ## Typography
 
@@ -30,8 +33,8 @@ Committed brand on pure black. **Teal** (`primary`) for Fincera identity; **gold
 
 ## Components
 
-- **Buttons:** Rounded-full primary with white text on copper fill; outline secondary on dark surface.
-- **Cards:** Use sparingly. Prefer open sections with borders/dividers over nested card stacks.
+- **Buttons:** Rounded-full primary CTA is a gold fill with navy text; outline secondary uses a navy-alpha border on the off-white surface.
+- **Cards:** Use sparingly. Prefer open sections with borders/dividers over nested card stacks. White cards lift off the off-white body; a `bg-muted`/`bg-card` tint marks sunken bands for rhythm.
 - **Section cadence:** No uppercase tracked eyebrow on every section. Page-level intro only on inner routes.
 
 ## Motion
@@ -43,7 +46,7 @@ Committed brand on pure black. **Teal** (`primary`) for Fincera identity; **gold
 
 ## Imagery
 
-- Hero: full-bleed or large architectural/office photography (Unsplash verified)
+- Hero: large architectural/office photography held in a rounded, bordered panel beside the headline (dark photo reads as premium contrast against the off-white page), with a navy glass card overlaying the image bottom.
 - Alt text describes scene specifically
 
 ## Layout
