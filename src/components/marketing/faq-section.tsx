@@ -56,8 +56,8 @@ export function FaqSection({ variant = "home" }: FaqSectionProps) {
 
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   return (
-    <details className="group py-5 lg:py-6">
-      <summary className="cursor-pointer list-none font-display text-lg marker:content-none lg:text-xl">
+    <details className="group py-4 sm:py-5 lg:py-6">
+      <summary className="cursor-pointer list-none font-display text-base marker:content-none sm:text-lg lg:text-xl">
         <span className="flex min-h-11 items-start justify-between gap-4">
           <span className="text-balance">{question}</span>
           <span

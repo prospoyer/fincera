@@ -45,11 +45,11 @@ export default function ServicesPage() {
                 <Reveal key={service.slug} delay={index * 0.04}>
                   <article
                     id={service.slug}
-                    className="scroll-mt-28 grid items-start gap-8 py-12 sm:gap-10 sm:py-14 lg:grid-cols-12 lg:gap-16 lg:py-20"
+                    className="scroll-mt-28 grid items-start gap-6 py-10 sm:gap-8 sm:py-14 lg:grid-cols-12 lg:gap-16 lg:py-20"
                   >
                     <div className="lg:col-span-5">
                       <Icon className="h-7 w-7 text-primary sm:h-8 sm:w-8" />
-                      <h2 className="mt-5 font-display text-3xl text-balance sm:text-4xl lg:text-5xl">
+                      <h2 className="mt-4 font-display text-2xl text-balance sm:mt-5 sm:text-3xl lg:text-4xl lg:text-5xl">
                         {service.title}
                       </h2>
                       <p className="mt-3 text-base font-medium text-primary">

@@ -24,19 +24,19 @@ export function ProcessSection() {
           </div>
         </Reveal>
 
-        <ol className="mt-14 space-y-0 sm:mt-16">
+        <ol className="mt-12 space-y-0 sm:mt-16">
           {processSteps.map((step, index) => (
             <li key={step.step}>
               <Reveal delay={index * 0.04}>
-                <div className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-6 gap-y-3 border-t border-border py-8 sm:gap-x-10 sm:py-10 lg:grid-cols-[8rem_1fr] lg:py-12">
+                <div className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-4 gap-y-2 border-t border-border py-6 sm:gap-x-10 sm:py-10 lg:grid-cols-[8rem_1fr] lg:py-12">
                   <span
-                    className="font-mono-stat text-4xl leading-none text-primary/85 sm:text-5xl lg:text-6xl"
+                    className="font-mono-stat text-3xl leading-none text-primary/85 sm:text-5xl lg:text-6xl"
                     aria-hidden
                   >
                     {step.step}
                   </span>
                   <div className="min-w-0 self-center">
-                    <h3 className="font-display text-2xl sm:text-3xl">
+                    <h3 className="font-display text-xl sm:text-2xl lg:text-3xl">
                       {step.title}
                     </h3>
                     <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground lg:text-lg">

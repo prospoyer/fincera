@@ -28,8 +28,8 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
-      <SiteShell className="py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <SiteShell className="py-12 sm:py-16 lg:py-20">
+        <div className="grid gap-10 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/">
               <Image
@@ -75,7 +75,7 @@ export function SiteFooter() {
                 <Mail className="h-4 w-4 text-primary" />
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="transition hover:text-foreground"
+                  className="break-all transition hover:text-foreground"
                 >
                   {siteConfig.email}
                 </a>

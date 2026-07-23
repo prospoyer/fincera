@@ -37,17 +37,17 @@ export function ServicesSection() {
           </div>
         </Reveal>
 
-        <StaggerChildren className="mt-12 grid gap-8 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerChildren className="mt-10 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = serviceIconMap[service.icon] ?? BookOpen;
             return (
               <StaggerItem key={service.slug}>
                 <Link
                   href={`/services#${service.slug}`}
-                  className="group block h-full border-t border-border pt-8 transition-colors hover:border-primary/40"
+                  className="group block h-full border-t border-border pt-6 transition-colors hover:border-primary/40 sm:pt-8"
                 >
                   <Icon className="h-5 w-5 text-primary" aria-hidden />
-                  <h3 className="mt-5 font-display text-2xl lg:text-3xl">
+                  <h3 className="mt-4 font-display text-xl sm:mt-5 sm:text-2xl lg:text-3xl">
                     {service.title}
                   </h3>
                   <p className="mt-3 text-base leading-relaxed text-muted-foreground">

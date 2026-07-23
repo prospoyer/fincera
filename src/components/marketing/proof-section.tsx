@@ -75,15 +75,15 @@ export function ProofSection() {
         </Reveal>
 
         {/* Quote-led featured case */}
-        <Reveal className="mt-14 sm:mt-16">
-          <article className="relative overflow-hidden rounded-none border border-border bg-card/40 lg:rounded-2xl">
-            <div className="absolute inset-y-0 left-0 w-1 bg-accent" aria-hidden />
-            <div className="grid gap-10 p-8 sm:p-10 lg:grid-cols-12 lg:gap-16 lg:p-14 xl:p-16">
+        <Reveal className="mt-12 sm:mt-16">
+          <article className="relative overflow-hidden rounded-2xl border border-border bg-card/40">
+            <div className="absolute inset-y-0 left-0 hidden w-1 bg-accent sm:block" aria-hidden />
+            <div className="grid gap-8 p-5 sm:gap-10 sm:p-8 lg:grid-cols-12 lg:gap-16 lg:p-14 xl:p-16">
               <div className="lg:col-span-7">
                 <span className="text-sm font-medium uppercase tracking-[0.14em] text-primary">
                   {featuredStudy.industry}
                 </span>
-                <blockquote className="mt-6 font-display text-3xl leading-[1.15] text-balance sm:text-4xl lg:text-5xl">
+                <blockquote className="mt-5 font-display text-2xl leading-[1.15] text-balance sm:mt-6 sm:text-3xl lg:text-5xl">
                   &ldquo;{featuredStudy.quote}&rdquo;
                 </blockquote>
                 <footer className="mt-8 text-base text-muted-foreground">
@@ -94,7 +94,7 @@ export function ProofSection() {
                   {featuredStudy.role}
                 </footer>
               </div>
-              <div className="flex flex-col justify-end gap-8 border-t border-border pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0">
+              <div className="flex flex-col justify-end gap-6 border-t border-border pt-6 sm:gap-8 sm:pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-wide text-foreground">
                     Problem
@@ -120,7 +120,7 @@ export function ProofSection() {
         <div className="mt-4 divide-y divide-border border-b border-border sm:mt-6">
           {otherStudies.map((study, index) => (
             <Reveal key={study.industry} delay={index * 0.05}>
-              <article className="grid gap-6 py-10 sm:gap-8 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-12">
+              <article className="grid gap-5 py-8 sm:gap-6 sm:py-10 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-12">
                 <div className="lg:col-span-4">
                   <span className="text-sm font-medium text-primary">
                     {study.industry}
@@ -183,7 +183,7 @@ export function ProofSection() {
           </div>
         </Reveal>
 
-        <StaggerChildren className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-10">
+        <StaggerChildren className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
           {complementaryReviews.map((item) => (
             <StaggerItem key={item.id}>
               <blockquote className="flex h-full flex-col border-t border-border pt-6">

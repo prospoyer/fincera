@@ -138,8 +138,8 @@ export default function AboutPage() {
       <section className="border-y border-border bg-card/25 section-pad">
         <SiteShell>
           <Reveal>
-            <blockquote className="max-w-4xl border-l-2 border-accent pl-6 lg:pl-10">
-              <p className="font-display text-2xl leading-snug text-balance sm:text-3xl lg:text-4xl xl:text-5xl">
+            <blockquote className="max-w-4xl border-l-2 border-accent pl-4 sm:pl-6 lg:pl-10">
+              <p className="font-display text-xl leading-snug text-balance sm:text-2xl lg:text-4xl xl:text-5xl">
                 &ldquo;Hamza turns complexity into clarity.&rdquo;
               </p>
               <footer className="mt-6 text-sm text-muted-foreground sm:mt-8 sm:text-base">

@@ -17,12 +17,12 @@ export function StrugglesSection() {
           </p>
         </Reveal>
 
-        <div className="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-20">
+        <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-2 lg:gap-20">
           <div>
             <p className="text-sm font-medium text-muted-foreground">
               Before a partner owns the books
             </p>
-            <StaggerChildren className="mt-8 space-y-8">
+            <StaggerChildren className="mt-6 space-y-7 sm:mt-8 sm:space-y-8">
               {recognition.before.map((item) => (
                 <StaggerItem key={item.title}>
                   <article>
@@ -38,11 +38,11 @@ export function StrugglesSection() {
             </StaggerChildren>
           </div>
 
-          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-8 sm:p-10">
+          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-8 lg:p-10">
             <p className="text-sm font-medium text-primary">
               After Fincera is in the loop
             </p>
-            <StaggerChildren className="mt-8 space-y-8">
+            <StaggerChildren className="mt-6 space-y-7 sm:mt-8 sm:space-y-8">
               {recognition.after.map((item) => (
                 <StaggerItem key={item.title}>
                   <article>

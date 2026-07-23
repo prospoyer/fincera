@@ -39,7 +39,7 @@ export default function PricingPage() {
 
       <section className="section-pad">
         <SiteShell>
-          <div className="grid gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
             {pricingTiers.map((tier, index) => (
               <Reveal
                 key={tier.name}
@@ -50,7 +50,7 @@ export default function PricingPage() {
               >
                 <article
                   className={cn(
-                    "relative flex h-full flex-col rounded-2xl border p-6 sm:p-8 lg:p-10 xl:p-12",
+                    "relative flex h-full flex-col rounded-2xl border p-5 sm:p-8 lg:p-10 xl:p-12",
                     tier.highlighted
                       ? "border-accent/40 bg-accent/8 glow-brand"
                       : "border-border bg-card/30"
@@ -117,7 +117,7 @@ export default function PricingPage() {
         <SiteShell>
           <Reveal>
             <blockquote className="max-w-4xl">
-              <p className="font-display text-2xl leading-snug text-balance sm:text-3xl lg:text-4xl xl:text-5xl">
+              <p className="font-display text-xl leading-snug text-balance sm:text-2xl lg:text-4xl xl:text-5xl">
                 &ldquo;They give a lot for a very fair price.&rdquo;
               </p>
               <footer className="mt-6 text-sm text-muted-foreground sm:mt-8 sm:text-base">

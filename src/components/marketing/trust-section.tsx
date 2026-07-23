@@ -18,10 +18,10 @@ export function TrustSection() {
           </p>
         </Reveal>
 
-        <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <StaggerChildren className="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8">
           {trustBadges.map((badge) => (
             <StaggerItem key={badge.title}>
-              <article className="flex h-full flex-col rounded-2xl border border-border bg-background/50 p-6 lg:p-8">
+              <article className="flex h-full flex-col rounded-2xl border border-border bg-background/50 p-5 sm:p-6 lg:p-8">
                 <div className="flex h-12 items-center">
                   <Image
                     src={badge.image}

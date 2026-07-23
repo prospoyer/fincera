@@ -9,7 +9,7 @@ export function CtaSection() {
     <section className="section-pad">
       <SiteShell>
         <Reveal>
-          <div className="grid gap-8 rounded-3xl border border-accent/25 bg-accent/10 px-5 py-10 sm:gap-10 sm:px-8 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-16 lg:py-20">
+          <div className="grid gap-6 rounded-2xl border border-accent/25 bg-accent/10 px-4 py-8 sm:gap-10 sm:rounded-3xl sm:px-8 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-16 lg:py-20">
             <div className="lg:col-span-7">
               <h2 className="display-lg font-display text-balance">
                 Tell us where the books hurt.

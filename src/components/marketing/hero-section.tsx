@@ -10,14 +10,14 @@ const { hero } = storyBeats;
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden" aria-label="Introduction">
-      <SiteShell className="pt-10 pb-6 sm:pt-14 lg:pt-20 lg:pb-10">
+      <SiteShell className="pt-6 pb-4 sm:pt-10 sm:pb-6 lg:pt-20 lg:pb-10">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-20">
           <div className="w-full min-w-0 lg:col-span-6">
             <p className="motion-safe-fade-up mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
               {hero.kicker}
             </p>
 
-            <h1 className="motion-safe-fade-up font-display text-balance text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] tracking-[-0.03em] [animation-delay:80ms]">
+            <h1 className="motion-safe-fade-up font-display text-balance text-[clamp(1.75rem,4.5vw+0.5rem,3.75rem)] leading-[1.05] tracking-[-0.03em] [animation-delay:80ms]">
               {hero.title}
               <span className="mt-1 block text-muted-foreground">
                 {hero.titleMuted}
@@ -28,7 +28,7 @@ export function HeroSection() {
               {hero.body}
             </p>
 
-            <div className="motion-safe-fade-up mt-7 flex w-full flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="motion-safe-fade-up mt-6 flex w-full flex-col gap-3 [animation-delay:240ms] sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
               <Button
                 asChild
                 size="lg"
@@ -49,7 +49,7 @@ export function HeroSection() {
               </Button>
             </div>
 
-            <ul className="motion-safe-fade-up mt-8 grid gap-x-6 gap-y-3 border-t border-border pt-6 [animation-delay:280ms] sm:grid-cols-2">
+            <ul className="motion-safe-fade-up mt-6 grid gap-x-6 gap-y-3 border-t border-border pt-5 [animation-delay:280ms] sm:mt-8 sm:grid-cols-2 sm:pt-6">
               {hero.bullets.map((item) => (
                 <li
                   key={item}
@@ -75,7 +75,7 @@ export function HeroSection() {
                 className="object-cover object-center"
                 sizes="(min-width: 1024px) 45vw, 100vw"
               />
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-primary/85 p-5 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
+              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/15 bg-primary/85 p-4 backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                   What changes in week one
                 </p>
@@ -97,7 +97,7 @@ export function HeroSection() {
       </SiteShell>
 
       <div className="border-y border-border bg-muted/50">
-        <SiteShell className="py-5 lg:py-6">
+        <SiteShell className="py-4 lg:py-6">
           <dl className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 lg:gap-10">
             {stats.map((item) => (
               <div key={item.label}>

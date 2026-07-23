@@ -69,7 +69,7 @@ export function ContactForm({ className }: ContactFormProps) {
         role="status"
         aria-live="polite"
         className={cn(
-          "flex flex-col items-center justify-center rounded-2xl border border-primary/20 bg-primary/5 px-8 py-16 text-center",
+          "flex flex-col items-center justify-center rounded-2xl border border-primary/20 bg-primary/5 px-5 py-12 text-center sm:px-8 sm:py-16",
           className
         )}
       >

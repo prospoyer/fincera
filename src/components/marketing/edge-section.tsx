@@ -10,7 +10,7 @@ export function EdgeSection() {
   return (
     <section className="border-y border-border bg-card/25 section-pad">
       <SiteShell>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-20">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16 xl:gap-20">
           <Reveal className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <p className="text-sm font-medium uppercase tracking-[0.16em] text-primary">
               The Fincera edge
@@ -43,7 +43,7 @@ export function EdgeSection() {
                       {pillar.subtitle}
                     </p>
                   </div>
-                  <h3 className="mt-4 max-w-xl font-display text-3xl leading-tight lg:text-4xl">
+                  <h3 className="mt-4 max-w-xl font-display text-2xl leading-tight sm:text-3xl lg:text-4xl">
                     {pillar.title}
                   </h3>
                   <p className="mt-5 max-w-prose text-base leading-relaxed text-muted-foreground lg:text-lg">
@@ -54,8 +54,8 @@ export function EdgeSection() {
             ))}
 
             <Reveal delay={0.2}>
-              <blockquote className="mt-12 border-l-2 border-accent pl-6 lg:mt-16 lg:pl-8">
-                <p className="font-display text-2xl leading-snug text-foreground/95 lg:text-3xl">
+              <blockquote className="mt-10 border-l-2 border-accent pl-4 sm:mt-12 sm:pl-6 lg:mt-16 lg:pl-8">
+                <p className="font-display text-xl leading-snug text-foreground/95 sm:text-2xl lg:text-3xl">
                   Software moves transactions. Judgment moves decisions. You get
                   both.
                 </p>

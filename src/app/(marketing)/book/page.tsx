@@ -36,7 +36,7 @@ export default function BookPage() {
 
       <section className="section-pad">
         <SiteShell>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-20">
             <div className="lg:col-span-5">
               <Reveal>
                 <div>
@@ -111,7 +111,7 @@ export default function BookPage() {
 
             <div className="lg:col-span-7" id="contact-form">
               <Reveal delay={0.1}>
-                <div className="border-t border-border pt-10 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0 xl:pl-16">
+                <div className="border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0 xl:pl-12">
                   <h2 className="font-display text-2xl sm:text-3xl">
                     Or send us a message
                   </h2>
