@@ -18,7 +18,3 @@
 finceraaccounting.com, www.finceraaccounting.com {
 	import fincera_proxy
 }
-
-{$PUBLIC_HOSTNAME} {
-	import fincera_proxy
-}

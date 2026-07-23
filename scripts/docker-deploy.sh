@@ -62,7 +62,6 @@ elif [[ -f .env.local ]]; then
 else
   cp .env.example "$ENV_FILE"
 fi
-echo "PUBLIC_HOSTNAME=finceraaccounting.com" >> "$ENV_FILE"
 $SCP "$ENV_FILE" "ec2-user@$PUBLIC_IP:/opt/fincera/.env"
 rm -f "$ENV_FILE"
 
