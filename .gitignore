@@ -39,6 +39,7 @@ yarn-error.log*
 # agent / IDE tooling (not part of the app)
 .agents/
 .claude/
+.codex/
 .cursor/
 .impeccable/
 

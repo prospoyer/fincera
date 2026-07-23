@@ -82,10 +82,17 @@ aws ec2 wait instance-running --instance-ids "$INSTANCE_ID"
 PUBLIC_IP=$(aws ec2 describe-instances --instance-ids "$INSTANCE_ID" \
   --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
 
+echo "→ Allocating Elastic IP..."
+EIP_ALLOC=$(aws ec2 allocate-address --domain vpc --query 'AllocationId' --output text)
+aws ec2 associate-address --instance-id "$INSTANCE_ID" --allocation-id "$EIP_ALLOC" >/dev/null
+PUBLIC_IP=$(aws ec2 describe-addresses --allocation-ids "$EIP_ALLOC" \
+  --query 'Addresses[0].PublicIp' --output text)
+
 cat > "$STATE_FILE" <<EOF
 {
   "instanceId": "$INSTANCE_ID",
   "publicIp": "$PUBLIC_IP",
+  "elasticIpAllocationId": "$EIP_ALLOC",
   "region": "$AWS_REGION",
   "keyPath": "$KEY_PATH",
   "securityGroupId": "$SG_ID"
@@ -95,7 +102,7 @@ EOF
 echo ""
 echo "✓ EC2 ready"
 echo "  Instance: $INSTANCE_ID"
-echo "  Public IP: $PUBLIC_IP"
+echo "  Elastic IP: $PUBLIC_IP ($EIP_ALLOC)"
 echo "  SSH: ssh -i $KEY_PATH ec2-user@$PUBLIC_IP"
 echo ""
 echo "Next: ./scripts/ec2-deploy.sh"

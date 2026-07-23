@@ -27,7 +27,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3010](http://localhost:3010).
+
+Local dev uses port **3010** (not 3000 or 5000) to avoid conflicts with other tools.
 
 ## Scripts
 
@@ -70,12 +72,12 @@ src/
 
 ```bash
 npm run build
-npm start          # listens on :3000
+npm start          # listens on :3010
 
 # In another terminal (or use scripts/deploy.sh on the server):
 caddy run --config Caddyfile
 ```
 
-`Caddyfile` proxies `finceraaccounting.com` → `localhost:3000` with automatic HTTPS.
+`Caddyfile` proxies `finceraaccounting.com` → `localhost:3010` with automatic HTTPS.
 
 Set `RESEND_API_KEY` in `.env.local` before production contact form email goes live.

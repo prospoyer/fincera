@@ -16,11 +16,11 @@ finceraaccounting.com, www.finceraaccounting.com {
 	}
 
 	handle @next {
-		reverse_proxy 127.0.0.1:3000
+		reverse_proxy 127.0.0.1:3010
 	}
 
 	handle {
-		reverse_proxy 127.0.0.1:3000
+		reverse_proxy 127.0.0.1:3010
 	}
 
 	header {
@@ -34,5 +34,5 @@ finceraaccounting.com, www.finceraaccounting.com {
 # Local development with automatic HTTPS (optional)
 # :443 {
 # 	tls internal
-# 	reverse_proxy 127.0.0.1:3000
+# 	reverse_proxy 127.0.0.1:3010
 # }

@@ -1,5 +1,4 @@
-# sslip.io — works immediately (PUBLIC_HOSTNAME in .env)
-# Add finceraaccounting.com once DNS A records point to EC2
+# Production domain + optional sslip.io preview (PUBLIC_HOSTNAME in .env)
 
 {
 	email info@finceraaccounting.com
@@ -14,6 +13,10 @@
 		X-Frame-Options "SAMEORIGIN"
 		Referrer-Policy "strict-origin-when-cross-origin"
 	}
+}
+
+finceraaccounting.com, www.finceraaccounting.com {
+	import fincera_proxy
 }
 
 {$PUBLIC_HOSTNAME} {

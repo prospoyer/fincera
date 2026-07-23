@@ -56,13 +56,13 @@ $SCP "$ROOT/docker-compose.yml" "$ROOT/Caddyfile.docker" "ec2-user@$PUBLIC_IP:/o
 
 ENV_FILE=/tmp/fincera.env.production
 if [[ -f .env ]]; then
-  grep -v '^AWS_' .env | grep -v '^#' > "$ENV_FILE" || true
+  grep -v '^AWS_' .env | grep -v '^HOSTINGER_API=' .env | grep -v '^#' > "$ENV_FILE" || true
 elif [[ -f .env.local ]]; then
-  grep -v '^AWS_' .env.local | grep -v '^#' > "$ENV_FILE" || true
+  grep -v '^AWS_' .env.local | grep -v '^HOSTINGER_API=' .env.local | grep -v '^#' > "$ENV_FILE" || true
 else
   cp .env.example "$ENV_FILE"
 fi
-echo "PUBLIC_HOSTNAME=$SSLIP_HOST" >> "$ENV_FILE"
+echo "PUBLIC_HOSTNAME=finceraaccounting.com" >> "$ENV_FILE"
 $SCP "$ENV_FILE" "ec2-user@$PUBLIC_IP:/opt/fincera/.env"
 rm -f "$ENV_FILE"
 

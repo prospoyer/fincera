@@ -37,9 +37,9 @@ $SSH "sudo chown -R ec2-user:ec2-user /opt/fincera"
 echo "→ Uploading production .env (AWS keys stripped)..."
 ENV_FILE=/tmp/fincera.env.production
 if [[ -f .env ]]; then
-  grep -v '^AWS_' .env | grep -v '^#' > "$ENV_FILE" || true
+  grep -v '^AWS_' .env | grep -v '^HOSTINGER_API=' .env | grep -v '^#' > "$ENV_FILE" || true
 elif [[ -f .env.local ]]; then
-  grep -v '^AWS_' .env.local | grep -v '^#' > "$ENV_FILE" || true
+  grep -v '^AWS_' .env.local | grep -v '^HOSTINGER_API=' .env.local | grep -v '^#' > "$ENV_FILE" || true
 else
   cp .env.example "$ENV_FILE"
 fi
@@ -56,7 +56,7 @@ npm run build
 sudo systemctl restart fincera
 sudo systemctl restart caddy-fincera
 sleep 3
-curl -sf -o /dev/null -w "Next.js: %{http_code}\n" http://127.0.0.1:3000
+curl -sf -o /dev/null -w "Next.js: %{http_code}\n" http://127.0.0.1:3010
 curl -sf -o /dev/null -w "Caddy:   %{http_code}\n" http://127.0.0.1:80
 REMOTE
 

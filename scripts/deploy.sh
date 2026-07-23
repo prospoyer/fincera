@@ -10,7 +10,7 @@ npm ci
 echo "→ Building production bundle..."
 npm run build
 
-echo "→ Starting Next.js on :3000 (background)..."
+echo "→ Starting Next.js on :3010 (background)..."
 if command -v pm2 >/dev/null 2>&1; then
   pm2 delete fincera 2>/dev/null || true
   pm2 start npm --name fincera -- start
@@ -30,4 +30,4 @@ else
   echo "  Then run: sudo caddy run --config $ROOT/Caddyfile"
 fi
 
-echo "✓ Deploy complete. Site should be live behind Caddy → localhost:3000"
+echo "✓ Deploy complete. Site should be live behind Caddy → localhost:3010"

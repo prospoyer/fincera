@@ -31,7 +31,7 @@ Type=simple
 User=ec2-user
 WorkingDirectory=/opt/fincera
 Environment=NODE_ENV=production
-Environment=PORT=3000
+Environment=PORT=3010
 ExecStart=/usr/bin/npm start
 Restart=always
 RestartSec=5

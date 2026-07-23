@@ -3,7 +3,7 @@
 
 :80 {
 	encode gzip zstd
-	reverse_proxy 127.0.0.1:3000
+	reverse_proxy 127.0.0.1:3010
 	header {
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "SAMEORIGIN"
