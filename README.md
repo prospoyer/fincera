@@ -1,24 +1,13 @@
 # Fincera Accounting
 
-Modern marketing website for [Fincera Accounting Services](https://finceraaccounting.com) — built with Next.js App Router, shadcn/ui, and a distinctive editorial finance aesthetic.
+Modern marketing website for [Fincera Accounting Services](https://finceraaccounting.com) — Next.js App Router, shadcn/ui, editorial finance aesthetic.
 
 ## Stack
 
 - **Next.js 16** (App Router, React Server Components)
-- **TypeScript**
-- **Tailwind CSS v4** + **shadcn/ui**
-- **Framer Motion** (client-side scroll reveals)
+- **TypeScript** · **Tailwind CSS v4** · **shadcn/ui**
 - **Zod** + **React Hook Form** (contact form on `/book`)
-
-## Design system
-
-This project uses [Impeccable](https://impeccable.style) for design vocabulary and anti-slop detection.
-
-- `PRODUCT.md` — brand register, users, anti-references
-- `DESIGN.md` — tokens, typography, motion rules
-- `npx impeccable detect src/` — run before commits (44 deterministic rules)
-
-Impeccable skill installed in `.cursor/skills/impeccable`. Use `/impeccable live` for in-browser variant iteration.
+- **Resend** (transactional email) · **Calendly** (booking)
 
 ## Getting started
 
@@ -27,57 +16,41 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3010](http://localhost:3010).
+Open [http://localhost:3010](http://localhost:3010) (port 3010 avoids conflicts with other local tools).
 
-Local dev uses port **3010** (not 3000 or 5000) to avoid conflicts with other tools.
-
-## Scripts
-
-| Command        | Description              |
-|----------------|--------------------------|
-| `npm run dev`  | Start development server |
-| `npm run build`| Production build         |
-| `npm run start`| Serve production build   |
-| `npm run lint` | Run ESLint               |
+Copy `.env.example` → `.env.local` and fill in secrets.
 
 ## Project structure
 
 ```
 src/
-├── app/
-│   ├── (marketing)/     # Public pages with shared header/footer
-│   ├── globals.css      # Design tokens & utilities
-│   └── layout.tsx       # Root layout, fonts, metadata
-├── components/
-│   ├── forms/           # Client forms (Zod + RHF)
-│   ├── marketing/       # Page sections (mostly RSC)
-│   ├── motion/          # Client animation primitives
-│   └── ui/              # shadcn/ui components
-└── lib/
-    ├── site-config.ts   # Content, nav, services, pricing
-    └── validations/     # Zod schemas
+├── app/(marketing)/   # Public pages
+├── components/        # UI, marketing sections, forms
+└── lib/               # site-config, email, validations
+docs/                  # DESIGN.md, PRODUCT.md (brand & tokens)
+deploy/                # Caddy configs + deployment notes
+scripts/               # EC2 provision & Docker deploy
+public/                # Static assets (brand, badges, images)
 ```
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Dev server on `:3010` |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | ESLint |
+| `./scripts/docker-deploy.sh` | Deploy to AWS EC2 |
+
+See [deploy/README.md](deploy/README.md) for full deployment guide.
+
+## Design system
+
+- [docs/PRODUCT.md](docs/PRODUCT.md) — brand register, users, anti-references
+- [docs/DESIGN.md](docs/DESIGN.md) — tokens, typography, motion rules
+- `npx impeccable detect src/` — anti-slop checks before commits
 
 ## Pages
 
-- `/` — Homepage
-- `/services` — Service offerings
-- `/pricing` — Pricing tiers
-- `/about` — Founder & company story
-- `/reviews` — Verified Google reviews
-- `/faq` — Frequently asked questions
-- `/book` — Consultation request + Calendly
-
-## Deployment (Caddy)
-
-```bash
-npm run build
-npm start          # listens on :3010
-
-# In another terminal (or use scripts/deploy.sh on the server):
-caddy run --config Caddyfile
-```
-
-`Caddyfile` proxies `finceraaccounting.com` → `localhost:3010` with automatic HTTPS.
-
-Set `RESEND_API_KEY` in `.env.local` before production contact form email goes live.
+`/` · `/services` · `/pricing` · `/about` · `/reviews` · `/faq` · `/book` · `/resources` · legal pages

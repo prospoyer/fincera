@@ -50,9 +50,10 @@ REMOTE
 echo "→ Pushing image to EC2 (docker save | ssh docker load)..."
 docker save "${IMAGE_NAME}:${IMAGE_TAG}" | gzip | $SSH "gunzip | sudo docker load"
 
-echo "→ Uploading compose + env..."
-$SSH "mkdir -p /opt/fincera"
-$SCP "$ROOT/docker-compose.yml" "$ROOT/Caddyfile.docker" "ec2-user@$PUBLIC_IP:/opt/fincera/"
+echo "→ Uploading compose + Caddy config..."
+$SSH "mkdir -p /opt/fincera/deploy/caddy"
+$SCP "$ROOT/docker-compose.yml" "ec2-user@$PUBLIC_IP:/opt/fincera/"
+$SCP "$ROOT/deploy/caddy/Caddyfile.docker" "ec2-user@$PUBLIC_IP:/opt/fincera/deploy/caddy/Caddyfile.docker"
 
 ENV_FILE=/tmp/fincera.env.production
 if [[ -f .env ]]; then

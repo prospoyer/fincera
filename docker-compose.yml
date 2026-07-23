@@ -14,7 +14,7 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ./Caddyfile.docker:/etc/caddy/Caddyfile:ro
+      - ./deploy/caddy/Caddyfile.docker:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
