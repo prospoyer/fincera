@@ -1,4 +1,5 @@
-import { services, siteConfig } from "@/lib/site-config";
+import { serviceDetails, servicePath } from "@/lib/service-pages";
+import { siteConfig } from "@/lib/site-config";
 import { absoluteUrl, businessId } from "@/lib/seo/constants";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
 
@@ -8,16 +9,16 @@ export function ServicesJsonLd() {
     "@type": "ItemList",
     name: `${siteConfig.name} Accounting Services`,
     url: absoluteUrl("/services"),
-    numberOfItems: services.length,
-    itemListElement: services.map((service, index) => ({
+    numberOfItems: serviceDetails.length,
+    itemListElement: serviceDetails.map((service, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
         "@type": "Service",
-        "@id": absoluteUrl(`/services#${service.slug}`),
+        "@id": absoluteUrl(servicePath(service.slug)),
         name: service.title,
         description: service.description,
-        url: absoluteUrl(`/services#${service.slug}`),
+        url: absoluteUrl(servicePath(service.slug)),
         provider: { "@id": businessId },
         areaServed: {
           "@type": "Country",

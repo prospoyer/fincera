@@ -8,11 +8,11 @@ Fincera Accounting Services provides bookkeeping, accounts payable, accounts rec
 
 ## Services
 
-- Online Bookkeeping — monthly close, reconciliation, QuickBooks / Xero / Wave
-- Accounts Payable — bill intake, approvals, vendor payments
-- Accounts Receivable — invoicing, collections, aging reports
-- Payroll — multi-state payroll processing and compliance
-- Fractional CFO — forecasting, KPI packages, board-ready reporting
+- Online Bookkeeping — https://finceraaccounting.com/services/bookkeeping
+- Accounts Payable — https://finceraaccounting.com/services/accounts-payable
+- Accounts Receivable — https://finceraaccounting.com/services/accounts-receivable
+- Payroll — https://finceraaccounting.com/services/payroll
+- Fractional CFO — https://finceraaccounting.com/services/fractional-cfo
 
 ## Pricing
 

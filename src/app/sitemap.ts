@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
+import { getAllServiceSlugs, servicePath } from "@/lib/service-pages";
 
 /** Approximate last content update — bump when pages change materially. */
 const SITE_LAST_UPDATED = "2026-07-23";
@@ -11,6 +12,11 @@ const ROUTES: Array<{
   { path: "", changeFrequency: "weekly", priority: 1 },
   { path: "/book", changeFrequency: "monthly", priority: 0.9 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+  ...getAllServiceSlugs().map((slug) => ({
+    path: servicePath(slug),
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  })),
   { path: "/pricing", changeFrequency: "monthly", priority: 0.85 },
   { path: "/reviews", changeFrequency: "weekly", priority: 0.85 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.8 },

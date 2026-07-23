@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
-import { services } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { ServicesJsonLd } from "@/components/seo/services-json-ld";
+import { serviceDetails, servicePath } from "@/lib/service-pages";
 import { serviceIconMap } from "@/lib/service-icons";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal } from "@/components/motion/reveal";
+import { Reveal, StaggerChildren, StaggerItem } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = createPageMetadata({
@@ -38,44 +38,73 @@ export default function ServicesPage() {
 
       <section className="section-pad">
         <SiteShell>
-          <div className="divide-y divide-border border-y border-border">
-            {services.map((service, index) => {
+          <StaggerChildren className="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:gap-10">
+            {serviceDetails.map((service) => {
               const Icon = serviceIconMap[service.icon] ?? BookOpen;
               return (
-                <Reveal key={service.slug} delay={index * 0.04}>
-                  <article
-                    id={service.slug}
-                    className="scroll-mt-28 grid items-start gap-6 py-10 sm:gap-8 sm:py-14 lg:grid-cols-12 lg:gap-16 lg:py-20"
-                  >
-                    <div className="lg:col-span-5">
-                      <Icon className="h-7 w-7 text-primary sm:h-8 sm:w-8" />
-                      <h2 className="mt-4 font-display text-2xl text-balance sm:mt-5 sm:text-3xl lg:text-4xl lg:text-5xl">
-                        {service.title}
-                      </h2>
-                      <p className="mt-3 text-base font-medium text-primary">
-                        {service.tagline}
-                      </p>
-                    </div>
-                    <div className="lg:col-span-7">
-                      <p className="text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
-                        {service.description}
-                      </p>
-                      <Button
-                        asChild
-                        variant="link"
-                        className="mt-6 h-11 px-0 text-base text-primary"
-                      >
-                        <Link href="/book">
-                          Discuss {service.title.toLowerCase()}
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Link>
-                      </Button>
-                    </div>
+                <StaggerItem key={service.slug}>
+                  <article className="flex h-full flex-col rounded-2xl border border-border bg-card/30 p-5 sm:p-8 lg:p-10">
+                    <Icon className="h-7 w-7 text-primary sm:h-8 sm:w-8" />
+                    <h2 className="mt-4 font-display text-2xl text-balance sm:mt-5 sm:text-3xl lg:text-4xl">
+                      {service.title}
+                    </h2>
+                    <p className="mt-3 text-base font-medium text-primary">
+                      {service.tagline}
+                    </p>
+                    <p className="mt-4 flex-1 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                      {service.description}
+                    </p>
+                    <Button
+                      asChild
+                      variant="link"
+                      className="mt-6 h-11 justify-start px-0 text-base text-primary"
+                    >
+                      <Link href={servicePath(service.slug)}>
+                        Read about {service.title.toLowerCase()}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </Button>
                   </article>
-                </Reveal>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerChildren>
+
+          <Reveal className="mt-12 sm:mt-16">
+            <div className="rounded-2xl border border-border bg-muted/40 px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+              <h2 className="font-display text-2xl sm:text-3xl">
+                Not sure where to start?
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Most engagements begin with bookkeeping or a cleanup project.
+                A free CPA discovery call maps your stack, volume, and the
+                right first chapter—Essentials, Growth, or Executive.
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button
+                  asChild
+                  className="h-12 w-full rounded-full sm:w-auto"
+                  size="lg"
+                >
+                  <Link href="/book">
+                    Book a free call
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-12 w-full rounded-full sm:w-auto"
+                  size="lg"
+                >
+                  <Link href="/pricing">
+                    View pricing
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </Reveal>
         </SiteShell>
       </section>
 

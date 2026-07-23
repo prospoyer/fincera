@@ -12,9 +12,9 @@ import {
   footerLinks,
   legalLinks,
   navLinks,
-  services,
   siteConfig,
 } from "@/lib/site-config";
+import { serviceDetails, servicePath } from "@/lib/service-pages";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Separator } from "@/components/ui/separator";
 
@@ -87,10 +87,10 @@ export function SiteFooter() {
             <div>
               <p className="text-sm font-semibold text-foreground">Services</p>
               <ul className="mt-4 space-y-2">
-                {services.map((service) => (
+                {serviceDetails.map((service) => (
                   <li key={service.slug}>
                     <Link
-                      href={`/services#${service.slug}`}
+                      href={servicePath(service.slug)}
                       className="text-sm text-muted-foreground transition hover:text-primary"
                     >
                       {service.title}

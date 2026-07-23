@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
-import { services } from "@/lib/site-config";
+import { serviceDetails, servicePath } from "@/lib/service-pages";
 import { serviceIconMap } from "@/lib/service-icons";
 import {
   Reveal,
@@ -38,12 +38,12 @@ export function ServicesSection() {
         </Reveal>
 
         <StaggerChildren className="mt-10 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
-          {services.map((service) => {
+          {serviceDetails.map((service) => {
             const Icon = serviceIconMap[service.icon] ?? BookOpen;
             return (
               <StaggerItem key={service.slug}>
                 <Link
-                  href={`/services#${service.slug}`}
+                  href={servicePath(service.slug)}
                   className="group block h-full border-t border-border pt-6 transition-colors hover:border-primary/40 sm:pt-8"
                 >
                   <Icon className="h-5 w-5 text-primary" aria-hidden />
