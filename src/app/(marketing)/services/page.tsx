@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { services } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { ServicesJsonLd } from "@/components/seo/services-json-ld";
 import { serviceIconMap } from "@/lib/service-icons";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
@@ -9,20 +12,24 @@ import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = createPageMetadata({
+  path: "/services",
+  title: "Accounting Services",
   description:
-    "Dedicated bookkeeping, accounts payable, accounts receivable, payroll, and fractional CFO services from Fincera Accounting in New York.",
-  openGraph: {
-    title: "Accounting Services | Fincera",
-    description:
-      "Bookkeeping, AP/AR, payroll, and fractional CFO—one dedicated partner through every chapter of your back office.",
-  },
-};
+    "Bookkeeping, accounts payable, accounts receivable, payroll, and fractional CFO from a dedicated New York team. QuickBooks ProAdvisor bookkeepers with CPA oversight.",
+  openGraphTitle: "Bookkeeping & CFO Services | Fincera",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <ServicesJsonLd />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
       <PageHero
         label="Services"
         title="The back office, told as one continuous story"

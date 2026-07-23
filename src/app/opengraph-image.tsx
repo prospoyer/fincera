@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
         <div style={{ fontSize: 28, color: "#5a6b7a" }}>
-          Bookkeeping · Tax · Payroll · Fractional CFO · New York
+          Bookkeeping · AP/AR · Payroll · Fractional CFO · New York
         </div>
       </div>
     ),

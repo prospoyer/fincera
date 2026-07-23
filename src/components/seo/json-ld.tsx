@@ -1,16 +1,20 @@
 import { siteConfig, services } from "@/lib/site-config";
 import { googleReviewStats } from "@/lib/google-reviews";
+import { absoluteUrl, businessId, websiteId } from "@/lib/seo/constants";
+import { JsonLdScript } from "@/components/seo/json-ld-script";
 
 export function JsonLd() {
-  const data = {
+  const localBusiness = {
     "@context": "https://schema.org",
     "@type": "AccountingService",
+    "@id": businessId,
     name: siteConfig.legalName,
     alternateName: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: siteConfig.phone,
+    priceRange: "$$",
     logo: `${siteConfig.url}/brand/mark.png`,
     image: `${siteConfig.url}/images/hero.jpg`,
     sameAs: [
@@ -28,10 +32,25 @@ export function JsonLd() {
       postalCode: "10001",
       addressCountry: "US",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 40.745264,
+      longitude: -73.988382,
+    },
     areaServed: {
       "@type": "Country",
       name: "United States",
     },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: siteConfig.phone,
+        email: siteConfig.email,
+        contactType: "customer service",
+        areaServed: "US",
+        availableLanguage: "English",
+      },
+    ],
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: googleReviewStats.rating,
@@ -56,15 +75,33 @@ export function JsonLd() {
           "@type": "Service",
           name: service.title,
           description: service.description,
+          url: absoluteUrl(`/services#${service.slug}`),
         },
       })),
     },
   };
 
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: siteConfig.legalName,
+    alternateName: siteConfig.name,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    inLanguage: "en-US",
+    publisher: { "@id": businessId },
+    potentialAction: {
+      "@type": "CommunicateAction",
+      name: "Book a free discovery call",
+      target: absoluteUrl("/book"),
+    },
+  };
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <>
+      <JsonLdScript data={localBusiness} />
+      <JsonLdScript data={website} />
+    </>
   );
 }

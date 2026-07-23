@@ -2,15 +2,25 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/marketing/page-intro";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { siteConfig } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
+  path: "/cookies",
   title: "Cookies Policy",
-  description: `Cookies policy for ${siteConfig.legalName}.`,
-};
+  description: `How ${siteConfig.legalName} uses cookies and similar technologies on this website.`,
+});
 
 export default function CookiesPage() {
   return (
-    <section className="section-pad">
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Cookies Policy", path: "/cookies" },
+        ]}
+      />
+      <section className="section-pad">
       <SiteShell narrow>
         <PageIntro label="Legal" />
         <h1 className="display-lg mt-4 font-display text-balance">
@@ -69,5 +79,6 @@ export default function CookiesPage() {
         </div>
       </SiteShell>
     </section>
+    </>
   );
 }

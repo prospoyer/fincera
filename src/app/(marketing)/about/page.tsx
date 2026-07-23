@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Award, Shield, Star, Users } from "lucide-react";
 import { founder, industries, siteConfig } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { PersonJsonLd } from "@/components/seo/person-json-ld";
 import { GOOGLE_MAPS_REVIEWS_URL, googleReviewStats } from "@/lib/google-reviews";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
@@ -10,16 +13,13 @@ import { Reveal } from "@/components/motion/reveal";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
+  path: "/about",
   title: "About",
   description:
     "Meet Hamza K., CPA and former Ernst & Young accountant, and the Fincera team behind dedicated bookkeeping for New York and U.S. growth businesses.",
-  openGraph: {
-    title: "About Fincera Accounting",
-    description:
-      "Meet Hamza K., CPA and former Ernst & Young accountant, and the dedicated bookkeeping team behind Fincera.",
-  },
-};
+  openGraphTitle: "About Fincera Accounting",
+});
 
 const values = [
   {
@@ -42,6 +42,13 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <PersonJsonLd />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
+      />
       <PageHero
         label="About Fincera"
         title="A New York firm built for founders who outgrew DIY books"

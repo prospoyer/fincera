@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, HelpCircle, Star } from "lucide-react";
 import { faqs, siteConfig } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { GOOGLE_MAPS_REVIEWS_URL, googleReviewStats } from "@/lib/google-reviews";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { PageHero } from "@/components/marketing/page-hero";
@@ -9,16 +11,12 @@ import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
+  path: "/resources",
   title: "Resources",
   description:
     "Guides, FAQs, and verified Google reviews for Fincera Accounting clients in New York.",
-  openGraph: {
-    title: "Resources",
-    description:
-      "Guides, FAQs, and verified Google reviews for Fincera Accounting clients in New York.",
-  },
-};
+});
 
 const resourceLinks = [
   {
@@ -56,6 +54,12 @@ const resourceLinks = [
 export default function ResourcesPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+        ]}
+      />
       <PageHero
         label="Resources"
         title="Clarity before you commit"

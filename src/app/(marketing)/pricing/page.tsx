@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { pricingTiers } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { PricingJsonLd } from "@/components/seo/pricing-json-ld";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
@@ -10,20 +13,24 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
+  path: "/pricing",
   title: "Pricing",
   description:
     "Transparent Fincera accounting plans from $499/month. Essentials, Growth, and Executive fractional CFO—scoped on a free discovery call.",
-  openGraph: {
-    title: "Pricing | Fincera Accounting",
-    description:
-      "Flat-rate bookkeeping and CFO plans with no hidden fees. Start with a free consultation.",
-  },
-};
+  openGraphTitle: "Pricing | Fincera Accounting",
+});
 
 export default function PricingPage() {
   return (
     <>
+      <PricingJsonLd />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Pricing", path: "/pricing" },
+        ]}
+      />
       <PageHero
         label="Pricing"
         title="Pick the chapter that matches where you are"

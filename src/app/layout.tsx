@@ -30,9 +30,15 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
   metadataBase: new URL(siteConfig.url),
-  alternates: {
-    canonical: "/",
+  category: "Accounting",
+  creator: siteConfig.legalName,
+  publisher: siteConfig.legalName,
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
   },
   icons: {
     icon: [
@@ -50,11 +56,20 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — Dedicated bookkeeping and CPA oversight in New York`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
+    images: ["/opengraph-image"],
   },
 };
 

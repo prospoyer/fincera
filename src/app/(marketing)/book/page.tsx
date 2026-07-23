@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Calendar, Clock, Mail, MapPin, Phone, Shield } from "lucide-react";
 import { contactPage, siteConfig } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { PageHero } from "@/components/marketing/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { CalendlyEmbed } from "@/components/marketing/calendly-embed";
@@ -8,20 +10,23 @@ import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Reveal } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
-  title: "Book a Call",
+export const metadata: Metadata = createPageMetadata({
+  path: "/book",
+  title: "Book a Free Discovery Call",
   description:
-    "Book a free 30-minute discovery call with a Fincera CPA. Call (646) 347-4827 or email info@finceraaccounting.com.",
-  openGraph: {
-    title: "Book a Discovery Call | Fincera",
-    description:
-      "Thirty minutes with a CPA. Clear next steps for your books, pricing, and onboarding.",
-  },
-};
+    "Book a free 30-minute discovery call with a Fincera CPA. QuickBooks bookkeeping, AP/AR, payroll, and fractional CFO for New York and U.S. businesses.",
+  openGraphTitle: "Book a Free Discovery Call | Fincera",
+});
 
 export default function BookPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Book a Call", path: "/book" },
+        ]}
+      />
       <PageHero
         label={contactPage.eyebrow}
         title={contactPage.title}

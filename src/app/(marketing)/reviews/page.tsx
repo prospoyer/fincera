@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Star } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { ReviewsJsonLd } from "@/components/seo/reviews-json-ld";
 import {
   googleReviews,
   GOOGLE_MAPS_REVIEWS_URL,
@@ -13,20 +16,24 @@ import { Reveal } from "@/components/motion/reveal";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = {
-  title: "Google Reviews",
+export const metadata: Metadata = createPageMetadata({
+  path: "/reviews",
+  title: "Client Reviews",
   description:
-    "Read verified Google reviews for Fincera Accounting—5.0 stars from New York clients.",
-  openGraph: {
-    title: "Google Reviews",
-    description:
-      "Read verified Google reviews for Fincera Accounting—5.0 stars from New York clients.",
-  },
-};
+    "Read verified Google reviews for Fincera Accounting—5.0 stars from New York bookkeeping and CFO clients.",
+  openGraphTitle: "5.0 Google Reviews | Fincera Accounting",
+});
 
 export default function ReviewsPage() {
   return (
     <>
+      <ReviewsJsonLd />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Google Reviews", path: "/reviews" },
+        ]}
+      />
       <PageHero
         label="Google Reviews"
         title="What New York clients say about Fincera"
