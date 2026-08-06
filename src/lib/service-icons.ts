@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Building2,
   LineChart,
   TrendingUp,
   Users,
@@ -13,4 +14,5 @@ export const serviceIconMap: Record<string, LucideIcon> = {
   TrendingUp,
   LineChart,
   Users,
+  Building2,
 };

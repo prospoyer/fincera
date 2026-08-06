@@ -8,7 +8,7 @@ export function EdgeSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-24">
           <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
             <h2 className="display-lg font-display">
-              A named bookkeeper.
+              A dedicated bookkeeper.
               <span className="block text-muted-foreground">
                 A CPA on every close.
               </span>

@@ -15,7 +15,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/resources",
   title: "Resources",
   description:
-    "Guides, FAQs, and verified Google reviews for Fincera Accounting clients in New York.",
+    "Guides, FAQs, and verified Google reviews for Fincera Accounting clients across the US.",
 });
 
 const resourceLinks = [

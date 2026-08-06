@@ -13,7 +13,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/faq",
   title: "FAQ",
   description:
-    "Answers about Fincera's remote bookkeeping, AP/AR, payroll, pricing, data security, and how quickly we can start—CPA-supervised accounting in New York.",
+    "Answers about Fincera's remote bookkeeping, AP/AR, payroll, pricing, data security, and how quickly we can start. CPA-supervised accounting for businesses across the US.",
   openGraphTitle: "Frequently Asked Questions | Fincera",
 });
 
@@ -29,7 +29,7 @@ export default function FaqPage() {
       />
       <PageHero
         title="Questions before you hand off your books"
-        description="Everything founders ask about qualifications, security, pricing, and getting started with Fincera Accounting in New York."
+        description="Everything founders ask about qualifications, security, pricing, and getting started with Fincera Accounting."
       >
         <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
           <Link href="/book">

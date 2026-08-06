@@ -138,8 +138,36 @@ export const googleReviews: GoogleReview[] = [
 
 export const featuredGoogleReviews = googleReviews.filter((r) => r.featured);
 
+/*
+  Derived from the reviews we actually publish, never hand-written.
+
+  These numbers feed AggregateRating in two JSON-LD blocks as well as the
+  visible counts. A hard-coded 15 against a 14-entry array meant /reviews
+  rendered 14 cards under a "15 verified reviews" heading and the structured
+  data overstated reviewCount. Deriving keeps the claim equal to the evidence
+  and self-corrects whenever a review is added or removed.
+*/
+const ratingCounts = googleReviews.reduce<Record<number, number>>(
+  (acc, review) => {
+    acc[review.rating] = (acc[review.rating] ?? 0) + 1;
+    return acc;
+  },
+  {}
+);
+
 export const googleReviewStats = {
-  rating: 5,
-  count: 15,
-  distribution: { 5: 15, 4: 0, 3: 0, 2: 0, 1: 0 },
+  rating:
+    Math.round(
+      (googleReviews.reduce((sum, r) => sum + r.rating, 0) /
+        googleReviews.length) *
+        10
+    ) / 10,
+  count: googleReviews.length,
+  distribution: {
+    5: ratingCounts[5] ?? 0,
+    4: ratingCounts[4] ?? 0,
+    3: ratingCounts[3] ?? 0,
+    2: ratingCounts[2] ?? 0,
+    1: ratingCounts[1] ?? 0,
+  },
 } as const;

@@ -19,7 +19,7 @@ const extended: Record<
 > = {
   bookkeeping: {
     metaDescription:
-      "Dedicated online bookkeeping with monthly close, bank reconciliation, and QuickBooks ProAdvisor support—CPA-supervised for New York and U.S. businesses.",
+      "Dedicated online bookkeeping with monthly close, bank reconciliation, and QuickBooks ProAdvisor support. CPA-supervised, for businesses across the US.",
     keywords: [
       "online bookkeeping services",
       "monthly bookkeeping New York",
@@ -28,7 +28,7 @@ const extended: Record<
       "bank reconciliation service",
     ],
     intro:
-      "Your books should reflect reality every month—not three weeks after you needed the number. Fincera pairs you with a named bookkeeper who learns your chart of accounts, reconciles every account that matters, and delivers statements you can trust for hiring, pricing, and runway decisions.",
+      "Your books should reflect reality every month—not three weeks after you needed the number. Fincera pairs you with a dedicated bookkeeper who learns your chart of accounts, reconciles every account that matters, and delivers statements you can trust for hiring, pricing, and runway decisions.",
     deliverables: [
       "Transaction categorization aligned to your chart of accounts",
       "Bank and credit-card reconciliation every month",
@@ -40,7 +40,7 @@ const extended: Record<
       "Founders still reconciling on weekends",
       "Teams outgrowing DIY QuickBooks",
       "Businesses preparing for investors or lenders",
-      "Operators who want one named accountant, not a ticket queue",
+      "Operators who want one dedicated accountant, not a ticket queue",
     ],
     process: [
       {
@@ -178,9 +178,54 @@ const extended: Record<
     ],
     relatedSlugs: ["bookkeeping", "accounts-receivable", "payroll"],
   },
+  "property-management": {
+    metaDescription:
+      "Property management accounting across the US: owner statements and draws, trust and security-deposit reconciliation, rent roll tied to the ledger, CAM true-ups, and 1099 filing. CPA-supervised, inside AppFolio, Buildium, or Rent Manager.",
+    keywords: [
+      "property management accounting",
+      "property management bookkeeping New York",
+      "trust account reconciliation",
+      "owner statement preparation",
+      "AppFolio bookkeeper",
+      "Buildium accounting services",
+      "CAM reconciliation",
+      "rent roll reconciliation",
+    ],
+    intro:
+      "Property books fail in specific ways. Trust money drifts toward operating. Owner statements go out late and get questioned. The rent roll and the general ledger quietly stop agreeing, and nobody can say which one is right. Fincera works inside the system you already run and keeps those three things tied together, with a CPA reviewing every close.",
+    deliverables: [
+      "Owner statements and draws prepared on a fixed monthly date",
+      "Trust and security-deposit accounts reconciled separately from operating funds",
+      "Rent roll reconciled to the general ledger, with tenant AR aging you can act on",
+      "CAM reconciliation and year-end true-ups for commercial and mixed-use",
+      "1099-NEC and 1099-MISC preparation for vendors and owners",
+      "Per-property and portfolio-level P&L, not just one combined ledger",
+    ],
+    idealFor: [
+      "Managers running doors across several entities or owners",
+      "Firms whose trust reconciliation only happens once a year, under pressure",
+      "Portfolios where the rent roll and the ledger have drifted apart",
+      "Commercial and mixed-use operators facing CAM true-ups",
+    ],
+    process: [
+      {
+        title: "Map the portfolio",
+        body: "We review your entities, bank and trust accounts, and how properties and owners are structured in AppFolio, Buildium, or Rent Manager.",
+      },
+      {
+        title: "Separate and reconcile",
+        body: "Trust and operating funds are reconciled independently, and the rent roll is brought back into agreement with the ledger.",
+      },
+      {
+        title: "Close on a schedule",
+        body: "Owner statements, draws, and per-property reporting go out on a date you can commit to, reviewed by a CPA first.",
+      },
+    ],
+    relatedSlugs: ["bookkeeping", "accounts-payable", "fractional-cfo"],
+  },
   payroll: {
     metaDescription:
-      "Payroll processing with multi-state compliance, accurate runs, and CPA-supervised oversight from Fincera Accounting in New York.",
+      "Payroll processing with multi-state compliance, accurate runs, and CPA-supervised oversight from Fincera Accounting, serving employers nationwide.",
     keywords: [
       "payroll processing services",
       "small business payroll",

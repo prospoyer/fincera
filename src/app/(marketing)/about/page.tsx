@@ -17,7 +17,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/about",
   title: "About",
   description:
-    "Meet Hamza K., CPA and former Ernst & Young accountant, and the Fincera team behind dedicated bookkeeping for New York and U.S. growth businesses.",
+    "Meet Hamza K., CPA and former Ernst & Young accountant, and the Fincera team behind dedicated bookkeeping for growth businesses across the US.",
   openGraphTitle: "About Fincera Accounting",
 });
 
@@ -50,8 +50,8 @@ export default function AboutPage() {
         ]}
       />
       <PageHero
-        title="A New York firm built for founders who outgrew DIY books"
-        description="Fincera exists so operators stop reconciling on weekends. You get a named accountant, CPA oversight, and books you can take to a bank, board, or buyer without a scramble."
+        title="A New York firm serving founders across the US"
+        description="Fincera exists so operators stop reconciling on weekends. You get a dedicated accountant, CPA oversight, and books you can take to a bank, board, or buyer without a scramble."
       />
 
       <section className="section-pad">

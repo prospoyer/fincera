@@ -32,7 +32,7 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight in New York`,
+    default: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight, US-Wide`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — Dedicated bookkeeping and CPA oversight in New York`,
+        alt: `${siteConfig.name} — Dedicated bookkeeping and CPA oversight for US businesses`,
       },
     ],
   },

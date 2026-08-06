@@ -13,7 +13,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/book",
   title: "Book a Free Discovery Call",
   description:
-    "Book a free 30-minute discovery call with a Fincera CPA. QuickBooks bookkeeping, AP/AR, payroll, and fractional CFO for New York and U.S. businesses.",
+    "Book a free 30-minute discovery call with a Fincera CPA. QuickBooks bookkeeping, AP/AR, payroll, and fractional CFO for businesses across the US.",
   openGraphTitle: "Book a Free Discovery Call | Fincera",
 });
 

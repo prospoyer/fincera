@@ -14,15 +14,16 @@ export function ServicesSection() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="display-lg font-display">
-                Bookkeeping, AP, AR, payroll, CFO.
+                Bookkeeping, AP, AR, payroll, property, CFO.
                 <span className="block text-muted-foreground">
                   One partner through every stage.
                 </span>
               </h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">
-                Start with clean monthly books. Add payables, receivables,
-                payroll, or fractional CFO when the business asks for it —
-                without switching firms or re-explaining your chart of accounts.
+                Start with clean monthly books. Add payables, receivables, payroll,
+                property management accounting, or fractional CFO when the
+                business asks for it, without switching firms or re-explaining
+                your chart of accounts.
               </p>
             </div>
             <Button

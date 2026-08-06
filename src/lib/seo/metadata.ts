@@ -64,7 +64,7 @@ export function createPageMetadata({
 
 export const homeMetadata: Metadata = {
   title: {
-    absolute: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight in New York`,
+    absolute: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight, US-Wide`,
   },
   description: siteConfig.description,
   keywords: [...seoConfig.siteKeywords],

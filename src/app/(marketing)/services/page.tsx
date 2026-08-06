@@ -16,7 +16,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/services",
   title: "Accounting Services",
   description:
-    "Bookkeeping, accounts payable, accounts receivable, payroll, and fractional CFO from a dedicated New York team. QuickBooks ProAdvisor bookkeepers with CPA oversight.",
+    "Bookkeeping, accounts payable, accounts receivable, payroll, and fractional CFO from a dedicated US-wide team. QuickBooks ProAdvisor bookkeepers with CPA oversight.",
   openGraphTitle: "Bookkeeping & CFO Services | Fincera",
 });
 
@@ -32,7 +32,7 @@ export default function ServicesPage() {
       />
       <PageHero
         title="The back office, told as one continuous story"
-        description="Start with clean books. Add payables, receivables, payroll, or fractional CFO when growth demands it—without changing who knows your chart of accounts."
+        description="Start with clean books. Add payables, receivables, payroll, property management accounting, or fractional CFO when growth demands it, without changing who knows your chart of accounts."
       />
 
       <section className="section-pad">

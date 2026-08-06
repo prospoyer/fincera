@@ -20,7 +20,7 @@ export const metadata: Metadata = createPageMetadata({
   path: "/reviews",
   title: "Client Reviews",
   description:
-    "Read verified Google reviews for Fincera Accounting—5.0 stars from New York bookkeeping and CFO clients.",
+    "Read verified Google reviews for Fincera Accounting—5.0 stars from bookkeeping and CFO clients across the US.",
   openGraphTitle: "5.0 Google Reviews | Fincera Accounting",
 });
 
@@ -35,7 +35,7 @@ export default function ReviewsPage() {
         ]}
       />
       <PageHero
-        title="What New York clients say about Fincera"
+        title="What clients say about working with Fincera"
         description="Every review below is sourced from our Google Business Profile. Some mention our prior name, Stellar Accounting—the same team and service you get today as Fincera Accounting."
       >
         <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">

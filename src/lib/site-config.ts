@@ -1,8 +1,10 @@
+import { googleReviewStats } from "@/lib/google-reviews";
+
 export const siteConfig = {
   name: "Fincera",
   legalName: "Fincera Accounting Services",
   description:
-    "Fincera is a New York accounting firm for founders and property managers who need a dedicated bookkeeper and CPA oversight, not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
+    "Fincera is a New York-based accounting firm serving founders and property managers across the United States who need a dedicated bookkeeper and CPA oversight, not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
   url: "https://finceraaccounting.com",
   phone: "(646) 347-4827",
   email: "info@finceraaccounting.com",
@@ -33,7 +35,7 @@ export const siteConfig = {
     birdeye: "https://reviews.birdeye.com/fincera-accounting-173877138248731",
     provenExpert: "https://www.provenexpert.com/en-us/fincera-accounting/",
     rating: "5.0",
-    count: 15,
+    count: 14,
   },
 } as const;
 
@@ -71,7 +73,7 @@ export const storyBeats = {
       "Ready for a lender.",
       "Reconciled in full.",
     ],
-    body: "Fincera runs bookkeeping, AP, AR, payroll, and fractional CFO for New York operators. One named QuickBooks ProAdvisor learns your business. A Big-4-trained CPA signs off on every close.",
+    body: "Fincera runs bookkeeping, AP, AR, payroll, and fractional CFO for founders and operators across the US. One dedicated QuickBooks ProAdvisor learns your business. A Big-4-trained CPA signs off on every close.",
     bullets: [
       "Close lands by the 15th. That date is in the engagement, not a hope",
       "The same bookkeeper every month, by name, who knows your vendors",
@@ -192,6 +194,14 @@ export const services = [
     icon: "LineChart",
   },
   {
+    slug: "property-management",
+    title: "Property Management Accounting",
+    tagline: "Owner statements, trust accounts, and a rent roll that agrees",
+    description:
+      "Per-property books kept inside AppFolio, Buildium, or Rent Manager: owner statements and draws, trust and security-deposit reconciliation, rent roll tied back to the ledger, CAM true-ups, and annual 1099 filing.",
+    icon: "Building2",
+  },
+  {
     slug: "payroll",
     title: "Payroll",
     tagline: "On-time pay, multi-state compliance",
@@ -236,8 +246,11 @@ export const statLine = [
   { text: ", and the work is done by a team carrying ", strong: false },
   { text: "50+ years", strong: true },
   { text: " of U.S. accounting and a ", strong: false },
-  { text: "5.0 rating", strong: true },
-  { text: " across 15 verified Google reviews.", strong: false },
+  { text: `${googleReviewStats.rating.toFixed(1)} rating`, strong: true },
+  {
+    text: ` across ${googleReviewStats.count} verified Google reviews.`,
+    strong: false,
+  },
 ] as const;
 
 /*
@@ -401,7 +414,7 @@ export const whyChoose = [
   {
     title: "One accountant who stays with you",
     subtitle: "Continuity",
-    body: "You work with a named bookkeeper who learns your vendors, payroll rhythm, and quirks—not a rotating inbox of whoever is free.",
+    body: "You work with a dedicated bookkeeper who learns your vendors, payroll rhythm, and quirks, not a rotating inbox of whoever is free.",
   },
   {
     title: "Full-stack back office, one relationship",
@@ -436,7 +449,7 @@ export const edgePillars = [
   {
     title: "People first",
     subtitle: "The relationship",
-    body: "You work with a named bookkeeper who learns your vendors and close rhythm. Software handles the repetitive work; your bookkeeper handles the rest.",
+    body: "You work with a dedicated bookkeeper who learns your vendors and close rhythm. Software handles the repetitive work; your bookkeeper handles the rest.",
   },
   {
     title: "A clear operating rhythm",
@@ -526,7 +539,7 @@ export const pricingTiers = [
     price: "From $499",
     period: "/ month",
     description:
-      "For solo operators and lean teams who need clean monthly books and a named bookkeeper.",
+      "For solo operators and lean teams who need clean monthly books and a dedicated bookkeeper.",
     features: [
       "Monthly bookkeeping & reconciliation",
       "Dedicated bookkeeper",
