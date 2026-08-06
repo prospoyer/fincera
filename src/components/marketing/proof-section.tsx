@@ -24,7 +24,11 @@ const [featuredStudy, ...otherStudies] = caseStudies;
 
 function StarRating({ count = 5 }: { count?: number }) {
   return (
-    <div className="flex gap-0.5" aria-label={`${count} out of 5 stars`}>
+    <div
+      className="flex gap-0.5"
+      role="img"
+      aria-label={`${count} out of 5 stars`}
+    >
       {Array.from({ length: count }).map((_, index) => (
         <Star
           key={index}
@@ -45,7 +49,7 @@ export function ProofSection() {
             <div className="max-w-3xl">
               <h2 id="proof-heading" className="display-lg font-display">
                 Three books we took over,
-                <span className="block text-ink/55">
+                <span className="block text-ink/60">
                   and what changed after.
                 </span>
               </h2>

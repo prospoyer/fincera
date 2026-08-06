@@ -20,7 +20,7 @@ export function StrugglesSection() {
           {/* Left column is intentionally unstyled — the point is that it is
               the state you are already living in, not a product feature. */}
           <div>
-            <p className="eyebrow flex items-center gap-2 text-ink/45">
+            <p className="eyebrow flex items-center gap-2 text-ink/70">
               Before
               <span className="h-px w-8 bg-ink/20" aria-hidden />
             </p>
@@ -31,7 +31,7 @@ export function StrugglesSection() {
                     <h3 className="font-display text-lg text-ink/70 sm:text-xl">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/55 sm:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-ink/70 sm:text-base">
                       {item.body}
                     </p>
                   </article>

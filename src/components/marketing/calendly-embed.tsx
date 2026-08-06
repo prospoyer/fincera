@@ -190,7 +190,7 @@ export function CalendlyEmbed({ url }: CalendlyEmbedProps) {
           </dl>
 
           <div className="rule mt-8 border-ink/15 pt-6">
-            <p className="eyebrow text-ink/50">What we cover</p>
+            <p className="eyebrow text-ink/70">What we cover</p>
             <ul className="mt-4 space-y-2.5">
               {contactPage.callCovers.map((item) => (
                 <li

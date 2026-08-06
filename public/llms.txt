@@ -1,37 +1,29 @@
 # Fincera Accounting
 
-> New York accounting firm for founders who need a dedicated bookkeeper and CPA oversight—not a shared support queue.
+> New York accounting firm for founders who need a dedicated bookkeeper and CPA oversight, not a shared support queue.
 
-## About
-
-Fincera Accounting Services provides bookkeeping, accounts payable, accounts receivable, payroll, and fractional CFO services for U.S. growth businesses. Every engagement includes a named QuickBooks ProAdvisor bookkeeper supervised by a CPA with Big-4 (Ernst & Young) experience.
+Fincera Accounting Services provides bookkeeping, accounts payable, accounts receivable, payroll, and fractional CFO services for U.S. growth businesses. Every engagement includes a named QuickBooks ProAdvisor bookkeeper supervised by a CPA with Big-4 (Ernst & Young) experience. The monthly close is delivered by the 15th and reviewed by a CPA before it reaches the client.
 
 ## Services
 
-- Online Bookkeeping — https://finceraaccounting.com/services/bookkeeping
-- Accounts Payable — https://finceraaccounting.com/services/accounts-payable
-- Accounts Receivable — https://finceraaccounting.com/services/accounts-receivable
-- Payroll — https://finceraaccounting.com/services/payroll
-- Fractional CFO — https://finceraaccounting.com/services/fractional-cfo
+- [Online Bookkeeping](https://finceraaccounting.com/services/bookkeeping): Transaction categorization, bank and credit-card reconciliation, and a clean monthly close in QuickBooks, Xero, or Wave.
+- [Accounts Payable](https://finceraaccounting.com/services/accounts-payable): Bill intake, approval workflows, and scheduled payment runs.
+- [Accounts Receivable](https://finceraaccounting.com/services/accounts-receivable): Accurate invoicing, disciplined follow-up, and actionable AR aging.
+- [Payroll](https://finceraaccounting.com/services/payroll): Payroll processing with multi-state compliance.
+- [Fractional CFO](https://finceraaccounting.com/services/fractional-cfo): Cash forecasting, KPI packages, and board-ready reporting.
 
 ## Pricing
 
-- Essentials: from $499/month
-- Growth: from $899/month
-- Executive: custom fractional CFO scope
-
-## Contact
-
-- Website: https://finceraaccounting.com
-- Book a call: https://finceraaccounting.com/book
-- Phone: (646) 347-4827
-- Email: info@finceraaccounting.com
-- Address: 1178 Broadway, 3rd Floor #247, New York, NY 10001
+- [Plans and pricing](https://finceraaccounting.com/pricing): Essentials from $499/month, Growth from $899/month, and Executive as a custom fractional CFO scope. Flat monthly rates scoped on a free call.
 
 ## Key pages
 
-- https://finceraaccounting.com/services
-- https://finceraaccounting.com/pricing
-- https://finceraaccounting.com/reviews
-- https://finceraaccounting.com/faq
-- https://finceraaccounting.com/about
+- [Services overview](https://finceraaccounting.com/services): All bookkeeping, AP, AR, payroll, and CFO services.
+- [About](https://finceraaccounting.com/about): The founder, the team, and the industries served.
+- [Client reviews](https://finceraaccounting.com/reviews): Verified Google reviews, 5.0 average.
+- [FAQ](https://finceraaccounting.com/faq): Qualifications, data security, pricing, cleanup, and onboarding speed.
+- [Book a call](https://finceraaccounting.com/book): Free 30-minute books health check with a CPA.
+
+## Contact
+
+- [Homepage](https://finceraaccounting.com): Phone (646) 347-4827, email info@finceraaccounting.com, 1178 Broadway, 3rd Floor #247, New York, NY 10001. Hours Mon, Tue, Wed and Fri, 8am-6pm ET.
