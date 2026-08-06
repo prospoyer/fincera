@@ -19,6 +19,13 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        /* Marketing CTAs. Fully round, against near-square cards. */
+        gold: "rounded-full bg-accent font-semibold text-accent-foreground shadow-[0_1px_2px_oklch(0.21_0.035_240/0.1),0_14px_30px_-16px_oklch(0.79_0.155_78/0.6)] hover:bg-[color-mix(in_oklch,var(--accent),black_6%)]",
+        ink: "rounded-full bg-ink font-semibold text-primary-foreground hover:bg-[color-mix(in_oklch,var(--ink),white_10%)]",
+        quiet:
+          "rounded-full border-border bg-transparent font-medium text-foreground hover:border-primary/45 hover:bg-primary/[0.04]",
+        "quiet-ink":
+          "rounded-full border-white/25 bg-transparent font-medium text-primary-foreground hover:border-white/50 hover:bg-white/10",
       },
       size: {
         default:
@@ -32,6 +39,9 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        /* Touch-target CTA sizes used across marketing pages. */
+        cta: "h-12 gap-1.5 px-6 text-[0.9375rem]",
+        "cta-lg": "h-13 gap-2 px-7 text-base sm:h-14 sm:px-8",
       },
     },
     defaultVariants: {

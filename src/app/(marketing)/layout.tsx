@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { StickyCtaBar } from "@/components/marketing/sticky-cta-bar";
 
 export default function MarketingLayout({
   children,
@@ -18,10 +19,11 @@ export default function MarketingLayout({
       <SiteHeader />
       <main
         id="main-content"
-        className="min-h-screen w-full overflow-x-hidden pt-[calc(4.5rem+env(safe-area-inset-top))] lg:pt-[calc(5rem+env(safe-area-inset-top))]"
+        className="min-h-screen w-full overflow-x-hidden pb-20 pt-[calc(4.5rem+env(safe-area-inset-top))] lg:pb-0 lg:pt-[calc(5rem+env(safe-area-inset-top))]"
       >
         {children}
       </main>
+      <StickyCtaBar />
       <SiteFooter />
     </>
   );

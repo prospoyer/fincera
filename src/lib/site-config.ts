@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Fincera",
   legalName: "Fincera Accounting Services",
   description:
-    "Fincera is a New York accounting firm for founders who need a dedicated bookkeeper and CPA oversight—not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
+    "Fincera is a New York accounting firm for founders and property managers who need a dedicated bookkeeper and CPA oversight, not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
   url: "https://finceraaccounting.com",
   phone: "(646) 347-4827",
   email: "info@finceraaccounting.com",
@@ -60,14 +60,60 @@ export const legalLinks = [
 /** Homepage story beats — narrative, not feature lists */
 export const storyBeats = {
   hero: {
-    kicker: "New York · CPA-supervised · One named accountant",
-    title: "You built the company.",
-    titleMuted: "Someone should own the books.",
-    body: "Fincera pairs you with a dedicated bookkeeper—QuickBooks ProAdvisor, reviewed by a Big-4-trained CPA—so cash, invoices, and close aren't still on your calendar every Sunday night.",
+    title: "Books closed by the 15th.",
+    /*
+      Typed and cycled under the fixed first line: the page's one motion
+      moment. Kept short on purpose — the block reserves the tallest phrase to
+      avoid reflow, so a long phrase would leave a visible hole while typing.
+    */
+    titleRotating: [
+      "Reviewed by a CPA.",
+      "Ready for a lender.",
+      "Reconciled in full.",
+    ],
+    body: "Fincera runs bookkeeping, AP, AR, payroll, and fractional CFO for New York operators. One named QuickBooks ProAdvisor learns your business. A Big-4-trained CPA signs off on every close.",
     bullets: [
-      "Named expert who learns your chart of accounts",
-      "Industry-aware setup from day one",
-      "Answers in under a day, not a ticket queue",
+      "Close lands by the 15th. That date is in the engagement, not a hope",
+      "The same bookkeeper every month, by name, who knows your vendors",
+      "Questions answered in under 24 hours, not routed to a queue",
+    ],
+    /*
+      Hero card. Deliberately a plain statement of what the client receives,
+      not a mock dashboard: the brief rules out fake live metrics and product
+      chrome, and inventing figures like "12/12 reconciled" would be both.
+    */
+    closeCard: {
+      label: "What lands in your inbox",
+      period: "By the 15th",
+      items: [
+        "Reconciled bank and credit-card accounts",
+        "P&L, balance sheet, and cash flow",
+        "AR and AP aging, with what needs chasing",
+        "A CPA's note on anything material",
+      ],
+    },
+  },
+  founderQuestions: {
+    title: "Four questions your reports should answer without a phone call.",
+    reassurance:
+      "Most owners can read a P&L. What they cannot do is get one early enough to act on. Fincera fixes the timing first. Then the reporting is worth reading.",
+    questions: [
+      {
+        q: "Revenue is up. Why is the bank balance flat?",
+        a: "A cash view that separates timing from performance, so you can see whether it is a receivables problem or a margin problem.",
+      },
+      {
+        q: "Can we take on this hire in Q3?",
+        a: "Runway against committed payroll, not a gut check the week before the offer goes out.",
+      },
+      {
+        q: "Are the NY sales tax and payroll filings actually current?",
+        a: "A compliance calendar your bookkeeper owns, with filings tracked rather than remembered.",
+      },
+      {
+        q: "Would a lender trust this in a data room?",
+        a: "Reconciled, accrual-ready statements with a CPA's review behind them, in the format diligence expects.",
+      },
     ],
   },
   recognition: {
@@ -76,7 +122,7 @@ export const storyBeats = {
     before: [
       {
         title: "Cash feels like a mystery",
-        body: "Money moves. You only learn where it went after the month ends—if then.",
+        body: "Money moves. You only learn where it went after the month ends, if then.",
       },
       {
         title: "AP and AR eat the week",
@@ -94,7 +140,7 @@ export const storyBeats = {
     after: [
       {
         title: "Cash you can act on",
-        body: "Weekly visibility into position and burn—without building the spreadsheet yourself.",
+        body: "Weekly visibility into position and burn without building the spreadsheet yourself.",
       },
       {
         title: "Payables and receivables that run",
@@ -177,12 +223,46 @@ export const industries = [
   "Healthcare",
 ] as const;
 
-export const stats = [
-  { value: "~20%", label: "Typical cost reduction vs. in-house bookkeeping" },
-  { value: "<24h", label: "Typical response time on client questions" },
-  { value: "5.0", label: "Google rating from verified client reviews" },
-  { value: "50+", label: "Years of combined accounting experience on the team" },
+/*
+  The same claims the old four-up metric grid carried, written as one
+  sentence. `strong` marks the figure so it still lands without needing the
+  oversized-number treatment.
+*/
+export const statLine = [
+  { text: "Your close lands by the ", strong: false },
+  { text: "15th", strong: true },
+  { text: ", questions come back inside ", strong: false },
+  { text: "24 hours", strong: true },
+  { text: ", and the work is done by a team carrying ", strong: false },
+  { text: "50+ years", strong: true },
+  { text: " of U.S. accounting and a ", strong: false },
+  { text: "5.0 rating", strong: true },
+  { text: " across 15 verified Google reviews.", strong: false },
 ] as const;
+
+/*
+  Software we work inside rather than replace.
+
+  Deliberately kept separate from `certificationBadges`: those are credentials
+  the firm holds and can evidence. These are tools, and listing them as
+  wordmarks rather than brand logos avoids implying a partner or reseller
+  relationship we have not verified.
+*/
+export const stackTools = [
+  "QuickBooks Online",
+  "Xero",
+  "Wave",
+  "AppFolio",
+  "Buildium",
+  "Gusto",
+  "Bill.com",
+  "Ramp",
+  "Stripe",
+  "Shopify",
+  "Rent Manager",
+  "Expensify",
+] as const;
+
 
 export const trustBadges = [
   {
@@ -247,8 +327,9 @@ export const certificationBadges = [
     confirmed: true,
     href: "https://www.ey.com/",
     image: "/badges/ey.svg",
-    width: 64,
-    height: 26,
+    width: 69,
+    height: 69,
+    imageClassName: "h-9",
   },
   {
     id: "icaew",
@@ -257,8 +338,42 @@ export const certificationBadges = [
     confirmed: true,
     href: "https://www.icaew.com/",
     image: "/badges/icaew.svg",
-    width: 100,
-    height: 28,
+    width: 122,
+    height: 44,
+    imageClassName: "h-9",
+  },
+  {
+    id: "appfolio",
+    name: "AppFolio Certified",
+    shortName: "AppFolio",
+    confirmed: true,
+    href: "https://www.appfolio.com/",
+    image: "/badges/appfolio.svg",
+    width: 82,
+    height: 21,
+    imageClassName: "h-5",
+  },
+  {
+    id: "buildium",
+    name: "Buildium Certified",
+    shortName: "Buildium",
+    confirmed: true,
+    href: "https://www.buildium.com/",
+    image: "/badges/buildium.svg",
+    width: 189,
+    height: 60,
+    imageClassName: "h-8",
+  },
+  {
+    id: "bill",
+    name: "Bill.com Certified",
+    shortName: "Bill.com",
+    confirmed: true,
+    href: "https://www.bill.com/",
+    image: "/badges/bill.svg",
+    width: 53,
+    height: 35,
+    imageClassName: "h-7",
   },
   {
     id: "aicpa",
@@ -310,43 +425,29 @@ export const whyChoose = [
   },
 ] as const;
 
+export const pricingPreview = {
+  eyebrow: "Pricing",
+  title: "Flat monthly rates, scoped before you commit.",
+  subtitle:
+    "The number comes from your transaction volume and complexity, not a list price. We run a books health check first, then quote. Routine work never arrives as a surprise line item.",
+} as const;
+
 export const edgePillars = [
   {
     title: "People first",
     subtitle: "The relationship",
-    body: "Software moves transactions. Judgment moves decisions. You get both: a human who owns your books and tools that keep the busywork from landing on your desk.",
+    body: "You work with a named bookkeeper who learns your vendors and close rhythm. Software handles the repetitive work; your bookkeeper handles the rest.",
   },
   {
     title: "A clear operating rhythm",
     subtitle: "The cadence",
-    body: "Kickoff, cleanup if needed, then a steady close cycle with check-ins that match how fast your business moves—weekly when cash is tight, monthly when you're stable.",
+    body: "Kickoff, cleanup if needed, then a steady close cycle. Check-ins match how fast your business moves: weekly when cash is tight, monthly when you are stable.",
   },
   {
-    title: "Tech that fits, not fights",
+    title: "Your software, not ours",
     subtitle: "The stack",
-    body: "We don't force a new platform. We harden the one you already trust and connect the pieces that actually save you hours.",
+    body: "We work in QuickBooks, AppFolio, Xero, or Wave. We tighten the workflow around what you already use instead of forcing a platform change.",
   },
-] as const;
-
-/** @deprecated narrative moved to storyBeats — kept for any stray imports */
-export const painPoints = [
-  "Where is our cash disappearing?",
-  "Managing AP and AR is a nightmare.",
-  "Financial reports are too slow and lack detail.",
-  "Keeping up with regulations is exhausting.",
-  "We need accurate, real-time data for decisions.",
-  "Manual bookkeeping wastes valuable time.",
-  "We need a reliable partner—not just a vendor.",
-] as const;
-
-export const solutions = [
-  "Real-time cash flow tracking",
-  "Streamlined AP & AR management",
-  "Accurate, timely financial reporting",
-  "Expert regulation & compliance",
-  "Instant financial insights",
-  "Automated bookkeeping & reporting",
-  "A true partner with dedicated support",
 ] as const;
 
 export const caseStudies = [
@@ -357,7 +458,7 @@ export const caseStudies = [
     solution:
       "Automated reconciliation, channel-aware reporting, and a weekly cash snapshot the founder could trust.",
     result:
-      "Books stayed investor-ready—and the operator stopped guessing where the week’s cash had gone.",
+      "Books stayed investor-ready. The operator stopped guessing where the week's cash had gone.",
     quote:
       "For the first time, I feel fully in control of my numbers—and that peace of mind is priceless.",
     author: "Rana Mujtaba",
@@ -379,11 +480,11 @@ export const caseStudies = [
   {
     industry: "Small Business",
     problem:
-      "The founder was still the close process—pulling every number while trying to grow the firm.",
+      "The founder was still the close process, pulling every number while trying to grow the firm.",
     solution:
       "A dedicated bookkeeper, a simple KPI pack, and monthly reporting ready for advisory conversations.",
     result:
-      "Hours returned to selling and hiring—without giving up financial discipline.",
+      "Hours returned to selling and hiring without giving up financial discipline.",
     quote:
       "I finally have time to focus on my business instead of stressing over numbers. Great team.",
     author: "Muhammad Umar",
@@ -525,11 +626,27 @@ export const faqs = [
 
 export const contactPage = {
   eyebrow: "Start with a conversation",
-  title: "Thirty minutes. A clear picture of your books.",
+  title: "Free books health check with a CPA",
   subtitle:
-    "Book a free discovery call with a Fincera CPA, or send a note—we typically reply within a day. Bring questions about cleanup, pricing, or whether Growth vs. Essentials fits.",
+    "Thirty minutes to map your software, transaction volume, and which plan fits. Send a note instead and we typically reply within a day.",
   calendlyNote:
-    "30-minute discovery call. Web conferencing details provided upon confirmation. Google Meet invite sent after booking.",
+    "30-minute books health check. Web conferencing details provided upon confirmation. Google Meet invite sent after booking.",
+  /*
+    Replaces Calendly's own event-details panel, which we hide via
+    hide_event_type_details — its footer link renders flush against the panel
+    edge and cannot be restyled from outside the cross-origin iframe.
+  */
+  callFacts: [
+    { icon: "Clock", label: "30 minutes", body: "Long enough to scope, short enough to fit in a normal week." },
+    { icon: "Video", label: "Google Meet", body: "The invite lands in your inbox the moment you pick a slot." },
+    { icon: "UserCheck", label: "With a CPA", body: "You talk to the person who reviews the work, not a sales rep." },
+  ],
+  callCovers: [
+    "The software and bank feeds your books already run on",
+    "Monthly transaction volume and where the time actually goes",
+    "Whether cleanup is needed, and roughly what it would cost",
+    "A flat monthly number for ongoing work",
+  ],
   reachTitle: "Talk to us directly",
   techTitle: "We work inside your tools",
   techBody:

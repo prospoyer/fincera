@@ -1,46 +1,42 @@
 import Image from "next/image";
 import { trustBadges } from "@/lib/site-config";
-import { CertificationBadges } from "@/components/marketing/certification-badges";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal, StaggerChildren, StaggerItem } from "@/components/motion/reveal";
+import { StaggerChildren, StaggerItem } from "@/components/motion/reveal";
 
 export function TrustSection() {
   return (
-    <section className="border-y border-border bg-card/20 section-pad">
+    <section className="section-pad">
       <SiteShell>
-        <Reveal>
-          <h2 className="display-lg max-w-3xl font-display text-balance">
-            Built for operators who need proof, not promises
-          </h2>
-          <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground">
+        <div className="max-w-3xl">
+          <h2 className="display-lg font-display">Proof, not promises.</h2>
+          <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
             CPA oversight, ProAdvisor bookkeepers, encrypted access, and a 5.0
-            Google rating from clients who already handed over their books.
+            Google rating from clients who have already handed over their books.
           </p>
-        </Reveal>
+        </div>
 
-        <StaggerChildren className="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8">
+        {/* Rules rather than cards — the badges are already visually busy. */}
+        <StaggerChildren className="mt-12 grid gap-x-8 gap-y-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
           {trustBadges.map((badge) => (
-            <StaggerItem key={badge.title}>
-              <article className="flex h-full flex-col rounded-2xl border border-border bg-background/50 p-5 sm:p-6 lg:p-8">
-                <div className="flex h-12 items-center">
+            <StaggerItem key={badge.title} className="h-full">
+              <article className="rule flex h-full flex-col pt-6">
+                <div className="flex h-9 items-center">
                   <Image
                     src={badge.image}
                     alt={badge.imageAlt}
                     width={badge.width}
                     height={badge.height}
-                    className="h-10 w-auto max-w-[140px] object-contain object-left"
+                    className="h-8 w-auto max-w-[8.5rem] object-contain object-left"
                   />
                 </div>
-                <h3 className="mt-5 font-display text-xl">{badge.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground lg:text-base">
+                <h3 className="mt-6 font-display text-lg">{badge.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {badge.body}
                 </p>
               </article>
             </StaggerItem>
           ))}
         </StaggerChildren>
-
-        <CertificationBadges />
       </SiteShell>
     </section>
   );

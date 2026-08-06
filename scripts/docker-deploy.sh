@@ -55,13 +55,29 @@ $SSH "mkdir -p /opt/fincera/deploy/caddy"
 $SCP "$ROOT/docker-compose.yml" "ec2-user@$PUBLIC_IP:/opt/fincera/"
 $SCP "$ROOT/deploy/caddy/Caddyfile.docker" "ec2-user@$PUBLIC_IP:/opt/fincera/deploy/caddy/Caddyfile.docker"
 
+# Strip deploy-only credentials before the env reaches the server. The
+# filename must NOT be repeated on the later greps: passing a file makes grep
+# ignore stdin, which silently discarded the AWS_ filter and shipped
+# AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY to the box.
 ENV_FILE=/tmp/fincera.env.production
+ENV_SRC=""
 if [[ -f .env ]]; then
-  grep -v '^AWS_' .env | grep -v '^HOSTINGER_API=' .env | grep -v '^#' > "$ENV_FILE" || true
+  ENV_SRC=.env
 elif [[ -f .env.local ]]; then
-  grep -v '^AWS_' .env.local | grep -v '^HOSTINGER_API=' .env.local | grep -v '^#' > "$ENV_FILE" || true
+  ENV_SRC=.env.local
+fi
+
+if [[ -n "$ENV_SRC" ]]; then
+  grep -v '^AWS_' "$ENV_SRC" | grep -v '^HOSTINGER_API=' | grep -v '^#' > "$ENV_FILE" || true
 else
   cp .env.example "$ENV_FILE"
+fi
+
+# Fail loudly rather than deploying credentials by accident.
+if grep -qE '^(AWS_|HOSTINGER_API=)' "$ENV_FILE"; then
+  echo "Refusing to deploy: deploy-only credentials leaked into $ENV_FILE" >&2
+  rm -f "$ENV_FILE"
+  exit 1
 fi
 $SCP "$ENV_FILE" "ec2-user@$PUBLIC_IP:/opt/fincera/.env"
 rm -f "$ENV_FILE"

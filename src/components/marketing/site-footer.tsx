@@ -28,7 +28,7 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
-      <SiteShell className="py-12 sm:py-16 lg:py-20">
+      <SiteShell className="py-12 pb-28 sm:py-16 sm:pb-28 lg:py-20 lg:pb-20">
         <div className="grid gap-10 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/">
@@ -51,7 +51,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-primary hover:text-primary"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Icon className="h-4 w-4 fill-current" />
                 </a>
@@ -85,7 +85,7 @@ export function SiteFooter() {
 
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <p className="text-sm font-semibold text-foreground">Services</p>
+              <p className="eyebrow text-muted-foreground">Services</p>
               <ul className="mt-4 space-y-2">
                 {serviceDetails.map((service) => (
                   <li key={service.slug}>
@@ -101,9 +101,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <p className="text-sm font-semibold text-foreground">
-                Industries
-              </p>
+              <p className="eyebrow text-muted-foreground">Industries</p>
               <ul className="mt-4 space-y-2">
                 {industries.slice(0, 8).map((industry) => (
                   <li key={industry}>
@@ -123,7 +121,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <p className="text-sm font-semibold text-foreground">Company</p>
+              <p className="eyebrow text-muted-foreground">Company</p>
               <ul className="mt-4 space-y-2">
                 {navLinks.map((link) => (
                   <li key={link.href}>
@@ -163,7 +161,7 @@ export function SiteFooter() {
 
         <Separator className="my-10 bg-border" />
 
-        <div className="flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="font-mono-stat flex flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {siteConfig.legalName}. All rights reserved.</p>
           <p>{siteConfig.hours}</p>
         </div>

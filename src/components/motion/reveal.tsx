@@ -9,6 +9,11 @@ type RevealProps = {
   delay?: number;
 };
 
+/**
+ * Reveal arms itself from an effect rather than starting hidden in the
+ * markup. If JS never runs, `is-armed` is never applied and the content is
+ * simply visible — nothing is left behind an observer that will not fire.
+ */
 function useScrollReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -16,11 +21,12 @@ function useScrollReveal(delay = 0) {
     const node = ref.current;
     if (!node) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       node.classList.add("is-visible");
       return;
     }
+
+    node.classList.add("is-armed");
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -29,7 +35,7 @@ function useScrollReveal(delay = 0) {
           observer.disconnect();
         }
       },
-      { rootMargin: "-40px 0px", threshold: 0 }
+      { rootMargin: "0px 0px -12% 0px", threshold: 0 }
     );
 
     observer.observe(node);
@@ -49,6 +55,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   );
 }
 
+/** Reveals its direct children in sequence — see `.stagger` in globals.css. */
 export function StaggerChildren({
   children,
   className,
@@ -59,7 +66,7 @@ export function StaggerChildren({
   const { ref } = useScrollReveal();
 
   return (
-    <div ref={ref} className={cn("scroll-reveal", className)}>
+    <div ref={ref} className={cn("stagger", className)}>
       {children}
     </div>
   );

@@ -1,66 +1,47 @@
 import { edgePillars } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal } from "@/components/motion/reveal";
 
-/**
- * Longform essay band — deliberately unlike the border-top + muted-lede
- * scaffold used elsewhere on the homepage.
- */
 export function EdgeSection() {
   return (
-    <section className="border-y border-border bg-card/25 section-pad">
+    <section className="section-pad">
       <SiteShell>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16 xl:gap-20">
-          <Reveal className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <p className="text-sm font-medium uppercase tracking-[0.16em] text-primary">
-              The Fincera edge
-            </p>
-            <h2 className="display-lg mt-4 font-display text-balance">
-              Accounting that feels like an in-house hire—without the overhead.
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-24">
+          <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
+            <h2 className="display-lg font-display">
+              A named bookkeeper.
+              <span className="block text-muted-foreground">
+                A CPA on every close.
+              </span>
             </h2>
-            <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
-              Three things stay constant on every engagement: a person who owns
-              your books, a close rhythm you can plan around, and tools that
-              already fit how you work.
+            <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Three things hold on every engagement: a person who owns your
+              books, a close date you can plan around, and the software your
+              team already opens every morning.
             </p>
-          </Reveal>
+          </div>
 
-          <div className="space-y-0 lg:col-span-7">
+          <div className="lg:col-span-7">
             {edgePillars.map((pillar, index) => (
-              <Reveal key={pillar.title} delay={index * 0.06}>
+              <div key={pillar.title}>
                 <article
                   className={
                     index === 0
-                      ? "border-t border-border pt-10 lg:pt-0 lg:border-t-0"
-                      : "border-t border-border pt-10 lg:pt-12"
+                      ? "pb-10 lg:pb-14"
+                      : "rule pt-10 pb-10 lg:pt-14 lg:pb-14"
                   }
                 >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-mono-stat text-sm text-primary/70">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <p className="text-sm font-medium text-muted-foreground">
-                      {pillar.subtitle}
-                    </p>
-                  </div>
-                  <h3 className="mt-4 max-w-xl font-display text-2xl leading-tight sm:text-3xl lg:text-4xl">
+                  <p className="eyebrow text-muted-foreground">
+                    {pillar.subtitle}
+                  </p>
+                  <h3 className="display-md mt-4 max-w-xl font-display">
                     {pillar.title}
                   </h3>
-                  <p className="mt-5 max-w-prose text-base leading-relaxed text-muted-foreground lg:text-lg">
+                  <p className="mt-4 max-w-prose text-base leading-relaxed text-muted-foreground lg:text-lg">
                     {pillar.body}
                   </p>
                 </article>
-              </Reveal>
+              </div>
             ))}
-
-            <Reveal delay={0.2}>
-              <blockquote className="mt-10 border-l-2 border-accent pl-4 sm:mt-12 sm:pl-6 lg:mt-16 lg:pl-8">
-                <p className="font-display text-xl leading-snug text-foreground/95 sm:text-2xl lg:text-3xl">
-                  Software moves transactions. Judgment moves decisions. You get
-                  both.
-                </p>
-              </blockquote>
-            </Reveal>
           </div>
         </div>
       </SiteShell>

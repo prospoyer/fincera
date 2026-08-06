@@ -8,7 +8,7 @@ import { GOOGLE_MAPS_REVIEWS_URL, googleReviewStats } from "@/lib/google-reviews
 import { CtaSection } from "@/components/marketing/cta-section";
 import { PageHero } from "@/components/marketing/page-hero";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal } from "@/components/motion/reveal";
+
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = createPageMetadata({
@@ -61,7 +61,6 @@ export default function ResourcesPage() {
         ]}
       />
       <PageHero
-        label="Resources"
         title="Clarity before you commit"
         description={`Verified client reviews and straight answers from ${siteConfig.legalName}. Long-form guides are on the roadmap.`}
       />
@@ -70,7 +69,7 @@ export default function ResourcesPage() {
         <SiteShell>
           <div className="divide-y divide-border border-y border-border">
             {resourceLinks.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.04}>
+              <div key={item.title}>
                 <Link
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
@@ -94,7 +93,7 @@ export default function ResourcesPage() {
                     <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                   </span>
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         </SiteShell>
@@ -102,16 +101,16 @@ export default function ResourcesPage() {
 
       <section className="border-y border-border bg-card/20 section-pad">
         <SiteShell>
-          <Reveal>
+          <div>
             <h2 className="display-lg font-display">Quick answers</h2>
             <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
               Top questions from founders evaluating remote bookkeeping.
             </p>
-          </Reveal>
+          </div>
 
           <div className="mt-10 divide-y divide-border border-y border-border">
             {faqs.slice(0, 4).map((faq, index) => (
-              <Reveal key={faq.question} delay={index * 0.04}>
+              <div key={faq.question}>
                 <article className="grid gap-3 py-8 lg:grid-cols-12 lg:gap-10">
                   <h3 className="font-display text-xl lg:col-span-5 lg:text-2xl">
                     {faq.question}
@@ -120,7 +119,7 @@ export default function ResourcesPage() {
                     {faq.answer}
                   </p>
                 </article>
-              </Reveal>
+              </div>
             ))}
           </div>
 

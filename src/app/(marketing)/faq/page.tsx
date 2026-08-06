@@ -28,18 +28,13 @@ export default function FaqPage() {
         ]}
       />
       <PageHero
-        label="FAQ"
         title="Questions before you hand off your books"
         description="Everything founders ask about qualifications, security, pricing, and getting started with Fincera Accounting in New York."
       >
-        <Button
-          asChild
-          className="h-12 w-full rounded-full sm:w-auto lg:h-14"
-          size="lg"
-        >
+        <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
           <Link href="/book">
-            Book a free CPA call
-            <ArrowUpRight className="h-4 w-4" />
+            Free books health check
+            <ArrowUpRight className="h-5 w-5" />
           </Link>
         </Button>
       </PageHero>

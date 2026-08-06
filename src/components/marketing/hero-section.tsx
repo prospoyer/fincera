@@ -1,117 +1,168 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { stats, storyBeats } from "@/lib/site-config";
+import { ArrowUpRight, Check } from "lucide-react";
+import { statLine, storyBeats } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
+import { RotatingHeadline } from "@/components/motion/rotating-headline";
+import { CloseReportCard } from "@/components/marketing/close-report-card";
+import { CredentialsMarquee } from "@/components/marketing/credentials-marquee";
 import { Button } from "@/components/ui/button";
 
 const { hero } = storyBeats;
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden" aria-label="Introduction">
-      <SiteShell className="pt-6 pb-4 sm:pt-10 sm:pb-6 lg:pt-20 lg:pb-10">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-20">
-          <div className="w-full min-w-0 lg:col-span-6">
-            <p className="motion-safe-fade-up mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
-              {hero.kicker}
-            </p>
+    <>
+      {/*
+        The hero fills exactly one viewport so the next band never peeks.
+        Mobile subtracts both the header and the fixed CTA bar; lg only the
+        header, since the CTA bar is hidden there. min-h, not h: on a very
+        short viewport the content still grows rather than being clipped.
+      */}
+      <section
+        className="relative flex min-h-[calc(100svh-4.5rem-4.25rem)] flex-col overflow-hidden hero-ambient lg:min-h-[calc(100svh-5rem)]"
+        aria-label="Introduction"
+      >
+        <SiteShell className="relative flex flex-1 items-center py-6 sm:py-12 lg:py-16">
+          <div className="grid w-full items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-20">
+            <div className="w-full min-w-0 lg:col-span-7">
+              <h1 className="display-xl motion-safe-fade-up font-display [animation-delay:80ms]">
+                {hero.title}
+                <RotatingHeadline
+                  phrases={hero.titleRotating}
+                  className="mt-1.5 text-muted-foreground"
+                />
+              </h1>
 
-            <h1 className="motion-safe-fade-up font-display text-balance text-[clamp(1.75rem,4.5vw+0.5rem,3.75rem)] leading-[1.05] tracking-[-0.03em] [animation-delay:80ms]">
-              {hero.title}
-              <span className="mt-1 block text-muted-foreground">
-                {hero.titleMuted}
-              </span>
-            </h1>
+              <p className="motion-safe-fade-up mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground [animation-delay:160ms] sm:mt-6 sm:text-lg">
+                {hero.body}
+              </p>
 
-            <p className="motion-safe-fade-up mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground [animation-delay:160ms] lg:text-lg">
-              {hero.body}
-            </p>
-
-            <div className="motion-safe-fade-up mt-6 flex w-full flex-col gap-3 [animation-delay:240ms] sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button
-                asChild
-                size="lg"
-                className="glow-brand h-12 w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto sm:px-7"
-              >
-                <Link href="/book">
-                  Book a free discovery call
-                  <ArrowUpRight className="ml-1 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="h-12 w-full rounded-full sm:w-auto sm:px-7"
-              >
-                <Link href="/services">See how we work</Link>
-              </Button>
-            </div>
-
-            <ul className="motion-safe-fade-up mt-6 grid gap-x-6 gap-y-3 border-t border-border pt-5 [animation-delay:280ms] sm:mt-8 sm:grid-cols-2 sm:pt-6">
-              {hero.bullets.map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-3 text-sm leading-snug text-muted-foreground"
+              <div className="motion-safe-fade-up mt-6 flex w-full flex-col gap-3 [animation-delay:240ms] sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+                <Button
+                  asChild
+                  variant="gold"
+                  size="cta-lg"
+                  className="w-full sm:w-auto"
                 >
-                  <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                    aria-hidden
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="motion-safe-fade-up relative lg:col-span-6 [animation-delay:200ms]">
-            <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-border lg:aspect-5/6 xl:aspect-4/5">
-              <Image
-                src="/images/hero.jpg"
-                alt="Modern New York loft office at dusk—long conference table, floor-to-ceiling windows, and soft city lights"
-                fill
-                priority
-                className="object-cover object-center"
-                sizes="(min-width: 1024px) 45vw, 100vw"
-              />
-              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/15 bg-primary/85 p-4 backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                  What changes in week one
-                </p>
-                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-primary-foreground/90">
-                  {hero.bullets.slice(0, 2).map((item) => (
-                    <li key={item} className="flex gap-2.5">
-                      <span
-                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
-                        aria-hidden
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <Link href="/book">
+                    Free books health check
+                    <ArrowUpRight className="h-5 w-5" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="quiet"
+                  size="cta-lg"
+                  className="w-full sm:w-auto"
+                >
+                  <Link href="/services">See what we run</Link>
+                </Button>
               </div>
+
+              {/* Below lg these move out of the hero so it stays one screen. */}
+              <ul className="motion-safe-fade-up rule mt-10 hidden gap-4 pt-7 [animation-delay:280ms] lg:grid lg:max-w-xl">
+                {hero.bullets.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 text-sm leading-snug text-muted-foreground sm:text-base"
+                  >
+                    <span
+                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/25"
+                      aria-hidden
+                    >
+                      <Check
+                        className="h-3 w-3 text-primary"
+                        strokeWidth={3}
+                      />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/*
+              Photograph and report card are stacked deliberately: the card
+              overlaps the image so the composition reads as one object rather
+              than two panels side by side.
+            */}
+            <div className="motion-safe-fade-up relative w-full min-w-0 [animation-delay:200ms] lg:col-span-5">
+              <div className="relative ml-auto aspect-2/1 w-full max-w-lg overflow-hidden border border-ink/15 sm:aspect-4/3 lg:max-w-none lg:aspect-4/5">
+                <Image
+                  src="/images/hero.jpg"
+                  alt="Modern New York loft office at dusk with a conference table and city lights beyond floor-to-ceiling windows"
+                  fill
+                  priority
+                  className="object-cover object-center"
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                />
+                <div
+                  className="absolute inset-0 bg-linear-to-tr from-ink/55 via-ink/10 to-transparent"
+                  aria-hidden
+                />
+              </div>
+
+              {/* Hangs off the photo's left edge, but only into the column
+                  gap — reaching further covered the hero bullet text. Hidden
+                  below lg, where it reappears under the hero instead. */}
+              <CloseReportCard className="relative z-10 hidden lg:absolute lg:-bottom-10 lg:-left-6 lg:block lg:w-[20rem] xl:-left-12 xl:w-[23rem]" />
             </div>
           </div>
-        </div>
-      </SiteShell>
+        </SiteShell>
+      </section>
 
-      <div className="border-y border-border bg-muted/50">
-        <SiteShell className="py-4 lg:py-6">
-          <dl className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 lg:gap-10">
-            {stats.map((item) => (
-              <div key={item.label}>
-                <dt className="font-mono-stat text-xl text-primary sm:text-2xl lg:text-3xl">
-                  {item.value}
-                </dt>
-                <dd className="mt-1 text-xs leading-snug text-muted-foreground sm:text-sm">
-                  {item.label}
-                </dd>
-              </div>
+      {/*
+        Mobile home for the bullets and the close card. They are lifted out of
+        the hero so it fits one screen, but the content itself is not dropped.
+      */}
+      <div className="border-b border-border lg:hidden">
+        <SiteShell className="py-10">
+          <ul className="grid gap-4">
+            {hero.bullets.map((item) => (
+              <li
+                key={item}
+                className="flex gap-3 text-sm leading-snug text-muted-foreground"
+              >
+                <span
+                  className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/25"
+                  aria-hidden
+                >
+                  <Check className="h-3 w-3 text-primary" strokeWidth={3} />
+                </span>
+                <span>{item}</span>
+              </li>
             ))}
-          </dl>
+          </ul>
+          <CloseReportCard className="mt-8" />
         </SiteShell>
       </div>
-    </section>
+
+      {/*
+        The facts run inline inside a sentence rather than as a four-up grid
+        of oversized figures. The claims are the same; the big-number/small-
+        label metric template is not a structure this page earns.
+      */}
+      <div className="surface-ink-deep grain relative overflow-hidden">
+        <SiteShell className="relative z-2 py-10 sm:py-12">
+          <p className="max-w-4xl font-display text-lg leading-relaxed text-primary-foreground/80 sm:text-xl lg:text-2xl">
+            {statLine.map((part) =>
+              part.strong ? (
+                <strong
+                  key={part.text}
+                  className="font-semibold text-primary-foreground"
+                >
+                  {part.text}
+                </strong>
+              ) : (
+                <span key={part.text}>{part.text}</span>
+              )
+            )}
+          </p>
+        </SiteShell>
+      </div>
+
+      <CredentialsMarquee variant="strip" />
+    </>
   );
 }

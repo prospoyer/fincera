@@ -8,7 +8,6 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { CalendlyEmbed } from "@/components/marketing/calendly-embed";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = createPageMetadata({
   path: "/book",
@@ -28,19 +27,28 @@ export default function BookPage() {
         ]}
       />
       <PageHero
-        label={contactPage.eyebrow}
         title={contactPage.title}
         description={contactPage.subtitle}
         wideTitle
       />
 
+      {/* The scheduler is the page's primary action, so it leads. The form is
+          the fallback for people who would rather not book a slot. */}
+      <section className="surface-wash section-pad">
+        <SiteShell>
+          <div>
+            <CalendlyEmbed url={siteConfig.calendlyUrl} />
+          </div>
+        </SiteShell>
+      </section>
+
       <section className="section-pad">
         <SiteShell>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-20">
             <div className="lg:col-span-5">
-              <Reveal>
+              <div>
                 <div>
-                  <h2 className="font-display text-2xl lg:text-3xl">
+                  <h2 className="display-md font-display">
                     {contactPage.reachTitle}
                   </h2>
                   <ul className="mt-8 space-y-5 text-base text-muted-foreground">
@@ -106,14 +114,14 @@ export default function BookPage() {
                     </div>
                   </article>
                 </div>
-              </Reveal>
+              </div>
             </div>
 
             <div className="lg:col-span-7" id="contact-form">
-              <Reveal delay={0.1}>
-                <div className="border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0 xl:pl-12">
-                  <h2 className="font-display text-2xl sm:text-3xl">
-                    Or send us a message
+              <div>
+                <div className="border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8 xl:pl-12">
+                  <h2 className="display-md font-display">
+                    Send us a message instead
                   </h2>
                   <p className="mt-3 text-base text-muted-foreground">
                     Prefer email? We&apos;ll respond within 24 hours at{" "}
@@ -129,15 +137,9 @@ export default function BookPage() {
                     <ContactForm />
                   </div>
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
-        </SiteShell>
-      </section>
-
-      <section className="border-t border-border bg-card/15 section-pad">
-        <SiteShell>
-          <CalendlyEmbed url={siteConfig.calendlyUrl} />
         </SiteShell>
       </section>
 

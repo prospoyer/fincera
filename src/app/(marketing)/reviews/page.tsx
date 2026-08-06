@@ -12,7 +12,7 @@ import {
 import { CtaSection } from "@/components/marketing/cta-section";
 import { PageHero } from "@/components/marketing/page-hero";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal } from "@/components/motion/reveal";
+
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
@@ -35,7 +35,6 @@ export default function ReviewsPage() {
         ]}
       />
       <PageHero
-        label="Google Reviews"
         title="What New York clients say about Fincera"
         description="Every review below is sourced from our Google Business Profile. Some mention our prior name, Stellar Accounting—the same team and service you get today as Fincera Accounting."
       >
@@ -48,18 +47,14 @@ export default function ReviewsPage() {
                 aria-hidden
               />
             ))}
-            <p className="font-display text-xl text-primary sm:text-2xl">
+            <p className="figure-xl text-foreground">
               {googleReviewStats.rating}.0
             </p>
-            <p className="text-sm text-muted-foreground sm:text-base">
+            <p className="font-mono-stat text-xs text-muted-foreground">
               · {googleReviewStats.count} verified reviews
             </p>
           </div>
-          <Button
-            asChild
-            className="h-12 w-full rounded-full sm:w-auto lg:h-14"
-            size="lg"
-          >
+          <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
             <Link
               href={GOOGLE_MAPS_REVIEWS_URL}
               target="_blank"
@@ -74,51 +69,43 @@ export default function ReviewsPage() {
 
       <section className="section-pad">
         <SiteShell>
-          <div className="divide-y divide-border border-y border-border">
-            {googleReviews.map((review, index) => (
-              <Reveal key={review.id} delay={index * 0.02}>
-                <article className="grid gap-5 py-8 sm:gap-6 sm:py-10 lg:grid-cols-12 lg:gap-10 lg:py-12">
-                  <div className="flex items-start gap-4 lg:col-span-4">
-                    <Avatar name={review.author} size="md" />
+          {/* Masonry-ish card wall reads far better than 15 stacked rows. */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {googleReviews.map((review) => (
+              <div key={review.id} className="h-full">
+                <blockquote className="tile card-lift flex h-full flex-col p-6">
+                  <div className="flex gap-0.5">
+                    {Array.from({ length: review.rating }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-4 w-4 fill-accent text-accent"
+                        aria-hidden
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-4 flex-1 text-base leading-relaxed text-foreground/90">
+                    &ldquo;{review.quote}&rdquo;
+                  </p>
+                  <footer className="rule mt-6 flex items-center gap-3 pt-5">
+                    <Avatar name={review.author} size="sm" />
                     <div className="min-w-0">
-                      <p className="font-display text-lg sm:text-xl">
+                      <p className="text-sm font-medium text-foreground">
                         {review.author}
                       </p>
-                      {review.role ? (
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {review.role}
-                        </p>
-                      ) : null}
-                      <p className="mt-2 text-xs uppercase tracking-wide text-primary">
-                        Google · {review.relativeDate}
+                      <p className="font-mono-stat text-[0.6875rem] text-muted-foreground">
+                        {review.role
+                          ? `${review.role} · ${review.relativeDate}`
+                          : `Google · ${review.relativeDate}`}
                       </p>
                     </div>
-                  </div>
-                  <blockquote className="lg:col-span-8">
-                    <div className="mb-3 flex gap-0.5">
-                      {Array.from({ length: review.rating }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="h-4 w-4 fill-accent text-accent"
-                          aria-hidden
-                        />
-                      ))}
-                    </div>
-                    <p className="text-base leading-relaxed text-foreground/90 sm:text-lg lg:text-xl">
-                      &ldquo;{review.quote}&rdquo;
-                    </p>
-                  </blockquote>
-                </article>
-              </Reveal>
+                  </footer>
+                </blockquote>
+              </div>
             ))}
           </div>
 
-          <Reveal className="mt-10 sm:mt-12">
-            <Button
-              asChild
-              className="h-12 w-full rounded-full sm:w-auto"
-              size="lg"
-            >
+          <div className="mt-10 sm:mt-12">
+            <Button asChild variant="quiet" size="cta-lg" className="w-full sm:w-auto">
               <Link
                 href={GOOGLE_MAPS_REVIEWS_URL}
                 target="_blank"
@@ -128,7 +115,7 @@ export default function ReviewsPage() {
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Button>
-          </Reveal>
+          </div>
         </SiteShell>
       </section>
 

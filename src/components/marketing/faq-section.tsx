@@ -1,10 +1,11 @@
+import { Plus } from "lucide-react";
 import { faqs } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal } from "@/components/motion/reveal";
+
 import { cn } from "@/lib/utils";
 
 type FaqSectionProps = {
-  /** Homepage keeps the sidebar intro; FAQ page already has a PageHero. */
+  /** Homepage keeps the sidebar intro; the FAQ page already has a PageHero. */
   variant?: "home" | "page";
 };
 
@@ -12,63 +13,60 @@ export function FaqSection({ variant = "home" }: FaqSectionProps) {
   const isPage = variant === "page";
 
   return (
-    <section
-      className={cn(
-        "section-pad",
-        isPage ? "border-b border-border" : "border-t border-border bg-card/15"
-      )}
-    >
+    <section className={cn("section-pad", isPage ? "" : "surface-wash")}>
       <SiteShell>
         {isPage ? (
-          <div className="divide-y divide-border border-y border-border">
-            {faqs.map((faq, index) => (
-              <Reveal key={faq.question} delay={index * 0.03}>
-                <FaqItem question={faq.question} answer={faq.answer} />
-              </Reveal>
-            ))}
+          <div className="mx-auto max-w-3xl">
+            <FaqList />
           </div>
         ) : (
-          <Reveal>
-            <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-4">
-                <h2 className="display-lg font-display text-balance">
-                  Before you hand over the books
-                </h2>
-                <p className="mt-5 text-base leading-relaxed text-muted-foreground lg:text-lg">
-                  Straight answers on qualifications, security, pricing,
-                  cleanup, and how fast we can start.
-                </p>
-              </div>
-              <div className="divide-y divide-border border-y border-border lg:col-span-8">
-                {faqs.map((faq, index) => (
-                  <Reveal key={faq.question} delay={index * 0.03}>
-                    <FaqItem question={faq.question} answer={faq.answer} />
-                  </Reveal>
-                ))}
-              </div>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
+              <h2 className="display-lg font-display">
+                Before you hand over the books.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-ink/70 lg:text-lg">
+                Straight answers on qualifications, security, pricing, cleanup,
+                and how quickly we can start.
+              </p>
             </div>
-          </Reveal>
+            <div className="lg:col-span-8">
+              <FaqList />
+            </div>
+          </div>
         )}
       </SiteShell>
     </section>
   );
 }
 
+function FaqList() {
+  return (
+    <div className="rule">
+      {faqs.map((faq) => (
+        <div key={faq.question}>
+          <FaqItem question={faq.question} answer={faq.answer} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   return (
-    <details className="group py-4 sm:py-5 lg:py-6">
-      <summary className="cursor-pointer list-none font-display text-base marker:content-none sm:text-lg lg:text-xl">
-        <span className="flex min-h-11 items-start justify-between gap-4">
-          <span className="text-balance">{question}</span>
-          <span
-            className="mt-0.5 shrink-0 text-primary transition group-open:rotate-45"
-            aria-hidden
-          >
-            +
-          </span>
+    <details className="group border-b border-border">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 marker:content-none">
+        <span className="font-display text-base text-balance transition-colors group-open:text-primary sm:text-lg">
+          {question}
+        </span>
+        <span
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-primary transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-accent-foreground"
+          aria-hidden
+        >
+          <Plus className="h-4 w-4" strokeWidth={2.5} />
         </span>
       </summary>
-      <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
+      <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
         {answer}
       </p>
     </details>

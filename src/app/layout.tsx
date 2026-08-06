@@ -1,26 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, JetBrains_Mono, Montserrat } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 
-const montserrat = Montserrat({
+/*
+  One geometric grotesque carries both display and body — the weight and the
+  optical size do the separating, not a second typeface. Space Mono is the
+  label voice: eyebrows, stats, prices.
+*/
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const figtree = Figtree({
+const jakartaBody = Plus_Jakarta_Sans({
   variable: "--font-source",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const spaceMono = Space_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -77,7 +83,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f7f8fb",
+  themeColor: "#faf8f3",
 };
 
 export default function RootLayout({
@@ -88,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${figtree.variable} ${jetbrainsMono.variable} h-full overflow-x-hidden`}
+      className={`${jakarta.variable} ${jakartaBody.variable} ${spaceMono.variable} h-full overflow-x-hidden`}
     >
       <body className="min-h-full w-full overflow-x-hidden">
         <JsonLd />

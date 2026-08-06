@@ -14,7 +14,7 @@ import { serviceIconMap } from "@/lib/service-icons";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Reveal } from "@/components/motion/reveal";
+
 import { Button } from "@/components/ui/button";
 
 type PageProps = {
@@ -62,51 +62,46 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         ]}
       />
       <PageHero
-        label={service.title}
         title={service.tagline}
         description={service.intro}
         wideTitle
       >
-        <Button
-          asChild
-          className="glow-brand h-12 w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto"
-          size="lg"
-        >
+        <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
           <Link href="/book">
-            Discuss {service.title.toLowerCase()}
-            <ArrowUpRight className="h-4 w-4" />
+            Free books health check
+            <ArrowUpRight className="h-5 w-5" />
           </Link>
         </Button>
       </PageHero>
 
-      <section className="section-pad border-b border-border bg-card/20">
+      <section className="surface-wash section-pad">
         <SiteShell>
-          <Reveal>
-            <div className="flex items-start gap-4">
-              <Icon className="mt-1 h-7 w-7 shrink-0 text-primary sm:h-8 sm:w-8" />
-              <div className="max-w-3xl">
-                <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl">
-                  What you get
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  {service.description}
-                </p>
-              </div>
-            </div>
-          </Reveal>
-          <ul className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:gap-6">
-            {service.deliverables.map((item, index) => (
-              <Reveal key={item} delay={index * 0.04}>
-                <li className="flex gap-3 rounded-2xl border border-border bg-background/50 p-5 sm:p-6">
+          <div className="max-w-3xl">
+            <span
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/12 bg-white text-primary"
+              aria-hidden
+            >
+              <Icon className="h-5 w-5" />
+            </span>
+            <h2 className="display-lg font-display">What you get</h2>
+            <p className="mt-5 text-base leading-relaxed text-ink/70 sm:text-lg">
+              {service.description}
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2">
+            {service.deliverables.map((item) => (
+              <div key={item}>
+                <li className="tile flex h-full gap-3 p-5 sm:p-6">
                   <Check
-                    className="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                    strokeWidth={2.5}
                     aria-hidden
                   />
-                  <span className="text-base leading-relaxed text-muted-foreground">
+                  <span className="text-base leading-relaxed text-foreground/85">
                     {item}
                   </span>
                 </li>
-              </Reveal>
+              </div>
             ))}
           </ul>
         </SiteShell>
@@ -115,48 +110,55 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       <section className="section-pad">
         <SiteShell>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-5">
-              <h2 className="display-lg font-display">Built for</h2>
-              <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-                Teams that need a dedicated partner—not another software login
+            <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
+              <h2 className="display-lg font-display">
+                Who this is for.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Teams that need a dedicated partner — not another software login
                 or a shared support queue.
               </p>
-            </Reveal>
-            <ul className="space-y-4 lg:col-span-7">
+            </div>
+            <ul className="lg:col-span-7">
               {service.idealFor.map((item, index) => (
-                <Reveal key={item} delay={index * 0.05}>
-                  <li className="border-t border-border py-5 text-base leading-relaxed text-muted-foreground sm:py-6 sm:text-lg">
+                <div key={item}>
+                  <li
+                    className={`flex gap-3.5 pb-6 text-base leading-relaxed text-foreground/85 sm:text-lg ${
+                      index === 0 ? "" : "rule pt-6"
+                    }`}
+                  >
+                    <Check
+                      className="mt-1.5 h-4 w-4 shrink-0 text-accent"
+                      strokeWidth={2.5}
+                      aria-hidden
+                    />
                     {item}
                   </li>
-                </Reveal>
+                </div>
               ))}
             </ul>
           </div>
         </SiteShell>
       </section>
 
-      <section className="border-y border-border bg-muted/40 section-pad">
+      <section className="surface-wash-deep section-pad">
         <SiteShell>
-          <Reveal>
+          <div className="max-w-3xl">
             <h2 className="display-lg font-display">How it works</h2>
-          </Reveal>
-          <ol className="mt-10 space-y-0 sm:mt-12">
+          </div>
+          <ol className="mt-12 grid gap-5 sm:mt-16 lg:grid-cols-3">
             {service.process.map((step, index) => (
-              <Reveal key={step.title} delay={index * 0.05}>
-                <li className="grid gap-3 border-t border-border py-8 sm:grid-cols-[3rem_1fr] sm:gap-8 sm:py-10 lg:grid-cols-[4rem_1fr]">
-                  <span className="font-mono-stat text-3xl leading-none text-primary/85 sm:text-4xl">
+              <div key={step.title} className="h-full">
+                <li className="tile flex h-full flex-col p-6 sm:p-8">
+                  <span className="font-mono-stat text-xs text-accent">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div>
-                    <h3 className="font-display text-xl sm:text-2xl lg:text-3xl">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                      {step.body}
-                    </p>
-                  </div>
+                  <h3 className="display-md mt-5 font-display">{step.title}</h3>
+                  <p className="mt-4 flex-1 text-base leading-relaxed text-muted-foreground">
+                    {step.body}
+                  </p>
                 </li>
-              </Reveal>
+              </div>
             ))}
           </ol>
         </SiteShell>
@@ -165,47 +167,50 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       {related.length > 0 ? (
         <section className="section-pad">
           <SiteShell>
-            <Reveal>
-              <h2 className="display-lg font-display">Often paired with</h2>
-              <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
+            <div className="max-w-3xl">
+              <h2 className="display-lg font-display">
+                Add the next piece when you need it.
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Most clients start with one service and add others as the
-                business grows—same bookkeeper, same CPA oversight.
+                business grows — same bookkeeper, same CPA oversight.
               </p>
-            </Reveal>
-            <div className="mt-10 grid gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((item, index) => {
-                const RelatedIcon =
-                  serviceIconMap[item.icon] ?? BookOpen;
+            </div>
+            <div className="mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => {
+                const RelatedIcon = serviceIconMap[item.icon] ?? BookOpen;
                 return (
-                  <Reveal key={item.slug} delay={index * 0.06}>
+                  <div key={item.slug} className="h-full">
                     <Link
                       href={servicePath(item.slug)}
-                      className="group flex h-full flex-col rounded-2xl border border-border bg-card/30 p-5 transition hover:border-primary/30 sm:p-6"
+                      className="tile card-lift group flex h-full flex-col p-6 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-7"
                     >
-                      <RelatedIcon
-                        className="h-5 w-5 text-primary"
+                      <span
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/8 text-primary transition-colors group-hover:bg-accent group-hover:text-accent-foreground"
                         aria-hidden
-                      />
-                      <h3 className="mt-4 font-display text-xl sm:text-2xl">
+                      >
+                        <RelatedIcon className="h-4.5 w-4.5" />
+                      </span>
+                      <h3 className="mt-6 font-display text-xl sm:text-2xl">
                         {item.title}
                       </h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground sm:text-base">
                         {item.tagline}
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                      <span className="rule mt-6 inline-flex items-center gap-1.5 pt-4 text-sm font-medium transition-colors group-hover:text-primary">
                         Learn more
-                        <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                     </Link>
-                  </Reveal>
+                  </div>
                 );
               })}
             </div>
             <Button
               asChild
-              variant="outline"
-              className="mt-10 h-12 w-full rounded-full sm:mt-12 sm:w-auto"
-              size="lg"
+              variant="quiet"
+              size="cta-lg"
+              className="mt-12 w-full sm:w-auto"
             >
               <Link href="/services">
                 View all services

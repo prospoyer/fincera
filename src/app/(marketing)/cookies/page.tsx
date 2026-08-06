@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/marketing/page-intro";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -22,7 +21,6 @@ export default function CookiesPage() {
       />
       <section className="section-pad">
       <SiteShell narrow>
-        <PageIntro label="Legal" />
         <h1 className="display-lg mt-4 font-display text-balance">
           Cookies Policy
         </h1>

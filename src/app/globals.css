@@ -10,10 +10,20 @@
   --font-sans: var(--font-source);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-display);
+
+  /* Brand surfaces — the logo's petrol navy and amber gold, at full strength. */
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-brand: var(--primary);
   --color-brand-foreground: var(--primary-foreground);
   --color-gold: var(--accent);
   --color-gold-foreground: var(--accent-foreground);
+  --color-paper: var(--paper);
+
+  /* Band tints. Navy-alpha only — the brief bans warm/cream body tints. */
+  --color-wash: var(--wash);
+  --color-wash-deep: var(--wash-deep);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -43,51 +53,70 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+
+  /* Deliberately tight radii. Cards are near-square; only pills are round. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 14px;
+  --radius-4xl: 16px;
+
   --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  /* Light theme — cool paper white with the logo's navy ink + gold spark.
-     Navy carries authority (text, brand); gold is the highlight (fills, marks). */
-  --background: oklch(0.985 0.003 245);
-  --foreground: oklch(0.24 0.03 250);
+  /* Cool off-white paper against the logo's petrol navy. Warmth lives in the
+     gold accents and the photography, never in the body surface. */
+  --paper: oklch(0.982 0.004 245);
+  --background: oklch(0.982 0.004 245);
+  --foreground: oklch(0.21 0.035 240);
+
+  --ink: oklch(0.205 0.038 238);
+  --ink-soft: oklch(0.26 0.045 238);
+
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.03 250);
+  --card-foreground: oklch(0.21 0.035 240);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.03 250);
-  --primary: oklch(0.4 0.082 248);
-  --primary-foreground: oklch(0.99 0.003 245);
-  --secondary: oklch(0.95 0.008 245);
-  --secondary-foreground: oklch(0.3 0.04 250);
-  --muted: oklch(0.955 0.006 245);
-  --muted-foreground: oklch(0.46 0.03 250);
-  --accent: oklch(0.8 0.145 85);
-  --accent-foreground: oklch(0.26 0.045 255);
-  --destructive: oklch(0.58 0.2 25);
-  --border: oklch(0.3 0.04 250 / 12%);
-  --input: oklch(0.3 0.04 250 / 16%);
-  --ring: oklch(0.4 0.082 248 / 45%);
-  --chart-1: oklch(0.4 0.082 248);
-  --chart-2: oklch(0.8 0.145 85);
-  --chart-3: oklch(0.55 0.07 248);
-  --chart-4: oklch(0.66 0.11 85);
-  --chart-5: oklch(0.7 0.05 248);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.97 0.005 245);
-  --sidebar-foreground: oklch(0.24 0.03 250);
-  --sidebar-primary: oklch(0.4 0.082 248);
-  --sidebar-primary-foreground: oklch(0.99 0.003 245);
-  --sidebar-accent: oklch(0.95 0.008 245);
-  --sidebar-accent-foreground: oklch(0.24 0.03 250);
-  --sidebar-border: oklch(0.3 0.04 250 / 12%);
-  --sidebar-ring: oklch(0.4 0.082 248 / 45%);
+  --popover-foreground: oklch(0.21 0.035 240);
+
+  --primary: oklch(0.38 0.088 238);
+  --primary-foreground: oklch(0.985 0.008 88);
+  --secondary: oklch(0.95 0.012 88);
+  --secondary-foreground: oklch(0.28 0.05 240);
+  --muted: oklch(0.952 0.011 88);
+  --muted-foreground: oklch(0.475 0.032 238);
+
+  --accent: oklch(0.79 0.155 78);
+  --accent-foreground: oklch(0.23 0.05 245);
+
+  /* Band tints. Navy-alpha only: rhythm comes from value, not from extra
+     hues. Green/clay/cream bands were off-brand and have been removed. */
+  --wash: oklch(0.955 0.008 245);
+  --wash-deep: oklch(0.928 0.014 243);
+
+  --destructive: oklch(0.577 0.204 27);
+  --border: oklch(0.28 0.05 240 / 14%);
+  --input: oklch(0.28 0.05 240 / 18%);
+  --ring: oklch(0.38 0.088 238 / 45%);
+
+  --chart-1: oklch(0.38 0.088 238);
+  --chart-2: oklch(0.79 0.155 78);
+  --chart-3: oklch(0.55 0.075 238);
+  --chart-4: oklch(0.66 0.115 78);
+  --chart-5: oklch(0.7 0.05 238);
+
+  --radius: 6px;
+
+  --sidebar: oklch(0.965 0.009 88);
+  --sidebar-foreground: oklch(0.21 0.035 240);
+  --sidebar-primary: oklch(0.38 0.088 238);
+  --sidebar-primary-foreground: oklch(0.985 0.008 88);
+  --sidebar-accent: oklch(0.95 0.012 88);
+  --sidebar-accent-foreground: oklch(0.21 0.035 240);
+  --sidebar-border: oklch(0.28 0.05 240 / 14%);
+  --sidebar-ring: oklch(0.38 0.088 238 / 45%);
 }
 
 @layer base {
@@ -97,6 +126,7 @@
 
   html {
     @apply font-sans;
+    -webkit-text-size-adjust: 100%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -111,8 +141,11 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
@@ -120,13 +153,18 @@
     text-wrap: pretty;
   }
 
+  /* A tint, not a slab. Full-strength gold here reads as a highlighter. */
   ::selection {
-    background: oklch(0.8 0.145 85 / 32%);
+    background: oklch(0.79 0.155 78 / 30%);
     color: var(--foreground);
   }
 }
 
 @layer utilities {
+  /* ---------------------------------------------------------------------
+     Typography
+     --------------------------------------------------------------------- */
+
   .font-display {
     font-family: var(--font-display), system-ui, sans-serif;
   }
@@ -134,6 +172,42 @@
   .font-mono-stat {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /*
+    Small label for data and column headers only — never as a kicker above a
+    heading. Sans, not mono: monospace here would be a costume for "technical".
+    Mono is reserved for figures and measurement (.font-mono-stat).
+  */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .display-xl {
+    font-size: clamp(2.125rem, 5vw + 0.5rem, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    overflow-wrap: break-word;
+    hyphens: none;
+  }
+
+  .display-lg {
+    font-size: clamp(1.875rem, 3.4vw + 0.5rem, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+    overflow-wrap: break-word;
+    hyphens: none;
+  }
+
+  .display-md {
+    font-size: clamp(1.5rem, 1.6vw + 0.85rem, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
   }
 
   .text-balance {
@@ -141,37 +215,183 @@
   }
 
   .prose-width {
-    max-width: 75ch;
+    max-width: 68ch;
   }
 
-  .display-xl {
-    font-size: clamp(1.75rem, 4.5vw + 0.5rem, 5rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    hyphens: none;
+  /* Gold marker behind a word, the way a highlighter sits under text. */
+  .mark-gold {
+    background-image: linear-gradient(
+      180deg,
+      transparent 62%,
+      oklch(0.79 0.155 78 / 45%) 62%
+    );
   }
 
-  .display-lg {
-    font-size: clamp(1.5rem, 3vw + 0.5rem, 3.5rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    hyphens: none;
-  }
+  /* ---------------------------------------------------------------------
+     Rhythm
+     --------------------------------------------------------------------- */
 
   .section-pad {
-    @apply py-14 sm:py-20 lg:py-28 xl:py-32;
+    @apply py-16 sm:py-24 lg:py-32;
+  }
+
+  .section-pad-sm {
+    @apply py-12 sm:py-16 lg:py-20;
   }
 
   .section-stack {
     @apply mt-12 sm:mt-16 lg:mt-20;
   }
 
-  .grain {
-    position: relative;
+  /* ---------------------------------------------------------------------
+     Surfaces — full-bleed bands that give the page its alternating rhythm
+     --------------------------------------------------------------------- */
+
+  .surface-ink {
+    background: var(--ink);
+    color: var(--primary-foreground);
+  }
+
+  .surface-ink-deep {
+    background:
+      radial-gradient(
+        ellipse 80% 60% at 78% 0%,
+        oklch(0.38 0.088 238 / 55%) 0%,
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 5% 100%,
+        oklch(0.79 0.155 78 / 12%) 0%,
+        transparent 60%
+      ),
+      var(--ink);
+    color: var(--primary-foreground);
+  }
+
+  .surface-brand {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .surface-wash {
+    background: var(--wash);
+  }
+
+  .surface-wash-deep {
+    background: var(--wash-deep);
+  }
+
+  .surface-paper {
+    background: var(--paper);
+  }
+
+  .hero-ambient {
+    background:
+      radial-gradient(
+        ellipse 65% 55% at 88% 8%,
+        oklch(0.79 0.155 78 / 16%) 0%,
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 55% 45% at 2% 92%,
+        oklch(0.38 0.088 238 / 9%) 0%,
+        transparent 62%
+      ),
+      var(--paper);
+  }
+
+  /* ---------------------------------------------------------------------
+     Tiles — near-square cards. The squareness is the point: it contrasts
+     with the fully-pill buttons and stops the page reading as stock UI.
+     --------------------------------------------------------------------- */
+
+  .tile {
+    @apply relative border border-border bg-card;
+    border-radius: 3px;
+  }
+
+  .tile-flat {
+    @apply relative border border-border;
+    border-radius: 3px;
+  }
+
+  .tile-ink {
+    @apply relative border;
+    border-color: oklch(1 0 0 / 12%);
+    background: oklch(1 0 0 / 4%);
+    border-radius: 3px;
+  }
+
+  .card-lift {
+    transition:
+      border-color 0.25s var(--ease-expo-out),
+      transform 0.25s var(--ease-expo-out),
+      box-shadow 0.25s var(--ease-expo-out);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card-lift:hover {
+      transform: translateY(-3px);
+      border-color: oklch(0.38 0.088 238 / 40%);
+      box-shadow: 0 18px 40px -24px oklch(0.21 0.035 240 / 45%);
+    }
+  }
+
+  /* A hairline that reads as a drawn rule rather than a browser border. */
+  .rule {
+    @apply border-t border-border;
+  }
+
+  .rule-ink {
+    border-top: 1px solid oklch(1 0 0 / 14%);
+  }
+
+  /* ---------------------------------------------------------------------
+     Elevation
+     --------------------------------------------------------------------- */
+
+  .glow-brand {
+    box-shadow:
+      0 1px 2px oklch(0.21 0.035 240 / 0.1),
+      0 16px 36px -18px oklch(0.21 0.035 240 / 0.4);
+  }
+
+  .glow-gold {
+    box-shadow:
+      0 1px 2px oklch(0.21 0.035 240 / 0.08),
+      0 14px 34px -16px oklch(0.79 0.155 78 / 0.55);
+  }
+
+  .glass-ink {
+    background: oklch(0.205 0.038 238 / 88%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* ---------------------------------------------------------------------
+     Pieces
+     --------------------------------------------------------------------- */
+
+  .kicker-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.06] px-3.5 py-1.5 text-primary;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .kicker-pill::before {
+    content: "";
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-accent;
+  }
+
+  /* Big tabular figure used for stats and prices. */
+  .figure-xl {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.75rem, 2.4vw + 0.75rem, 3rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
   }
 
   .grain::before {
@@ -179,57 +399,202 @@
     pointer-events: none;
     position: absolute;
     inset: 0;
-    opacity: 0.04;
+    opacity: 0.045;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode: overlay;
     z-index: 1;
   }
 
-  .glow-brand {
-    box-shadow:
-      0 1px 2px oklch(0.4 0.082 248 / 0.08),
-      0 14px 34px -14px oklch(0.4 0.082 248 / 0.28);
-  }
+  /* ---------------------------------------------------------------------
+     Motion
+     --------------------------------------------------------------------- */
 
   .animate-marquee {
-    animation: marquee 32s linear infinite;
+    animation: marquee 38s linear infinite;
+  }
+
+  /* Typing caret. Steps(2) gives a hard blink rather than a soft pulse. */
+  .animate-caret {
+    animation: caret 1.05s steps(2, jump-none) infinite;
+  }
+
+  /*
+    Card interaction. The lift is carried by the shadow and a hairline gold
+    rule that wipes in from the left — not by a scale transform, which would
+    resample the text. Transform stays on the compositor.
+  */
+  .card-lift {
+    position: relative;
+    transition:
+      transform 0.42s var(--ease-expo-out),
+      box-shadow 0.42s var(--ease-expo-out),
+      border-color 0.42s var(--ease-expo-out);
+  }
+
+  .card-lift::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.42s var(--ease-expo-out);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card-lift:hover,
+    .card-lift:focus-visible {
+      transform: translateY(-4px);
+      border-color: oklch(0.38 0.088 238 / 30%);
+      box-shadow:
+        0 2px 4px oklch(0.21 0.035 240 / 0.04),
+        0 22px 48px -26px oklch(0.21 0.035 240 / 0.45);
+    }
+
+    .card-lift:hover::after,
+    .card-lift:focus-visible::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Arrow that leaves and re-enters rather than just nudging. */
+  .link-arrow svg {
+    transition: transform 0.4s var(--ease-expo-out);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group\/card:hover .link-arrow svg,
+    .group:hover .link-arrow svg {
+      transform: translate(0.2rem, -0.2rem);
+    }
   }
 
   .motion-safe-fade-up {
-    animation: fade-up 0.8s var(--ease-expo-out) both;
+    animation: fade-up 0.85s var(--ease-expo-out) both;
   }
 
-  .scroll-reveal {
-    transform: translateY(0);
-  }
-
+  /*
+    Reveal is opt-in: Reveal adds `is-armed` from an effect, so if JS never
+    runs the element is simply visible and nothing is hidden behind an
+    observer that will not fire.
+  */
   @media (prefers-reduced-motion: no-preference) {
-    .scroll-reveal:not(.is-visible) {
-      transform: translateY(16px);
+    .scroll-reveal.is-armed:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(22px);
     }
 
-    .scroll-reveal.is-visible {
+    .scroll-reveal.is-armed.is-visible {
+      opacity: 1;
       transform: translateY(0);
-      transition: transform 0.65s var(--ease-expo-out);
+      transition:
+        opacity 0.7s var(--ease-expo-out),
+        transform 0.7s var(--ease-expo-out);
+    }
+
+    /* Children of a stagger container come in one after another. */
+    .stagger.is-armed > * {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .stagger.is-armed.is-visible > * {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 0.65s var(--ease-expo-out),
+        transform 0.65s var(--ease-expo-out);
+    }
+
+    .stagger.is-armed > *:nth-child(1) {
+      transition-delay: 0ms;
+    }
+    .stagger.is-armed > *:nth-child(2) {
+      transition-delay: 70ms;
+    }
+    .stagger.is-armed > *:nth-child(3) {
+      transition-delay: 140ms;
+    }
+    .stagger.is-armed > *:nth-child(4) {
+      transition-delay: 210ms;
+    }
+    .stagger.is-armed > *:nth-child(5) {
+      transition-delay: 280ms;
+    }
+    .stagger.is-armed > *:nth-child(n + 6) {
+      transition-delay: 350ms;
     }
   }
 
-  .marquee-static {
+  /* ---------------------------------------------------------------------
+     Credential logo rail
+     --------------------------------------------------------------------- */
+
+  .credentials-static {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
   }
 
-  .marquee-animated {
+  .credentials-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .credentials-static.is-embedded,
+  .credentials-grid.is-embedded {
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .credentials-static,
+    .credentials-grid {
+      gap: 1rem;
+    }
+
+    .credentials-static.is-embedded,
+    .credentials-grid.is-embedded {
+      gap: 1.25rem;
+    }
+  }
+
+  .credentials-animated {
     display: none;
   }
 
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .marquee-static {
+    .credentials-static {
       display: none;
     }
 
-    .marquee-animated {
+    .credentials-animated {
       display: block;
     }
+  }
+
+  /* Fade the marquee into the band edges instead of clipping hard. */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
   }
 }
 
@@ -242,11 +607,23 @@
   }
 }
 
+@keyframes caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
 @keyframes fade-up {
   from {
-    transform: translateY(20px);
+    opacity: 0;
+    transform: translateY(22px);
   }
   to {
+    opacity: 1;
     transform: translateY(0);
   }
 }

@@ -21,18 +21,19 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  const linkClass = (href: string, accent = false) =>
+  /* Active state is a gold underline rather than a colour swap, so the nav
+     keeps one weight and one colour at rest. */
+  const linkClass = (href: string) =>
     cn(
-      "text-sm transition hover:text-foreground",
+      "relative py-1 text-sm font-medium transition-colors hover:text-foreground",
+      "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100",
       pathname === href
-        ? "font-medium text-foreground"
-        : accent
-          ? "font-medium text-primary"
-          : "text-muted-foreground"
+        ? "text-foreground after:scale-x-100"
+        : "text-muted-foreground"
     );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
       <SiteShell className="flex h-[4.5rem] items-center justify-between lg:h-20">
         <Link
           href="/"
@@ -55,8 +56,8 @@ export function SiteHeader() {
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
               className={cn(
-                linkClass(link.href, link.href === "/book"),
-                "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                linkClass(link.href),
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               )}
             >
               {link.label}
@@ -67,16 +68,13 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="font-mono-stat inline-flex min-h-11 items-center gap-2 rounded-sm text-xs text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Phone className="h-4 w-4 text-primary" aria-hidden />
+            <Phone className="h-3.5 w-3.5 text-primary" aria-hidden />
             {siteConfig.phone}
           </a>
-          <Button
-            asChild
-            className="glow-brand h-11 rounded-full bg-accent px-5 text-accent-foreground hover:bg-accent/90"
-          >
-            <Link href="/book">Free Consultation</Link>
+          <Button asChild variant="gold" size="cta" className="h-11">
+            <Link href="/book">Free books check</Link>
           </Button>
         </div>
 
@@ -119,10 +117,10 @@ export function SiteHeader() {
                   aria-current={pathname === link.href ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "rounded-lg px-3 py-3.5 text-base font-medium transition",
+                    "rounded-md px-3 py-3.5 text-base font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     pathname === link.href
-                      ? "bg-primary/10 text-primary"
-                      : "text-foreground hover:bg-muted hover:text-primary"
+                      ? "border-l-2 border-accent bg-primary/[0.06] text-primary"
+                      : "border-l-2 border-transparent text-foreground hover:bg-muted hover:text-primary"
                   )}
                 >
                   {link.label}
@@ -140,10 +138,12 @@ export function SiteHeader() {
               </a>
               <Button
                 asChild
-                className="mt-4 h-12 w-full rounded-full bg-accent text-base text-accent-foreground hover:bg-accent/90"
+                variant="gold"
+                size="cta-lg"
+                className="mt-4 w-full"
               >
                 <Link href="/book" onClick={() => setOpen(false)}>
-                  Free Consultation
+                  Free books health check
                 </Link>
               </Button>
             </div>
