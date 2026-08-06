@@ -90,8 +90,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </div>
           <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2">
             {service.deliverables.map((item) => (
-              <div key={item}>
-                <li className="tile flex h-full gap-3 p-5 sm:p-6">
+              <li key={item} className="tile flex h-full gap-3 p-5 sm:p-6">
                   <Check
                     className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                     strokeWidth={2.5}
@@ -100,8 +99,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <span className="text-base leading-relaxed text-foreground/85">
                     {item}
                   </span>
-                </li>
-              </div>
+              </li>
             ))}
           </ul>
         </SiteShell>
@@ -121,8 +119,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
             <ul className="lg:col-span-7">
               {service.idealFor.map((item, index) => (
-                <div key={item}>
                   <li
+                    key={item}
                     className={`flex gap-3.5 pb-6 text-base leading-relaxed text-foreground/85 sm:text-lg ${
                       index === 0 ? "" : "rule pt-6"
                     }`}
@@ -134,7 +132,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     />
                     {item}
                   </li>
-                </div>
               ))}
             </ul>
           </div>
@@ -148,17 +145,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </div>
           <ol className="mt-12 grid gap-5 sm:mt-16 lg:grid-cols-3">
             {service.process.map((step, index) => (
-              <div key={step.title} className="h-full">
-                <li className="tile flex h-full flex-col p-6 sm:p-8">
-                  <span className="font-mono-stat text-xs text-accent">
+              <li key={step.title} className="tile flex h-full flex-col p-6 sm:p-8">
+                  <span className="font-mono-stat text-xs text-primary">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="display-md mt-5 font-display">{step.title}</h3>
                   <p className="mt-4 flex-1 text-base leading-relaxed text-muted-foreground">
                     {step.body}
                   </p>
-                </li>
-              </div>
+              </li>
             ))}
           </ol>
         </SiteShell>
