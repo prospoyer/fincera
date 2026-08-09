@@ -8,6 +8,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contact";
 import { serviceOptions } from "@/lib/site-config";
 import { SCOPE_STORAGE_KEY } from "@/lib/scoping";
+import { HEALTH_STORAGE_KEY } from "@/lib/tools";
 import {
   contactFormSchema,
   type ContactFormValues,
@@ -61,9 +62,12 @@ export function ContactForm({ className }: ContactFormProps) {
   */
   useEffect(() => {
     try {
-      const stored = sessionStorage.getItem(SCOPE_STORAGE_KEY);
+      const stored =
+        sessionStorage.getItem(SCOPE_STORAGE_KEY) ??
+        sessionStorage.getItem(HEALTH_STORAGE_KEY);
       if (!stored) return;
       sessionStorage.removeItem(SCOPE_STORAGE_KEY);
+      sessionStorage.removeItem(HEALTH_STORAGE_KEY);
       if (!form.getValues("message")) {
         form.setValue("message", stored, { shouldDirty: true });
       }

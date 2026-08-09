@@ -17,8 +17,15 @@ Fincera Accounting Services provides bookkeeping, accounts payable, accounts rec
 
 - [How pricing works](https://finceraaccounting.com/pricing): Fincera does not sell fixed packages. A flat monthly rate is scoped to transaction volume, entities, AP/AR load, payroll headcount, and the starting condition of the books. Every quote comes from a free books health check; cleanup is quoted separately.
 
+## Free tools
+
+- [Books health check](https://finceraaccounting.com/tools/books-health): Six questions returning the specific risks in your current bookkeeping, ranked. No sign-up.
+- [Scope your engagement](https://finceraaccounting.com/tools/scope): Five questions returning the shape of engagement that fits and what it covers. Returns a scope, not a price.
+- [Close date calculator](https://finceraaccounting.com/tools/close-date): Pick a start date and see when the first monthly close would land.
+
 ## Key pages
 
+- [All tools](https://finceraaccounting.com/tools): The three free tools, no email address required.
 - [Services overview](https://finceraaccounting.com/services): All bookkeeping, AP, AR, payroll, and CFO services.
 - [About](https://finceraaccounting.com/about): The founder, the team, and the industries served.
 - [Client reviews](https://finceraaccounting.com/reviews): Verified Google reviews, 5.0 average.

@@ -39,9 +39,24 @@ export const siteConfig = {
   },
 } as const;
 
+/*
+  "Pricing" was replaced with "Tools" once fixed pricing came off the site: a
+  nav item promising prices that no longer exist is a broken promise. Pricing
+  stays reachable as the last item of the Tools menu, so the pricing-intent
+  path is not lost.
+*/
 export const navLinks = [
   { href: "/services", label: "Services" },
-  { href: "/pricing", label: "Pricing" },
+  {
+    href: "/tools",
+    label: "Tools",
+    children: [
+      { href: "/tools/books-health", label: "Books health check" },
+      { href: "/tools/scope", label: "Scope your engagement" },
+      { href: "/tools/close-date", label: "Close date calculator" },
+      { href: "/pricing", label: "How pricing works" },
+    ],
+  },
   { href: "/about", label: "About" },
   { href: "/reviews", label: "Reviews" },
   { href: "/faq", label: "FAQ" },

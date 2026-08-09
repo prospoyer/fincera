@@ -6,7 +6,6 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
-import { ScopingTool } from "@/components/marketing/scoping-tool";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { RevealMask } from "@/components/motion/reveal";
 import { SiteShell } from "@/components/marketing/site-shell";
@@ -50,7 +49,7 @@ export default function PricingPage() {
         wideTitle
       >
         <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
-          <Link href="#scope">
+          <Link href="/tools/scope">
             See your scope in 30 seconds
             <ArrowUpRight className="h-5 w-5" />
           </Link>
@@ -88,25 +87,33 @@ export default function PricingPage() {
         </SiteShell>
       </section>
 
-      {/* The interactive answer to "what will this cost me", standing where a
-          price table used to. It returns a scope, never a figure. */}
-      <section id="scope" className="surface-wash section-pad scroll-mt-24">
+      {/* The tool itself lives at /tools/scope. Embedding it here as well
+          would put the same interaction on two routes. */}
+      <section className="surface-wash section-pad">
         <SiteShell>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-7">
               <RevealMask>
                 <h2 className="display-lg font-display">
-                  Answer five questions, see your scope
+                  Would rather not guess?
                 </h2>
               </RevealMask>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-ink/70 sm:text-lg">
-                About thirty seconds. It tells you which shape of engagement
-                you are looking at and what it would cover. The monthly figure
-                still comes from the call, once a CPA has seen the books.
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/70 sm:text-lg">
+                Answer five questions and the scoping tool tells you which
+                shape of engagement you are looking at and what it would cover.
+                About thirty seconds, and no sign-up.
               </p>
-            </div>
-            <div className="lg:col-span-7">
-              <ScopingTool />
+              <Button
+                asChild
+                variant="gold"
+                size="cta-lg"
+                className="mt-8 w-full sm:w-auto"
+              >
+                <Link href="/tools/scope">
+                  Scope your engagement
+                  <ArrowUpRight className="h-5 w-5" />
+                </Link>
+              </Button>
             </div>
           </div>
         </SiteShell>
