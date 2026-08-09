@@ -13,7 +13,15 @@ type PageHeroProps = {
 };
 
 /**
- * Shared interior-page hero — keeps intro rhythm consistent across routes.
+ * Shared interior-page hero.
+ *
+ * Fills one viewport, matching the homepage: the next band sits exactly at
+ * the fold so the first scroll reveals it rather than showing a sliver of it
+ * on load. Mobile subtracts the header and the fixed CTA bar; lg subtracts
+ * only the header, since the bar is hidden there.
+ *
+ * min-h rather than h, and justify-center rather than a fixed offset, so a
+ * short viewport or a long headline grows the section instead of clipping it.
  */
 export function PageHero({
   title,
@@ -24,7 +32,7 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <>
-      <section className="hero-ambient relative overflow-hidden border-b border-border pt-14 pb-14 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
+      <section className="hero-ambient relative flex min-h-[calc(100svh-4.5rem-4.25rem)] flex-col justify-center overflow-hidden border-b border-border py-14 sm:py-20 lg:min-h-[calc(100svh-5rem)] lg:py-24">
         <SiteShell>
           <div>
             <h1
@@ -42,6 +50,23 @@ export function PageHero({
             {children ? <div className="mt-8">{children}</div> : null}
           </div>
         </SiteShell>
+
+        {/*
+          The hero now fills the viewport, so the page needs to say that more
+          exists below the fold. Absolute rather than in flow, so it sits at
+          the bottom edge without pulling the centred content upward.
+        */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex"
+          aria-hidden
+        >
+          <span className="flex flex-col items-center gap-2">
+            <span className="eyebrow text-muted-foreground/70">Scroll</span>
+            <span className="relative block h-10 w-px overflow-hidden bg-border">
+              <span className="animate-scroll-cue absolute inset-x-0 top-0 block h-4 bg-primary" />
+            </span>
+          </span>
+        </div>
       </section>
       {showCredentials ? (
         <CredentialsMarquee variant="strip" className="border-t-0" />

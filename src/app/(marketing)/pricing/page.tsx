@@ -58,31 +58,21 @@ export default function PricingPage() {
               </p>
             </div>
 
-            <ol className="lg:col-span-7">
+            {/* Unnumbered: these are five independent drivers, not ordered
+                steps, so a 01–05 rail would imply a sequence that is not there. */}
+            <dl className="lg:col-span-7">
               {pricingFactors.map((factor, index) => (
-                <li
+                <div
                   key={factor.title}
                   className={index === 0 ? "pb-8" : "rule pt-8 pb-8"}
                 >
-                  <div className="flex gap-4 sm:gap-6">
-                    <span
-                      className="font-mono-stat mt-1 shrink-0 text-xs text-primary"
-                      aria-hidden
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="display-md font-display">
-                        {factor.title}
-                      </h3>
-                      <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
-                        {factor.body}
-                      </p>
-                    </div>
-                  </div>
-                </li>
+                  <dt className="display-md font-display">{factor.title}</dt>
+                  <dd className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+                    {factor.body}
+                  </dd>
+                </div>
               ))}
-            </ol>
+            </dl>
           </div>
         </SiteShell>
       </section>

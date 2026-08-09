@@ -52,13 +52,25 @@ export default function AboutPage() {
       <PageHero
         title="A New York firm serving founders across the US"
         description="Fincera exists so operators stop reconciling on weekends. You get a dedicated accountant, CPA oversight, and books you can take to a bank, board, or buyer without a scramble."
-      />
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
+            <Link href="/book">
+              Free books health check
+              <ArrowUpRight className="h-5 w-5" />
+            </Link>
+          </Button>
+          <Button asChild variant="quiet" size="cta-lg" className="w-full sm:w-auto">
+            <Link href="/reviews">Read client reviews</Link>
+          </Button>
+        </div>
+      </PageHero>
 
       <section className="section-pad">
         <SiteShell>
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
             <div className="lg:col-span-5 lg:sticky lg:top-32">
-              <div className="tile mt-6 p-6 sm:p-8">
+              <div className="tile p-6 sm:p-8">
                 <Avatar name={founder.name} size="lg" />
                 <p className="mt-6 font-display text-2xl">{founder.name}</p>
                 <p className="mt-2 text-base font-medium text-primary">

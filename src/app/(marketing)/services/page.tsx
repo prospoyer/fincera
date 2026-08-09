@@ -33,7 +33,19 @@ export default function ServicesPage() {
       <PageHero
         title="The back office, told as one continuous story"
         description="Start with clean books. Add payables, receivables, payroll, property management accounting, or fractional CFO when growth demands it, without changing who knows your chart of accounts."
-      />
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
+            <Link href="/book">
+              Free books health check
+              <ArrowUpRight className="h-5 w-5" />
+            </Link>
+          </Button>
+          <Button asChild variant="quiet" size="cta-lg" className="w-full sm:w-auto">
+            <Link href="/pricing">How pricing works</Link>
+          </Button>
+        </div>
+      </PageHero>
 
       <section className="section-pad">
         <SiteShell>

@@ -2,24 +2,26 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { pricingPreview, pricingFactors } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { StaggerChildren, StaggerItem } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
 /**
  * Stands in for the old price-tier grid. Fincera scopes every engagement, so
  * the honest homepage answer to "what does this cost" is what drives the
  * number, not an invented starting figure.
+ *
+ * Names the five drivers but does not restate their descriptions — /pricing
+ * carries those in full, and printing both would be the same content twice.
  */
 export function PricingPreviewSection() {
   return (
     <section className="section-pad" aria-labelledby="pricing-preview-heading">
       <SiteShell>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-6">
             <h2 id="pricing-preview-heading" className="display-lg font-display">
               {pricingPreview.title}
             </h2>
-            <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-muted-foreground lg:text-lg">
+            <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground lg:text-lg">
               {pricingPreview.subtitle}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -35,30 +37,31 @@ export function PricingPreviewSection() {
             </div>
           </div>
 
-          <StaggerChildren className="lg:col-span-7">
-            {pricingFactors.map((factor, index) => (
-              <StaggerItem key={factor.title}>
-                <div className={index === 0 ? "pb-6" : "rule pt-6 pb-6"}>
-                  <div className="flex gap-4 sm:gap-6">
+          <div className="lg:col-span-6">
+            <div className="tile p-6 sm:p-8">
+              <p className="eyebrow text-muted-foreground">
+                What sets your rate
+              </p>
+              <ul className="mt-5 grid gap-3">
+                {pricingFactors.map((factor) => (
+                  <li
+                    key={factor.title}
+                    className="flex items-baseline gap-3 text-base text-foreground/85"
+                  >
                     <span
-                      className="font-mono-stat mt-1 shrink-0 text-xs text-primary"
+                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                       aria-hidden
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="font-display text-lg sm:text-xl">
-                        {factor.title}
-                      </h3>
-                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                        {factor.body}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerChildren>
+                    />
+                    {factor.title}
+                  </li>
+                ))}
+              </ul>
+              <p className="rule mt-6 pt-5 text-sm leading-relaxed text-muted-foreground">
+                Walked on the free health check, then quoted as one flat monthly
+                rate.
+              </p>
+            </div>
+          </div>
         </div>
       </SiteShell>
     </section>

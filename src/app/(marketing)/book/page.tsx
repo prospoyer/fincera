@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Calendar, Clock, Mail, MapPin, Phone, Shield } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Calendar, Clock, Mail, MapPin, Phone, Shield } from "lucide-react";
 import { contactPage, siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/marketing/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { CalendlyEmbed } from "@/components/marketing/calendly-embed";
@@ -30,11 +32,23 @@ export default function BookPage() {
         title={contactPage.title}
         description={contactPage.subtitle}
         wideTitle
-      />
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
+            <Link href="#scheduler">
+              Pick a time
+              <ArrowUpRight className="h-5 w-5" />
+            </Link>
+          </Button>
+          <Button asChild variant="quiet" size="cta-lg" className="w-full sm:w-auto">
+            <Link href="#contact-form">Send a message instead</Link>
+          </Button>
+        </div>
+      </PageHero>
 
       {/* The scheduler is the page's primary action, so it leads. The form is
           the fallback for people who would rather not book a slot. */}
-      <section className="surface-wash section-pad">
+      <section id="scheduler" className="surface-wash section-pad scroll-mt-24">
         <SiteShell>
           <div>
             <CalendlyEmbed url={siteConfig.calendlyUrl} />

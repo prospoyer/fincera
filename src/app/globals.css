@@ -413,6 +413,11 @@
     animation: marquee 38s linear infinite;
   }
 
+  /* Scroll affordance: a short fill travelling down a hairline rule. */
+  .animate-scroll-cue {
+    animation: scroll-cue 2.2s var(--ease-expo-out) infinite;
+  }
+
   /* Typing caret. Steps(2) gives a hard blink rather than a soft pulse. */
   .animate-caret {
     animation: caret 1.05s steps(2, jump-none) infinite;
@@ -607,6 +612,20 @@
   }
 }
 
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(250%);
+    opacity: 0;
+  }
+}
+
 @keyframes caret {
   0%,
   100% {
@@ -629,7 +648,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-scroll-cue,
+  .animate-caret {
     animation: none;
   }
 
