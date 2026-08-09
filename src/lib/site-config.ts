@@ -345,17 +345,6 @@ export const certificationBadges = [
     imageClassName: "h-9",
   },
   {
-    id: "icaew",
-    name: "ICAEW Chartered Accountants",
-    shortName: "ICAEW",
-    confirmed: true,
-    href: "https://www.icaew.com/",
-    image: "/badges/icaew.svg",
-    width: 122,
-    height: 44,
-    imageClassName: "h-9",
-  },
-  {
     id: "appfolio",
     name: "AppFolio Certified",
     shortName: "AppFolio",
@@ -375,6 +364,28 @@ export const certificationBadges = [
     image: "/badges/buildium.svg",
     width: 189,
     height: 60,
+    imageClassName: "h-8",
+  },
+  {
+    id: "rippling",
+    name: "Rippling Certified",
+    shortName: "Rippling",
+    confirmed: true,
+    href: "https://www.rippling.com/",
+    image: "/badges/rippling.svg",
+    width: 127,
+    height: 18,
+    imageClassName: "h-4",
+  },
+  {
+    id: "dext",
+    name: "Dext Certified",
+    shortName: "Dext",
+    confirmed: true,
+    href: "https://dext.com/",
+    image: "/badges/dext.svg",
+    width: 620,
+    height: 384,
     imageClassName: "h-8",
   },
   {
@@ -439,10 +450,9 @@ export const whyChoose = [
 ] as const;
 
 export const pricingPreview = {
-  eyebrow: "Pricing",
-  title: "Flat monthly rates, scoped before you commit.",
+  title: "What this costs depends on your books.",
   subtitle:
-    "The number comes from your transaction volume and complexity, not a list price. We run a books health check first, then quote. Routine work never arrives as a surprise line item.",
+    "We do not sell packages, so there is no list price to quote you. Five things set the number, we walk all five on a free health check, and the flat monthly rate that comes out of it does not move unless the work does.",
 } as const;
 
 export const edgePillars = [
@@ -533,27 +543,31 @@ export const processSteps = [
   },
 ] as const;
 
-export const pricingTiers = [
+/*
+  Engagement shapes, not price points. Every quote is scoped on the books
+  health check, so publishing "from $499" advertised a package the firm does
+  not actually sell — and the old OfferCatalog schema asserted that price to
+  search engines as a live, in-stock offer. Names and scope stay; figures go.
+*/
+export const engagementTiers = [
   {
     name: "Essentials",
-    price: "From $499",
-    period: "/ month",
+    scope: "Solo operators and lean teams",
     description:
-      "For solo operators and lean teams who need clean monthly books and a dedicated bookkeeper.",
+      "Clean monthly books and a dedicated bookkeeper, closed on a date you can plan around.",
     features: [
       "Monthly bookkeeping & reconciliation",
       "Dedicated bookkeeper",
       "Standard financial statements",
-      "Email support (<24h response)",
+      "Email support (under 24h response)",
     ],
     highlighted: false,
   },
   {
     name: "Growth",
-    price: "From $899",
-    period: "/ month",
+    scope: "Hiring, raising, or heavy AP and AR",
     description:
-      "For businesses hiring, raising, or wrestling with complex AP and AR.",
+      "Everything in Essentials, plus payables and receivables run as a process rather than a scramble.",
     features: [
       "Everything in Essentials",
       "AP & AR management",
@@ -565,10 +579,9 @@ export const pricingTiers = [
   },
   {
     name: "Executive",
-    price: "Custom",
-    period: "",
+    scope: "Board, lender, or investor reporting",
     description:
-      "Fractional CFO partnership when you need forecast, board, and strategy alongside the books.",
+      "A fractional CFO partnership when forecasting and strategy sit alongside the books.",
     features: [
       "Everything in Growth",
       "Fractional CFO advisory",
@@ -577,6 +590,30 @@ export const pricingTiers = [
       "Priority same-day support",
     ],
     highlighted: false,
+  },
+] as const;
+
+/** What actually moves a quote up or down, shown in place of a price table. */
+export const pricingFactors = [
+  {
+    title: "Transaction volume",
+    body: "How many bank, card, and payment-processor lines land each month. This is the single biggest driver.",
+  },
+  {
+    title: "Accounts and entities",
+    body: "One company with two accounts is not the same job as four entities with intercompany activity.",
+  },
+  {
+    title: "AP and AR load",
+    body: "Whether we are also running bill intake, approvals, payment runs, and collections follow-up.",
+  },
+  {
+    title: "Payroll headcount",
+    body: "Number of employees and contractors, and how many states you run payroll in.",
+  },
+  {
+    title: "Starting condition",
+    body: "Books that are current cost less to take over than books needing a catch-up. Cleanup is quoted separately and up front.",
   },
 ] as const;
 
@@ -613,7 +650,7 @@ export const faqs = [
   {
     question: "How does your pricing work? Are there hidden fees?",
     answer:
-      "Flat-rate monthly pricing scoped to your volume and complexity. The free consultation produces a clear scope—no surprise line items for routine work.",
+      "There is no package price, because every set of books is different. A flat monthly rate is scoped to your transaction volume, entities, AP/AR load, payroll headcount, and the starting condition of your books. The free consultation produces that number and a clear scope, with cleanup quoted separately and up front.",
   },
   {
     question: "Can you handle my industry-specific accounting needs?",

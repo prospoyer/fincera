@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { pricingTiers } from "@/lib/site-config";
+import { ArrowUpRight, Check } from "lucide-react";
+import { engagementTiers, pricingFactors } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
-import { PricingJsonLd } from "@/components/seo/pricing-json-ld";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
-
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = createPageMetadata({
   path: "/pricing",
-  title: "Pricing",
+  title: "How Pricing Works",
   description:
-    "Transparent Fincera accounting plans from $499/month. Essentials, Growth, and Executive fractional CFO—scoped on a free discovery call.",
-  openGraphTitle: "Pricing | Fincera Accounting",
+    "Fincera quotes a flat monthly rate scoped to your transaction volume, entities, AP/AR load, payroll headcount, and the starting condition of your books. Every quote comes from a free books health check.",
+  openGraphTitle: "How Pricing Works | Fincera Accounting",
 });
 
+/*
+  No figures on this page, deliberately. Every engagement is scoped on the
+  books health check, so a published "from $499" advertised a package that
+  does not exist. There is no OfferCatalog JSON-LD here either — it asserted
+  those prices to search engines as live, in-stock offers.
+*/
 export default function PricingPage() {
   return (
     <>
-      <PricingJsonLd />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },
@@ -32,140 +34,162 @@ export default function PricingPage() {
         ]}
       />
       <PageHero
-        title="Pick the chapter that matches where you are"
-        description="Flat monthly rates based on volume and complexity. Every engagement starts with a free CPA call so the quote matches the work—not a guess."
-      />
+        title="A flat monthly rate, scoped to your books"
+        description="We do not sell packages, so there is no price list here. Your quote comes from what your books actually take to run, and you get that number on the first call."
+        wideTitle
+      >
+        <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
+          <Link href="/book">
+            Get your number
+            <ArrowUpRight className="h-5 w-5" />
+          </Link>
+        </Button>
+      </PageHero>
 
       <section className="section-pad">
         <SiteShell>
-          <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-            {pricingTiers.map((tier, index) => (
-              <div
-                key={tier.name}
-                className={cn(
-                  index === 2 && "md:col-span-2 lg:col-span-1"
-                )}
-              >
-                {/* Inverting the popular tier to ink carries the emphasis, so
-                    it does not also need a glow and a coloured border. */}
-                <article
-                  className={cn(
-                    "flex h-full flex-col p-6 sm:p-8 lg:p-10",
-                    tier.highlighted
-                      ? "surface-ink tile-flat border-ink"
-                      : "tile"
-                  )}
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h2
-                      className={cn(
-                        "font-display text-2xl",
-                        tier.highlighted && "text-primary-foreground"
-                      )}
-                    >
-                      {tier.name}
-                    </h2>
-                    {tier.highlighted && (
-                      <Badge className="eyebrow rounded-full bg-accent px-2.5 py-1 text-accent-foreground">
-                        Most picked
-                      </Badge>
-                    )}
-                  </div>
-                  <p
-                    className={cn(
-                      "figure-xl mt-6",
-                      tier.highlighted ? "text-accent" : "text-foreground"
-                    )}
-                  >
-                    {tier.price}
-                    {tier.period ? (
-                      <span
-                        className={cn(
-                          "ml-1 text-sm font-normal tracking-normal",
-                          tier.highlighted
-                            ? "text-primary-foreground/60"
-                            : "text-muted-foreground"
-                        )}
-                      >
-                        {tier.period}
-                      </span>
-                    ) : null}
-                  </p>
-                  <p
-                    className={cn(
-                      "mt-5 text-base leading-relaxed",
-                      tier.highlighted
-                        ? "text-primary-foreground/70"
-                        : "text-muted-foreground"
-                    )}
-                  >
-                    {tier.description}
-                  </p>
-                  <ul
-                    className={cn(
-                      "mt-8 flex-1 space-y-3.5 pt-8",
-                      tier.highlighted ? "rule-ink" : "rule"
-                    )}
-                  >
-                    {tier.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className={cn(
-                          "flex items-start gap-3 text-sm sm:text-base",
-                          tier.highlighted
-                            ? "text-primary-foreground/85"
-                            : "text-foreground/85"
-                        )}
-                      >
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                          strokeWidth={2.5}
-                          aria-hidden
-                        />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    asChild
-                    variant={tier.highlighted ? "gold" : "quiet"}
-                    size="cta-lg"
-                    className="mt-10 w-full"
-                  >
-                    <Link href="/book">Get a quote</Link>
-                  </Button>
-                </article>
-              </div>
-            ))}
-          </div>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
+              <h2 className="display-lg font-display">What sets your rate</h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Five things move the number. We walk all five on the health
+                check, then quote a flat monthly rate that does not move unless
+                the work does.
+              </p>
+            </div>
 
-          <div>
-            <p className="mt-14 max-w-3xl text-base text-muted-foreground lg:text-lg">
-              Need catch-up bookkeeping or a custom scope? We offer project-based
-              cleanup and industry-specific packages—ask during your free
-              consultation.
-            </p>
+            <ol className="lg:col-span-7">
+              {pricingFactors.map((factor, index) => (
+                <li
+                  key={factor.title}
+                  className={index === 0 ? "pb-8" : "rule pt-8 pb-8"}
+                >
+                  <div className="flex gap-4 sm:gap-6">
+                    <span
+                      className="font-mono-stat mt-1 shrink-0 text-xs text-primary"
+                      aria-hidden
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="display-md font-display">
+                        {factor.title}
+                      </h3>
+                      <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+                        {factor.body}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </SiteShell>
       </section>
 
       <section className="surface-wash section-pad">
         <SiteShell>
-          <div>
-            <blockquote className="max-w-4xl">
-              <p className="display-lg mt-6 font-display">
-                &ldquo;They give a lot for a very fair price.&rdquo;
-              </p>
-              <footer className="font-mono-stat mt-8 text-xs text-ink/60">
-                Ron Waltz · Small business owner
-              </footer>
-            </blockquote>
-            <p className="mt-10 max-w-2xl text-base leading-relaxed text-ink/70 lg:text-lg">
-              Flat rates are scoped on the discovery call so the number matches
-              your volume — not a one-size list price. If Growth is more than
-              you need, we say so.
+          <div className="max-w-3xl">
+            <h2 className="display-lg font-display">
+              Three shapes an engagement takes
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-ink/70 sm:text-lg">
+              Most clients recognise themselves in one of these. They describe
+              scope, not price. Where you land, and what it costs, comes out of
+              the call.
             </p>
           </div>
+
+          <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
+            {engagementTiers.map((tier) => (
+              <article
+                key={tier.name}
+                className={cn(
+                  "flex h-full flex-col p-6 sm:p-8",
+                  tier.highlighted
+                    ? "surface-ink tile-flat border-ink"
+                    : "tile card-lift"
+                )}
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3
+                    className={cn(
+                      "font-display text-2xl",
+                      tier.highlighted && "text-primary-foreground"
+                    )}
+                  >
+                    {tier.name}
+                  </h3>
+                  {tier.highlighted ? (
+                    <span className="eyebrow rounded-full bg-accent px-2.5 py-1 text-accent-foreground">
+                      Most picked
+                    </span>
+                  ) : null}
+                </div>
+
+                <p
+                  className={cn(
+                    "mt-4 text-sm font-medium",
+                    tier.highlighted ? "text-accent" : "text-primary"
+                  )}
+                >
+                  {tier.scope}
+                </p>
+
+                <p
+                  className={cn(
+                    "mt-4 text-base leading-relaxed",
+                    tier.highlighted
+                      ? "text-primary-foreground/70"
+                      : "text-muted-foreground"
+                  )}
+                >
+                  {tier.description}
+                </p>
+
+                <ul
+                  className={cn(
+                    "mt-8 flex-1 space-y-3.5 pt-8",
+                    tier.highlighted ? "rule-ink" : "rule"
+                  )}
+                >
+                  {tier.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className={cn(
+                        "flex items-start gap-3 text-sm sm:text-base",
+                        tier.highlighted
+                          ? "text-primary-foreground/85"
+                          : "text-foreground/85"
+                      )}
+                    >
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                        strokeWidth={2.5}
+                        aria-hidden
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <Button
+                  asChild
+                  variant={tier.highlighted ? "gold" : "quiet"}
+                  size="cta-lg"
+                  className="mt-10 w-full"
+                >
+                  <Link href="/book">Scope this with a CPA</Link>
+                </Button>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-10 max-w-2xl text-base leading-relaxed text-ink/70">
+            Catch-up and cleanup are quoted separately and agreed before any
+            work starts, so a messy starting point never turns into a surprise
+            invoice.
+          </p>
         </SiteShell>
       </section>
 

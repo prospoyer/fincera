@@ -11,10 +11,11 @@ Fincera Accounting Services provides bookkeeping, accounts payable, accounts rec
 - [Accounts Receivable](https://finceraaccounting.com/services/accounts-receivable): Accurate invoicing, disciplined follow-up, and actionable AR aging.
 - [Payroll](https://finceraaccounting.com/services/payroll): Payroll processing with multi-state compliance.
 - [Fractional CFO](https://finceraaccounting.com/services/fractional-cfo): Cash forecasting, KPI packages, and board-ready reporting.
+- [Property Management Accounting](https://finceraaccounting.com/services/property-management): Owner statements and draws, trust and security-deposit reconciliation, rent roll reconciled to the ledger, CAM true-ups, and 1099 filing in AppFolio, Buildium, or Rent Manager.
 
 ## Pricing
 
-- [Plans and pricing](https://finceraaccounting.com/pricing): Essentials from $499/month, Growth from $899/month, and Executive as a custom fractional CFO scope. Flat monthly rates scoped on a free call.
+- [How pricing works](https://finceraaccounting.com/pricing): Fincera does not sell fixed packages. A flat monthly rate is scoped to transaction volume, entities, AP/AR load, payroll headcount, and the starting condition of the books. Every quote comes from a free books health check; cleanup is quoted separately.
 
 ## Key pages
 

@@ -102,7 +102,7 @@ export default function ServicesPage() {
                   className="w-full sm:w-auto"
                 >
                   <Link href="/pricing">
-                    View pricing
+                    How pricing works
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </Button>
