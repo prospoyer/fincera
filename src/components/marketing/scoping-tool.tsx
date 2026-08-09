@@ -73,7 +73,7 @@ export function ScopingTool() {
       <div className="p-5 sm:p-7">
         {!done && current ? (
           <div>
-            <h3 className="display-md font-display">{current.question}</h3>
+            <h2 className="display-md font-display">{current.question}</h2>
             <p className="mt-3 text-sm text-muted-foreground sm:text-base">
               {current.help}
             </p>
@@ -113,7 +113,7 @@ export function ScopingTool() {
         ) : (
           <div>
             <p className="eyebrow text-primary">{result.tier}</p>
-            <h3 className="display-md mt-4 font-display">{result.headline}</h3>
+            <h2 className="display-md mt-4 font-display">{result.headline}</h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
               {result.summary}
             </p>
