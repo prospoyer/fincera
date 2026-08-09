@@ -4,6 +4,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { engagementTiers, pricingFactors } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
@@ -36,6 +37,14 @@ export default function PricingPage() {
       <PageHero
         title="A flat monthly rate, scoped to your books"
         description="We do not sell packages, so there is no price list here. Your quote comes from what your books actually take to run, and you get that number on the first call."
+        aside={
+          <HeroListAside
+            label="What sets your rate"
+            meta="5 factors"
+            items={pricingFactors.map((f) => f.title)}
+            footnote="Walked on the free health check, then quoted as one flat monthly rate."
+          />
+        }
         wideTitle
       >
         <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">

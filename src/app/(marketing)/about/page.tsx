@@ -6,6 +6,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { PersonJsonLd } from "@/components/seo/person-json-ld";
 import { GOOGLE_MAPS_REVIEWS_URL, googleReviewStats } from "@/lib/google-reviews";
+import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
@@ -52,6 +53,14 @@ export default function AboutPage() {
       <PageHero
         title="A New York firm serving founders across the US"
         description="Fincera exists so operators stop reconciling on weekends. You get a dedicated accountant, CPA oversight, and books you can take to a bank, board, or buyer without a scramble."
+        aside={
+          <HeroListAside
+            label="Industries we know"
+            meta={`${founder.specializations.length} specialisms`}
+            items={founder.specializations}
+            footnote={`Led by ${founder.name}, ${founder.role}. ${founder.credentials}.`}
+          />
+        }
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">

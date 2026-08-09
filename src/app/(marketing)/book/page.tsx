@@ -5,6 +5,7 @@ import { contactPage, siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { Button } from "@/components/ui/button";
+import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { CalendlyEmbed } from "@/components/marketing/calendly-embed";
@@ -31,6 +32,14 @@ export default function BookPage() {
       <PageHero
         title={contactPage.title}
         description={contactPage.subtitle}
+        aside={
+          <HeroListAside
+            label="On the call"
+            meta="30 minutes"
+            items={contactPage.callCovers}
+            footnote="With a CPA, not a sales rep. Google Meet invite sent on booking."
+          />
+        }
         wideTitle
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">

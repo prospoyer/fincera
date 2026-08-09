@@ -11,6 +11,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { ServiceJsonLd } from "@/components/seo/service-json-ld";
 import { serviceIconMap } from "@/lib/service-icons";
+import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
@@ -64,7 +65,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       <PageHero
         title={service.tagline}
         description={service.intro}
-        wideTitle
+        aside={
+          <HeroListAside
+            label="What you get"
+            meta={`${service.deliverables.length} deliverables`}
+            items={service.deliverables}
+          />
+        }
       >
         <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
           <Link href="/book">
@@ -74,34 +81,25 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Button>
       </PageHero>
 
+      {/* The deliverables list lives in the hero aside; this band carries the
+          shape of the work instead of printing the same list again. */}
       <section className="surface-wash section-pad">
         <SiteShell>
-          <div className="max-w-3xl">
-            <span
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/12 bg-white text-primary"
-              aria-hidden
-            >
-              <Icon className="h-5 w-5" />
-            </span>
-            <h2 className="display-lg font-display">What you get</h2>
-            <p className="mt-5 text-base leading-relaxed text-ink/70 sm:text-lg">
-              {service.description}
-            </p>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-2">
+              <span
+                className="flex h-14 w-14 items-center justify-center rounded-full border border-ink/12 bg-white text-primary"
+                aria-hidden
+              >
+                <Icon className="h-6 w-6" />
+              </span>
+            </div>
+            <div className="lg:col-span-10">
+              <p className="display-md font-display text-ink">
+                {service.description}
+              </p>
+            </div>
           </div>
-          <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2">
-            {service.deliverables.map((item) => (
-              <li key={item} className="tile flex h-full gap-3 p-5 sm:p-6">
-                  <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                    strokeWidth={2.5}
-                    aria-hidden
-                  />
-                  <span className="text-base leading-relaxed text-foreground/85">
-                    {item}
-                  </span>
-              </li>
-            ))}
-          </ul>
         </SiteShell>
       </section>
 

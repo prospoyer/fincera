@@ -6,6 +6,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { ServicesJsonLd } from "@/components/seo/services-json-ld";
 import { serviceDetails, servicePath } from "@/lib/service-pages";
 import { serviceIconMap } from "@/lib/service-icons";
+import { HeroIndexAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
@@ -33,6 +34,16 @@ export default function ServicesPage() {
       <PageHero
         title="The back office, told as one continuous story"
         description="Start with clean books. Add payables, receivables, payroll, property management accounting, or fractional CFO when growth demands it, without changing who knows your chart of accounts."
+        aside={
+          <HeroIndexAside
+            label="What we run"
+            meta={`${serviceDetails.length} services`}
+            items={serviceDetails.map((s) => ({
+              title: s.title,
+              href: servicePath(s.slug),
+            }))}
+          />
+        }
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">

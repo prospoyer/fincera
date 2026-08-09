@@ -121,40 +121,55 @@ export const storyBeats = {
   recognition: {
     title: "Most weeks start the same way",
     body: "A founder opens the bank feed, skims unpaid invoices, and wonders whether last month's close is even trustworthy. The business is growing. The books are not.",
-    before: [
+    /*
+      Paired, not two parallel lists. Each entry is one thing that changes, so
+      the markup can put the before and after on the same row and the reader
+      never has to work out which line answers which.
+    */
+    shifts: [
       {
-        title: "Cash feels like a mystery",
-        body: "Money moves. You only learn where it went after the month ends, if then.",
+        theme: "Cash",
+        before: {
+          title: "Cash feels like a mystery",
+          body: "Money moves. You only learn where it went after the month ends, if then.",
+        },
+        after: {
+          title: "Cash you can act on",
+          body: "Weekly visibility into position and burn without building the spreadsheet yourself.",
+        },
       },
       {
-        title: "AP and AR eat the week",
-        body: "Vendors chase you. Clients delay. Nobody owns the aging report.",
+        theme: "Payables & receivables",
+        before: {
+          title: "AP and AR eat the week",
+          body: "Vendors chase you. Clients delay. Nobody owns the aging report.",
+        },
+        after: {
+          title: "Payables and receivables that run",
+          body: "Bills paid on time, invoices chased with a process, aging that stays current.",
+        },
       },
       {
-        title: "Reports arrive too late",
-        body: "By the time the P&L lands, the decision you needed it for is already made.",
+        theme: "Reporting cadence",
+        before: {
+          title: "Reports arrive too late",
+          body: "By the time the P&L lands, the decision you needed it for is already made.",
+        },
+        after: {
+          title: "Close that keeps pace",
+          body: "Statements delivered while the month still matters for pricing, hiring, and runway.",
+        },
       },
       {
-        title: "You are the bottleneck",
-        body: "Every number still routes through the person who should be selling, hiring, or leading.",
-      },
-    ],
-    after: [
-      {
-        title: "Cash you can act on",
-        body: "Weekly visibility into position and burn without building the spreadsheet yourself.",
-      },
-      {
-        title: "Payables and receivables that run",
-        body: "Bills paid on time, invoices chased with a process, aging that stays current.",
-      },
-      {
-        title: "Close that keeps pace",
-        body: "Statements delivered while the month still matters for pricing, hiring, and runway.",
-      },
-      {
-        title: "A partner on the books",
-        body: "One accountant who knows your stack, your industry quirks, and your goals.",
+        theme: "Your time",
+        before: {
+          title: "You are the bottleneck",
+          body: "Every number still routes through the person who should be selling, hiring, or leading.",
+        },
+        after: {
+          title: "A partner on the books",
+          body: "One accountant who knows your stack, your industry quirks, and your goals.",
+        },
       },
     ],
   },

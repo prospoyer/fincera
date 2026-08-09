@@ -1,11 +1,18 @@
 import type { ReactNode } from "react";
 import { CredentialsMarquee } from "@/components/marketing/credentials-marquee";
 import { SiteShell } from "@/components/marketing/site-shell";
+import { cn } from "@/lib/utils";
 
 type PageHeroProps = {
   title: string;
   description: string;
   children?: ReactNode;
+  /**
+   * Page-specific panel shown beside the headline. Carries that route's own
+   * data — the services index, what sets a rate, the review spread — so the
+   * viewport-height hero holds substance rather than empty space.
+   */
+  aside?: ReactNode;
   /** Wider title measure for longer headlines. */
   wideTitle?: boolean;
   /** Show credential logo strip below intro (default on interior pages). */
@@ -27,6 +34,7 @@ export function PageHero({
   title,
   description,
   children,
+  aside,
   wideTitle = false,
   showCredentials = true,
 }: PageHeroProps) {
@@ -34,39 +42,34 @@ export function PageHero({
     <>
       <section className="hero-ambient relative flex min-h-[calc(100svh-4.5rem-4.25rem)] flex-col justify-center overflow-hidden border-b border-border py-14 sm:py-20 lg:min-h-[calc(100svh-5rem)] lg:py-24">
         <SiteShell>
-          <div>
-            <h1
-              className={
-                wideTitle
-                  ? "display-xl max-w-5xl font-display"
-                  : "display-xl max-w-4xl font-display"
-              }
-            >
-              {title}
-            </h1>
-            <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg lg:max-w-3xl lg:text-xl">
-              {description}
-            </p>
-            {children ? <div className="mt-8">{children}</div> : null}
+          <div
+            className={cn(
+              aside && "grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
+            )}
+          >
+            <div className={cn(aside && "lg:col-span-7")}>
+              <h1
+                className={cn(
+                  "display-xl font-display",
+                  aside ? "max-w-2xl" : wideTitle ? "max-w-5xl" : "max-w-4xl"
+                )}
+              >
+                {title}
+              </h1>
+              <p
+                className={cn(
+                  "mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl",
+                  aside ? "max-w-xl" : "max-w-2xl lg:max-w-3xl"
+                )}
+              >
+                {description}
+              </p>
+              {children ? <div className="mt-8">{children}</div> : null}
+            </div>
+
+            {aside ? <div className="lg:col-span-5">{aside}</div> : null}
           </div>
         </SiteShell>
-
-        {/*
-          The hero now fills the viewport, so the page needs to say that more
-          exists below the fold. Absolute rather than in flow, so it sits at
-          the bottom edge without pulling the centred content upward.
-        */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex"
-          aria-hidden
-        >
-          <span className="flex flex-col items-center gap-2">
-            <span className="eyebrow text-muted-foreground/70">Scroll</span>
-            <span className="relative block h-10 w-px overflow-hidden bg-border">
-              <span className="animate-scroll-cue absolute inset-x-0 top-0 block h-4 bg-primary" />
-            </span>
-          </span>
-        </div>
       </section>
       {showCredentials ? (
         <CredentialsMarquee variant="strip" className="border-t-0" />

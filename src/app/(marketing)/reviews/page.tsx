@@ -10,6 +10,7 @@ import {
   googleReviewStats,
 } from "@/lib/google-reviews";
 import { CtaSection } from "@/components/marketing/cta-section";
+import { HeroRatingAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { SiteShell } from "@/components/marketing/site-shell";
 
@@ -36,24 +37,18 @@ export default function ReviewsPage() {
       />
       <PageHero
         title="What clients say about working with Fincera"
-        description="Every review below is sourced from our Google Business Profile. Some mention our prior name, Stellar Accounting—the same team and service you get today as Fincera Accounting."
+        description="Every review below is sourced from our Google Business Profile. Some mention our prior name, Stellar Accounting, which is the same team and service you get today as Fincera Accounting."
+        aside={
+          <HeroRatingAside
+            rating={googleReviewStats.rating}
+            count={googleReviewStats.count}
+            distribution={googleReviewStats.distribution}
+          />
+        }
       >
-        <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <Star
-                key={index}
-                className="h-5 w-5 fill-accent text-accent sm:h-6 sm:w-6"
-                aria-hidden
-              />
-            ))}
-            <p className="figure-xl text-foreground">
-              {googleReviewStats.rating}.0
-            </p>
-            <p className="font-mono-stat text-xs text-muted-foreground">
-              · {googleReviewStats.count} verified reviews
-            </p>
-          </div>
+        {/* The rating itself lives in the aside; repeating it here would print
+            the same figure twice in one viewport. */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
             <Link
               href={GOOGLE_MAPS_REVIEWS_URL}
