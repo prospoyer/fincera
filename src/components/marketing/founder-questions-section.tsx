@@ -1,6 +1,6 @@
 import { storyBeats } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { StaggerChildren, StaggerItem } from "@/components/motion/reveal";
+import { RevealMask, StaggerChildren, StaggerItem } from "@/components/motion/reveal";
 
 const { founderQuestions } = storyBeats;
 
@@ -10,9 +10,11 @@ export function FounderQuestionsSection() {
       <SiteShell className="relative z-2">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <h2 className="display-lg font-display text-primary-foreground">
-              {founderQuestions.title}
-            </h2>
+            <RevealMask>
+              <h2 className="display-lg font-display text-primary-foreground">
+                {founderQuestions.title}
+              </h2>
+            </RevealMask>
             <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-primary-foreground/70 lg:text-lg">
               {founderQuestions.reassurance}
             </p>

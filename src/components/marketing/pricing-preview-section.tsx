@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { pricingPreview, pricingFactors } from "@/lib/site-config";
+import { RevealMask } from "@/components/motion/reveal";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Button } from "@/components/ui/button";
 
@@ -18,9 +19,11 @@ export function PricingPreviewSection() {
       <SiteShell>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-6">
-            <h2 id="pricing-preview-heading" className="display-lg font-display">
-              {pricingPreview.title}
-            </h2>
+            <RevealMask>
+              <h2 id="pricing-preview-heading" className="display-lg font-display">
+                {pricingPreview.title}
+              </h2>
+            </RevealMask>
             <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground lg:text-lg">
               {pricingPreview.subtitle}
             </p>

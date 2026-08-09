@@ -6,7 +6,9 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
+import { ScopingTool } from "@/components/marketing/scoping-tool";
 import { CtaSection } from "@/components/marketing/cta-section";
+import { RevealMask } from "@/components/motion/reveal";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -48,8 +50,8 @@ export default function PricingPage() {
         wideTitle
       >
         <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
-          <Link href="/book">
-            Get your number
+          <Link href="#scope">
+            See your scope in 30 seconds
             <ArrowUpRight className="h-5 w-5" />
           </Link>
         </Button>
@@ -86,7 +88,31 @@ export default function PricingPage() {
         </SiteShell>
       </section>
 
-      <section className="surface-wash section-pad">
+      {/* The interactive answer to "what will this cost me", standing where a
+          price table used to. It returns a scope, never a figure. */}
+      <section id="scope" className="surface-wash section-pad scroll-mt-24">
+        <SiteShell>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
+              <RevealMask>
+                <h2 className="display-lg font-display">
+                  Answer five questions, see your scope
+                </h2>
+              </RevealMask>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-ink/70 sm:text-lg">
+                About thirty seconds. It tells you which shape of engagement
+                you are looking at and what it would cover. The monthly figure
+                still comes from the call, once a CPA has seen the books.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <ScopingTool />
+            </div>
+          </div>
+        </SiteShell>
+      </section>
+
+      <section className="section-pad">
         <SiteShell>
           <div className="max-w-3xl">
             <h2 className="display-lg font-display">

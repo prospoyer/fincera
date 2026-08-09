@@ -55,6 +55,22 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   );
 }
 
+/**
+ * Heading entrance: a bottom-up clip wipe rather than another fade-up.
+ *
+ * The text itself never moves, only the clip rectangle, so this cannot shift
+ * layout — the page holds CLS 0.00. Wrap a heading, not a whole section.
+ */
+export function RevealMask({ children, className }: RevealProps) {
+  const { ref } = useScrollReveal();
+
+  return (
+    <div ref={ref} className={cn("reveal-mask", className)}>
+      {children}
+    </div>
+  );
+}
+
 /** Reveals its direct children in sequence — see `.stagger` in globals.css. */
 export function StaggerChildren({
   children,

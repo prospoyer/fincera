@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { RevealMask } from "@/components/motion/reveal";
 import { SiteShell } from "@/components/marketing/site-shell";
 
 import { Button } from "@/components/ui/button";
@@ -18,12 +19,14 @@ export function CtaSection() {
         <div>
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-7">
-              <h2 className="display-lg font-display text-primary-foreground">
-                Find out what shape
-                <span className="block text-primary-foreground/55">
-                  your books are actually in.
-                </span>
-              </h2>
+              <RevealMask>
+                <h2 className="display-lg font-display text-primary-foreground">
+                  Find out what shape
+                  <span className="block text-primary-foreground/55">
+                    your books are actually in.
+                  </span>
+                </h2>
+              </RevealMask>
               <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/70 sm:text-lg">
                 The free books health check walks your software, transaction
                 volume, and close history. You leave with a clear scope and a

@@ -413,6 +413,36 @@
     animation: marquee 38s linear infinite;
   }
 
+  /*
+    Pause the rail on hover. A logo wall you cannot stop is a logo wall you
+    cannot read — this is a usability fix that happens to look considered.
+  */
+  @media (hover: hover) {
+    .marquee-mask:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+  }
+
+  /*
+    Heading entrance: a wipe, not another fade. The clip travels bottom-up so
+    the line appears to be set rather than to drift in, and the text never
+    moves, so this cannot shift layout.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-mask.is-armed > * {
+      clip-path: inset(0 0 105% 0);
+      opacity: 0;
+    }
+
+    .reveal-mask.is-armed.is-visible > * {
+      clip-path: inset(0 0 -10% 0);
+      opacity: 1;
+      transition:
+        clip-path 0.9s var(--ease-expo-out),
+        opacity 0.5s linear;
+    }
+  }
+
   /* Typing caret. Steps(2) gives a hard blink rather than a soft pulse. */
   .animate-caret {
     animation: caret 1.05s steps(2, jump-none) infinite;

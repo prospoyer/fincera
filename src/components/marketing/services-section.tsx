@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { serviceDetails, servicePath } from "@/lib/service-pages";
 import { serviceIconMap } from "@/lib/service-icons";
-import { StaggerChildren, StaggerItem } from "@/components/motion/reveal";
+import { RevealMask, StaggerChildren, StaggerItem } from "@/components/motion/reveal";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Button } from "@/components/ui/button";
 
@@ -13,12 +13,14 @@ export function ServicesSection() {
         <div>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <h2 className="display-lg font-display">
-                Bookkeeping, AP, AR, payroll, property, CFO.
-                <span className="block text-muted-foreground">
-                  One partner through every stage.
-                </span>
-              </h2>
+              <RevealMask>
+                <h2 className="display-lg font-display">
+                  Bookkeeping, AP, AR, payroll, property, CFO.
+                  <span className="block text-muted-foreground">
+                    One partner through every stage.
+                  </span>
+                </h2>
+              </RevealMask>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">
                 Start with clean monthly books. Add payables, receivables, payroll,
                 property management accounting, or fractional CFO when the

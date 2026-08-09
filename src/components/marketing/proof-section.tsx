@@ -8,7 +8,7 @@ import {
   googleReviewStats,
 } from "@/lib/google-reviews";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { StaggerChildren, StaggerItem } from "@/components/motion/reveal";
+import { RevealMask, StaggerChildren, StaggerItem } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 
@@ -47,12 +47,14 @@ export function ProofSection() {
         <div>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <h2 id="proof-heading" className="display-lg font-display">
-                Three books we took over,
-                <span className="block text-ink/60">
-                  and what changed after.
-                </span>
-              </h2>
+              <RevealMask>
+                <h2 id="proof-heading" className="display-lg font-display">
+                  Three books we took over,
+                  <span className="block text-ink/60">
+                    and what changed after.
+                  </span>
+                </h2>
+              </RevealMask>
             </div>
             <div className="flex shrink-0 flex-col gap-4">
               <div className="flex flex-wrap items-center gap-3">

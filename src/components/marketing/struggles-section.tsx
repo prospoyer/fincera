@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { storyBeats } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { StaggerChildren, StaggerItem } from "@/components/motion/reveal";
+import { RevealMask, StaggerChildren, StaggerItem } from "@/components/motion/reveal";
 
 const { recognition } = storyBeats;
 
@@ -19,7 +19,9 @@ export function StrugglesSection() {
     <section className="surface-wash section-pad">
       <SiteShell>
         <div className="max-w-3xl">
-          <h2 className="display-lg font-display">{recognition.title}</h2>
+          <RevealMask>
+            <h2 className="display-lg font-display">{recognition.title}</h2>
+          </RevealMask>
           <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-ink/70 sm:text-lg">
             {recognition.body}
           </p>

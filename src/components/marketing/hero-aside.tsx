@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, Star } from "lucide-react";
+import { CountUp } from "@/components/motion/count-up";
 import { cn } from "@/lib/utils";
 
 /**
@@ -120,7 +121,9 @@ export function HeroRatingAside({
     <Panel label="Google rating" meta={`${count} verified`}>
       <div className="px-5 py-5 sm:px-6">
         <div className="flex items-end gap-3">
-          <p className="figure-xl text-foreground">{rating.toFixed(1)}</p>
+          <p className="figure-xl text-foreground">
+            <CountUp value={rating} decimals={1} />
+          </p>
           <div className="mb-1.5 flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="h-4 w-4 fill-accent text-accent" aria-hidden />
@@ -148,7 +151,7 @@ export function HeroRatingAside({
                     />
                   </span>
                   <span className="font-mono-stat w-6 shrink-0 text-right text-xs text-muted-foreground">
-                    {n}
+                    <CountUp value={n} />
                   </span>
                 </dd>
               </div>

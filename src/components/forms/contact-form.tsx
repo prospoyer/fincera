@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contact";
 import { serviceOptions } from "@/lib/site-config";
+import { SCOPE_STORAGE_KEY } from "@/lib/scoping";
 import {
   contactFormSchema,
   type ContactFormValues,
@@ -52,6 +53,24 @@ export function ContactForm({ className }: ContactFormProps) {
       consent: false,
     },
   });
+
+  /*
+    Pick up a scope handed over by the scoping tool. Read once on mount and
+    cleared immediately, so a stale summary never reappears on a later visit.
+    Only fills an untouched message field — never overwrites typing.
+  */
+  useEffect(() => {
+    try {
+      const stored = sessionStorage.getItem(SCOPE_STORAGE_KEY);
+      if (!stored) return;
+      sessionStorage.removeItem(SCOPE_STORAGE_KEY);
+      if (!form.getValues("message")) {
+        form.setValue("message", stored, { shouldDirty: true });
+      }
+    } catch {
+      // Storage unavailable: the form just opens empty.
+    }
+  }, [form]);
 
   async function onSubmit(values: ContactFormValues) {
     setServerError(null);

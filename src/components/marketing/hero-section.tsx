@@ -4,6 +4,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { statLine, storyBeats } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { RotatingHeadline } from "@/components/motion/rotating-headline";
+import { Parallax } from "@/components/motion/parallax";
 import { CloseReportCard } from "@/components/marketing/close-report-card";
 import { CredentialsMarquee } from "@/components/marketing/credentials-marquee";
 import { Button } from "@/components/ui/button";
@@ -89,14 +90,18 @@ export function HeroSection() {
             */}
             <div className="motion-safe-fade-up relative w-full min-w-0 [animation-delay:200ms] lg:col-span-5">
               <div className="relative ml-auto aspect-2/1 w-full max-w-lg overflow-hidden border border-ink/15 sm:aspect-4/3 lg:max-w-none lg:aspect-4/5">
-                <Image
-                  src="/images/hero.jpg"
-                  alt="Modern New York loft office at dusk with a conference table and city lights beyond floor-to-ceiling windows"
-                  fill
-                  priority
-                  className="object-cover object-center"
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                />
+                {/* Drifts against the scroll to give the composition depth.
+                    Skipped under reduced motion and on coarse pointers. */}
+                <Parallax className="absolute inset-0" distance={40}>
+                  <Image
+                    src="/images/hero.jpg"
+                    alt="Modern New York loft office at dusk with a conference table and city lights beyond floor-to-ceiling windows"
+                    fill
+                    priority
+                    className="object-cover object-center"
+                    sizes="(min-width: 1024px) 48vw, 100vw"
+                  />
+                </Parallax>
                 <div
                   className="absolute inset-0 bg-linear-to-tr from-ink/55 via-ink/10 to-transparent"
                   aria-hidden
