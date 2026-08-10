@@ -16,6 +16,7 @@ import {
   StaggerIn,
   staggerItem,
 } from "@/components/motion/step-transition";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -66,6 +67,7 @@ export function HealthCheckTool() {
         : "text-destructive";
 
   return (
+    <MotionProvider>
     <div className="tile overflow-hidden">
       <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
         <span className="font-display text-sm font-semibold">
@@ -214,5 +216,6 @@ export function HealthCheckTool() {
         </StepTransition>
       </div>
     </div>
+    </MotionProvider>
   );
 }

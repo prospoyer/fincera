@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/json-ld";
-import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
 
 /*
@@ -99,7 +98,7 @@ export default function RootLayout({
     >
       <body className="min-h-full w-full overflow-x-hidden">
         <JsonLd />
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );

@@ -7,7 +7,6 @@ import { RotatingHeadline } from "@/components/motion/rotating-headline";
 import { Parallax } from "@/components/motion/parallax";
 import { CloseReportCard } from "@/components/marketing/close-report-card";
 import { CredentialsMarquee } from "@/components/marketing/credentials-marquee";
-import { Magnetic } from "@/components/motion/magnetic";
 import { Button } from "@/components/ui/button";
 
 const { hero } = storyBeats;
@@ -41,19 +40,17 @@ export function HeroSection() {
               </p>
 
               <div className="motion-safe-fade-up mt-6 flex w-full flex-col gap-3 [animation-delay:240ms] sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
-                <Magnetic className="w-full sm:w-auto">
-                  <Button
-                    asChild
-                    variant="gold"
-                    size="cta-lg"
-                    className="w-full sm:w-auto"
-                  >
-                    <Link href="/book">
-                      Free books health check
-                      <ArrowUpRight className="h-5 w-5" />
-                    </Link>
-                  </Button>
-                </Magnetic>
+                <Button
+                  asChild
+                  variant="gold"
+                  size="cta-lg"
+                  className="w-full sm:w-auto"
+                >
+                  <Link href="/book">
+                    Free books health check
+                    <ArrowUpRight className="h-5 w-5" />
+                  </Link>
+                </Button>
                 <Button
                   asChild
                   variant="quiet"

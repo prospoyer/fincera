@@ -16,6 +16,7 @@ import {
   StaggerIn,
   staggerItem,
 } from "@/components/motion/step-transition";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -61,6 +62,7 @@ export function ScopingTool() {
   };
 
   return (
+    <MotionProvider>
     <div className="tile overflow-hidden">
       {/* Progress reads as a filling rule, not a badge counter. */}
       <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
@@ -183,5 +185,6 @@ export function ScopingTool() {
         </StepTransition>
       </div>
     </div>
+    </MotionProvider>
   );
 }
