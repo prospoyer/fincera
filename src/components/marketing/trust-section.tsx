@@ -1,16 +1,15 @@
 import Image from "next/image";
 import { trustBadges } from "@/lib/site-config";
+import { SplitHeading } from "@/components/motion/split-heading";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { RevealMask, StaggerChildren, StaggerItem } from "@/components/motion/reveal";
+import { StaggerChildren, StaggerItem } from "@/components/motion/reveal";
 
 export function TrustSection() {
   return (
     <section className="section-pad">
       <SiteShell>
         <div className="max-w-3xl">
-          <RevealMask>
-            <h2 className="display-lg font-display">Proof, not promises.</h2>
-          </RevealMask>
+          <SplitHeading className="display-lg font-display">Proof, not promises.</SplitHeading>
           <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
             CPA oversight, ProAdvisor bookkeepers, encrypted access, and a 5.0
             Google rating from clients who have already handed over their books.

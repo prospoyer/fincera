@@ -1,5 +1,5 @@
 import { processSteps } from "@/lib/site-config";
-import { RevealMask } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
 import { SiteShell } from "@/components/marketing/site-shell";
 
 export function ProcessSection() {
@@ -8,11 +8,7 @@ export function ProcessSection() {
       <SiteShell>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
-            <RevealMask>
-              <h2 className="display-lg font-display">
-                How the first month actually goes.
-              </h2>
-            </RevealMask>
+            <SplitHeading className="display-lg font-display">How the first month actually goes.</SplitHeading>
             <p className="mt-5 max-w-md text-base leading-relaxed text-ink/70 sm:text-lg">
               Most clients are live within a few business days. If cleanup is
               needed, it is scoped and priced at the start — not discovered

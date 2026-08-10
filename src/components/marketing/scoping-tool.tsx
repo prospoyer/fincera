@@ -10,6 +10,12 @@ import {
   SCOPE_STORAGE_KEY,
   type ScopeAnswers,
 } from "@/lib/scoping";
+import { m } from "motion/react";
+import {
+  StepTransition,
+  StaggerIn,
+  staggerItem,
+} from "@/components/motion/step-transition";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +33,7 @@ import { cn } from "@/lib/utils";
 export function ScopingTool() {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<ScopeAnswers>({});
 
   const done = step >= scopeQuestions.length;
@@ -37,6 +44,7 @@ export function ScopingTool() {
   const choose = (value: string) => {
     if (!current) return;
     setAnswers((prev) => ({ ...prev, [current.id]: value }));
+    setDirection(1);
     setStep((s) => s + 1);
   };
 
@@ -71,6 +79,7 @@ export function ScopingTool() {
       </div>
 
       <div className="p-5 sm:p-7">
+        <StepTransition stepKey={done ? "result" : step} direction={direction}>
         {!done && current ? (
           <div>
             <h2 className="display-md font-display">{current.question}</h2>
@@ -78,9 +87,10 @@ export function ScopingTool() {
               {current.help}
             </p>
 
-            <div className="mt-7 grid gap-3">
+            <StaggerIn className="mt-7 grid gap-3">
               {current.options.map((option) => (
-                <button
+                <m.button
+                  variants={staggerItem}
                   key={option.value}
                   type="button"
                   onClick={() => choose(option.value)}
@@ -94,16 +104,19 @@ export function ScopingTool() {
                 >
                   <span>{option.label}</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
-                </button>
+                </m.button>
               ))}
-            </div>
+            </StaggerIn>
 
             {step > 0 ? (
               <Button
                 type="button"
                 variant="link"
                 className="mt-6 h-auto p-0 text-sm"
-                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                onClick={() => {
+                  setDirection(-1);
+                  setStep((s) => Math.max(0, s - 1));
+                }}
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back
@@ -156,6 +169,7 @@ export function ScopingTool() {
                 size="cta-lg"
                 className="w-full sm:w-auto"
                 onClick={() => {
+                  setDirection(-1);
                   setAnswers({});
                   setStep(0);
                 }}
@@ -166,6 +180,7 @@ export function ScopingTool() {
             </div>
           </div>
         )}
+        </StepTransition>
       </div>
     </div>
   );

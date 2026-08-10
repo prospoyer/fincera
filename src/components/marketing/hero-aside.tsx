@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, Star } from "lucide-react";
-import { CountUp } from "@/components/motion/count-up";
+import NumberFlow from "@number-flow/react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -122,7 +122,10 @@ export function HeroRatingAside({
       <div className="px-5 py-5 sm:px-6">
         <div className="flex items-end gap-3">
           <p className="figure-xl text-foreground">
-            <CountUp value={rating} decimals={1} />
+            <NumberFlow
+              value={rating}
+              format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
+            />
           </p>
           <div className="mb-1.5 flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
             {Array.from({ length: 5 }).map((_, i) => (
@@ -151,7 +154,7 @@ export function HeroRatingAside({
                     />
                   </span>
                   <span className="font-mono-stat w-6 shrink-0 text-right text-xs text-muted-foreground">
-                    <CountUp value={n} />
+                    <NumberFlow value={n} />
                   </span>
                 </dd>
               </div>

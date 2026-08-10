@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import { faqs } from "@/lib/site-config";
-import { RevealMask } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
 import { SiteShell } from "@/components/marketing/site-shell";
 
 import { cn } from "@/lib/utils";
@@ -23,11 +23,7 @@ export function FaqSection({ variant = "home" }: FaqSectionProps) {
         ) : (
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
-              <RevealMask>
-                <h2 className="display-lg font-display">
-                  Before you hand over the books.
-                </h2>
-              </RevealMask>
+              <SplitHeading className="display-lg font-display">Before you hand over the books.</SplitHeading>
               <p className="mt-5 text-base leading-relaxed text-ink/70 lg:text-lg">
                 Straight answers on qualifications, security, pricing, cleanup,
                 and how quickly we can start.
