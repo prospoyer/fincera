@@ -5,10 +5,12 @@ import { founder, industries, siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { PersonJsonLd } from "@/components/seo/person-json-ld";
+import { ReviewsJsonLd } from "@/components/seo/reviews-json-ld";
 import { GOOGLE_MAPS_REVIEWS_URL, googleReviewStats } from "@/lib/google-reviews";
 import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
+import { ReviewsWall } from "@/components/marketing/reviews-wall";
 import { SiteShell } from "@/components/marketing/site-shell";
 
 import { Avatar } from "@/components/ui/avatar";
@@ -44,6 +46,7 @@ export default function AboutPage() {
   return (
     <>
       <PersonJsonLd />
+      <ReviewsJsonLd />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },
@@ -70,7 +73,7 @@ export default function AboutPage() {
             </Link>
           </Button>
           <Button asChild variant="quiet" size="cta-lg" className="w-full sm:w-auto">
-            <Link href="/reviews">Read client reviews</Link>
+            <Link href="#reviews">Read client reviews</Link>
           </Button>
         </div>
       </PageHero>
@@ -243,6 +246,8 @@ export default function AboutPage() {
           </Button>
         </SiteShell>
       </section>
+
+      <ReviewsWall />
 
       <CtaSection />
     </>

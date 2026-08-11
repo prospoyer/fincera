@@ -40,32 +40,19 @@ export const siteConfig = {
 } as const;
 
 /*
-  "Pricing" was replaced with "Tools" once fixed pricing came off the site: a
-  nav item promising prices that no longer exist is a broken promise. Pricing
-  stays reachable as the last item of the Tools menu, so the pricing-intent
-  path is not lost.
+  Two destinations only. Everything else now lives on the homepage as a
+  section, so the nav names the two places that are genuinely separate reads.
+  The CTA carries the booking action rather than a nav item.
 */
 export const navLinks = [
   { href: "/services", label: "Services" },
-  {
-    href: "/tools",
-    label: "Tools",
-    children: [
-      { href: "/tools/books-health", label: "Books health check" },
-      { href: "/tools/scope", label: "Scope your engagement" },
-      { href: "/tools/close-date", label: "Close date calculator" },
-      { href: "/pricing", label: "How pricing works" },
-    ],
-  },
   { href: "/about", label: "About" },
-  { href: "/reviews", label: "Reviews" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/book", label: "Book a Call" },
 ] as const;
 
 export const footerLinks = [
   { href: "/resources", label: "Resources" },
-  { href: "/reviews", label: "Google Reviews" },
+  { href: "/pricing", label: "How pricing works" },
+  { href: "/#tools", label: "Free tools" },
 ] as const;
 
 export const legalLinks = [
@@ -88,30 +75,51 @@ export const storyBeats = {
       "Ready for a lender.",
       "Reconciled in full.",
     ],
-    body: "Fincera runs bookkeeping, AP, AR, payroll, and fractional CFO for founders and operators across the US. One dedicated QuickBooks ProAdvisor learns your business. A Big-4-trained CPA signs off on every close.",
-    bullets: [
-      "Close lands by the 15th. That date is in the engagement, not a hope",
-      "The same bookkeeper every month, by name, who knows your vendors",
-      "Questions answered in under 24 hours, not routed to a queue",
-    ],
+    /*
+      Deliberately not a service list: the services section already carries
+      that, and the stat band below repeats any figure quoted here. This says
+      the one thing nothing else on the page says — who it is for, and what
+      the relationship actually is.
+    */
+    body: "The whole back office for founders and property managers who would rather not become their own accountant. One team, one relationship, working inside the software you already use.",
     /*
       Hero card. Deliberately a plain statement of what the client receives,
       not a mock dashboard: the brief rules out fake live metrics and product
       chrome, and inventing figures like "12/12 reconciled" would be both.
     */
+    /*
+      Four documents, cycled in the hero. Each carries a plain description of
+      what it is — no figures, because nobody's books have been opened yet.
+    */
     closeCard: {
       label: "What lands in your inbox",
       period: "By the 15th",
       items: [
-        "Reconciled bank and credit-card accounts",
-        "P&L, balance sheet, and cash flow",
-        "AR and AP aging, with what needs chasing",
-        "A CPA's note on anything material",
+        {
+          title: "Reconciled accounts",
+          detail:
+            "Every bank and credit-card account matched line by line, so the balance sheet is something you can build on.",
+        },
+        {
+          title: "P&L, balance sheet, cash flow",
+          detail:
+            "The three statements, on the same date each month, in a format a lender or a board already recognises.",
+        },
+        {
+          title: "AR and AP aging",
+          detail:
+            "Who owes you, who you owe, and what is old enough to need chasing this week rather than next quarter.",
+        },
+        {
+          title: "A CPA's review note",
+          detail:
+            "Anything material flagged in plain language before it reaches you, by the person who signed the close off.",
+        },
       ],
     },
   },
   founderQuestions: {
-    title: "Four questions your reports should answer without a phone call.",
+    title: "Questions your reports should answer without a phone call.",
     reassurance:
       "Most owners can read a P&L. What they cannot do is get one early enough to act on. Fincera fixes the timing first. Then the reporting is worth reading.",
     questions: [
@@ -312,7 +320,6 @@ export const trustBadges = [
     title: "QuickBooks ProAdvisor",
     body: "Every bookkeeper is a QuickBooks ProAdvisor with multi-year U.S. accounting experience.",
     image: "/badges/quickbooks.svg",
-    imageAlt: "QuickBooks ProAdvisor",
     width: 140,
     height: 36,
   },
@@ -320,15 +327,13 @@ export const trustBadges = [
     title: "Big-4 CPA Supervised",
     body: "Work reviewed under CPA oversight rooted in Ernst & Young LLP experience.",
     image: "/badges/cpa.svg",
-    imageAlt: "CPA supervised",
     width: 48,
     height: 48,
   },
   {
     title: "Google Verified Reviews",
-    body: "5.0 average from real clients on Google—responsive, accurate, fairly priced.",
+    body: "Every review on our Google listing is from a client we have worked with, published unedited.",
     image: "/badges/google-g.svg",
-    imageAlt: "Google reviews",
     width: 48,
     height: 48,
   },
@@ -336,7 +341,6 @@ export const trustBadges = [
     title: "Bank-Grade Security",
     body: "256-bit encryption and multi-factor authentication around your financial data.",
     image: "/badges/security.svg",
-    imageAlt: "Bank-grade security",
     width: 48,
     height: 48,
   },
@@ -451,34 +455,6 @@ export const certificationBadges = [
   },
 ] as const;
 
-export const whyChoose = [
-  {
-    title: "One accountant who stays with you",
-    subtitle: "Continuity",
-    body: "You work with a dedicated bookkeeper who learns your vendors, payroll rhythm, and quirks, not a rotating inbox of whoever is free.",
-  },
-  {
-    title: "Full-stack back office, one relationship",
-    subtitle: "Coverage",
-    body: "Bookkeeping, AP, AR, payroll, and CFO guidance under one roof so handoffs don't leak context between firms.",
-  },
-  {
-    title: "Big-4 discipline, boutique attention",
-    subtitle: "Quality",
-    body: "CPA review culture shaped by Ernst & Young experience—applied with the responsiveness of a small partner team.",
-  },
-  {
-    title: "Your stack, already fluent",
-    subtitle: "Fit",
-    body: "We meet you in QuickBooks Online, Xero, or Wave and tighten the workflow around how your team actually works.",
-  },
-  {
-    title: "Built for the next stage, not last year's books",
-    subtitle: "Scale",
-    body: "Engagements flex when you hire, raise, add entities, or expand markets—without restarting from scratch.",
-  },
-] as const;
-
 export const pricingPreview = {
   title: "What this costs depends on your books.",
   subtitle:
@@ -488,17 +464,14 @@ export const pricingPreview = {
 export const edgePillars = [
   {
     title: "People first",
-    subtitle: "The relationship",
     body: "You work with a dedicated bookkeeper who learns your vendors and close rhythm. Software handles the repetitive work; your bookkeeper handles the rest.",
   },
   {
     title: "A clear operating rhythm",
-    subtitle: "The cadence",
     body: "Kickoff, cleanup if needed, then a steady close cycle. Check-ins match how fast your business moves: weekly when cash is tight, monthly when you are stable.",
   },
   {
     title: "Your software, not ours",
-    subtitle: "The stack",
     body: "We work in QuickBooks, AppFolio, Xero, or Wave. We tighten the workflow around what you already use instead of forcing a platform change.",
   },
 ] as const;

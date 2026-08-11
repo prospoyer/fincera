@@ -9,7 +9,6 @@ import { CtaSection } from "@/components/marketing/cta-section";
 import { PageHero } from "@/components/marketing/page-hero";
 import { SiteShell } from "@/components/marketing/site-shell";
 
-import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = createPageMetadata({
   path: "/resources",
@@ -30,7 +29,7 @@ const resourceLinks = [
     title: "Frequently Asked Questions",
     description:
       "Qualifications, security, pricing, onboarding, and industry-specific accounting.",
-    href: "/faq",
+    href: "/#faq",
     external: false,
     icon: HelpCircle,
   },
@@ -68,7 +67,7 @@ export default function ResourcesPage() {
       <section className="section-pad">
         <SiteShell>
           <div className="divide-y divide-border border-y border-border">
-            {resourceLinks.map((item, index) => (
+            {resourceLinks.map((item) => (
               <div key={item.title}>
                 <Link
                   href={item.href}
@@ -99,40 +98,40 @@ export default function ResourcesPage() {
         </SiteShell>
       </section>
 
+      {/*
+        Questions only, linked through to the answers.
+
+        This band used to render four full question-and-answer pairs verbatim
+        from `faqs` — the same copy the homepage renders and publishes as
+        FAQPage JSON-LD. Two indexable URLs carrying identical answers is
+        duplicate content, and it splits whichever one Google would otherwise
+        rank. A resources index should point at the answers, not restate them.
+      */}
       <section className="border-y border-border bg-card/20 section-pad">
         <SiteShell>
-          <div>
+          <div className="max-w-3xl">
             <h2 className="display-lg font-display">Quick answers</h2>
-            <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Top questions from founders evaluating remote bookkeeping.
+            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+              The questions founders ask before they hand over a login. Every
+              answer is on the homepage.
             </p>
           </div>
 
-          <div className="mt-10 divide-y divide-border border-y border-border">
-            {faqs.slice(0, 4).map((faq, index) => (
-              <div key={faq.question}>
-                <article className="grid gap-3 py-8 lg:grid-cols-12 lg:gap-10">
-                  <h3 className="font-display text-xl lg:col-span-5 lg:text-2xl">
+          <ul role="list" className="mt-10 divide-y divide-border border-y border-border">
+            {faqs.map((faq) => (
+              <li key={faq.question}>
+                <Link
+                  href={`/#faq`}
+                  className="group flex items-start justify-between gap-6 py-5 transition-colors hover:text-foreground"
+                >
+                  <span className="font-display text-lg text-pretty sm:text-xl">
                     {faq.question}
-                  </h3>
-                  <p className="text-base leading-relaxed text-muted-foreground lg:col-span-7 lg:text-lg">
-                    {faq.answer}
-                  </p>
-                </article>
-              </div>
+                  </span>
+                  <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-primary transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+                </Link>
+              </li>
             ))}
-          </div>
-
-          <Button
-            asChild
-            className="mt-10 h-12 w-full rounded-full sm:w-auto"
-            size="lg"
-          >
-            <Link href="/faq">
-              View all FAQs
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Button>
+          </ul>
         </SiteShell>
       </section>
 

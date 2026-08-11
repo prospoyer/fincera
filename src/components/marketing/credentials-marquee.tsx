@@ -22,7 +22,48 @@ type CredentialsMarqueeProps = {
   className?: string;
 };
 
-function CredentialLogo({ badge }: { badge: CredentialBadge }) {
+const TILE =
+  "tile flex h-[3.75rem] w-[10.5rem] items-center justify-center px-4 py-3";
+
+function CredentialMark({ badge }: { badge: CredentialBadge }) {
+  return (
+    <Image
+      src={badge.image}
+      alt={badge.name}
+      width={badge.width}
+      height={badge.height}
+      className={cn(
+        "h-8 w-auto max-w-[8.5rem] object-contain object-center",
+        "imageClassName" in badge ? badge.imageClassName : undefined
+      )}
+    />
+  );
+}
+
+/**
+ * `decorative` is not a styling flag — it decides whether the tile is a link.
+ *
+ * The animated track is `aria-hidden`, and a hidden subtree that still holds
+ * focusable children is a real trap: tabbing lands a keyboard user on a link
+ * a screen reader has been told does not exist, and it moves under them at
+ * 40s a lap. So the marquee copies render plain marks, and only the static
+ * list — the one that is actually exposed — carries the links.
+ */
+function CredentialLogo({
+  badge,
+  decorative,
+}: {
+  badge: CredentialBadge;
+  decorative?: boolean;
+}) {
+  if (decorative) {
+    return (
+      <span className={TILE}>
+        <CredentialMark badge={badge} />
+      </span>
+    );
+  }
+
   return (
     <Link
       href={badge.href}
@@ -32,28 +73,25 @@ function CredentialLogo({ badge }: { badge: CredentialBadge }) {
       /* No hover treatment: these scroll past continuously, so a lift just
          flickers as the cursor rests over a moving rail. Focus ring stays
          for keyboard users. */
-      className="tile flex h-[3.75rem] w-[10.5rem] items-center justify-center px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className={cn(TILE, "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}
     >
-      <Image
-        src={badge.image}
-        alt={badge.name}
-        width={badge.width}
-        height={badge.height}
-        className={cn(
-          "h-8 w-auto max-w-[8.5rem] object-contain object-center",
-          "imageClassName" in badge ? badge.imageClassName : undefined
-        )}
-      />
+      <CredentialMark badge={badge} />
     </Link>
   );
 }
 
-function CredentialList({ copy = 0 }: { copy?: number }) {
+function CredentialList({
+  copy = 0,
+  decorative,
+}: {
+  copy?: number;
+  decorative?: boolean;
+}) {
   return (
     <>
       {confirmed.map((badge) => (
         <li key={`${badge.id}-${copy}`} className="shrink-0 list-none">
-          <CredentialLogo badge={badge} />
+          <CredentialLogo badge={badge} decorative={decorative} />
         </li>
       ))}
     </>
@@ -95,7 +133,7 @@ export function CredentialsMarquee({
         >
           <ul className="animate-marquee flex w-max items-center gap-4">
             {Array.from({ length: MARQUEE_COPIES }).map((_, copy) => (
-              <CredentialList key={copy} copy={copy} />
+              <CredentialList key={copy} copy={copy} decorative />
             ))}
           </ul>
         </div>

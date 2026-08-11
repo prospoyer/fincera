@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export function StickyCtaBar() {
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden [@media(max-height:600px)]:hidden"
       aria-label="Quick actions"
     >
       <div className="mx-auto flex max-w-lg gap-2">

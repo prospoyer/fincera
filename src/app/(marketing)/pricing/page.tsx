@@ -7,7 +7,6 @@ import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { CtaSection } from "@/components/marketing/cta-section";
-import { RevealMask } from "@/components/motion/reveal";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -49,7 +48,7 @@ export default function PricingPage() {
         wideTitle
       >
         <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
-          <Link href="/tools/scope">
+          <Link href="/#tools">
             See your scope in 30 seconds
             <ArrowUpRight className="h-5 w-5" />
           </Link>
@@ -93,11 +92,9 @@ export default function PricingPage() {
         <SiteShell>
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-7">
-              <RevealMask>
-                <h2 className="display-lg font-display">
-                  Would rather not guess?
-                </h2>
-              </RevealMask>
+              <h2 className="display-lg font-display">
+                Would rather not guess?
+              </h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/70 sm:text-lg">
                 Answer five questions and the scoping tool tells you which
                 shape of engagement you are looking at and what it would cover.
@@ -109,7 +106,7 @@ export default function PricingPage() {
                 size="cta-lg"
                 className="mt-8 w-full sm:w-auto"
               >
-                <Link href="/tools/scope">
+                <Link href="/#tools">
                   Scope your engagement
                   <ArrowUpRight className="h-5 w-5" />
                 </Link>

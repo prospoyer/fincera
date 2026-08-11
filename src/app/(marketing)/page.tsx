@@ -11,6 +11,7 @@ import { StrugglesSection } from "@/components/marketing/struggles-section";
 import { PricingPreviewSection } from "@/components/marketing/pricing-preview-section";
 import { ProofSection } from "@/components/marketing/proof-section";
 import { ProcessSection } from "@/components/marketing/process-section";
+import { ToolsSection } from "@/components/marketing/tools-section";
 import { FaqSection } from "@/components/marketing/faq-section";
 import { CtaSection } from "@/components/marketing/cta-section";
 
@@ -21,9 +22,9 @@ export default function HomePage() {
     <>
       <FaqJsonLd />
       {/*
-        Section order is also a surface rhythm: paper → deep ink → wash →
-        paper → ink → paper → wash → paper → wash-deep → paper → wash → deep
-        ink. No two adjacent bands share a background.
+        Section order is also a surface rhythm: no two adjacent bands share a
+        background. Verified against the rendered page rather than kept in
+        sync by hand, because this comment drifted once already.
       */}
       <HeroSection />
       <FounderQuestionsSection />
@@ -34,6 +35,7 @@ export default function HomePage() {
       <StackMarquee />
       <ProofSection />
       <PricingPreviewSection />
+      <ToolsSection />
       <ProcessSection />
       <TrustSection />
       <FaqSection />

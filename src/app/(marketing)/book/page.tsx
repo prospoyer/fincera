@@ -9,7 +9,6 @@ import { HeroListAside } from "@/components/marketing/hero-aside";
 import { PageHero } from "@/components/marketing/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { CalendlyEmbed } from "@/components/marketing/calendly-embed";
-import { CtaSection } from "@/components/marketing/cta-section";
 import { SiteShell } from "@/components/marketing/site-shell";
 
 export const metadata: Metadata = createPageMetadata({
@@ -166,7 +165,6 @@ export default function BookPage() {
         </SiteShell>
       </section>
 
-      <CtaSection />
     </>
   );
 }

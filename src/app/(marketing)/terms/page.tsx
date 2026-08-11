@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -19,6 +20,10 @@ export default function TermsPage() {
           { name: "Terms of Service", path: "/terms" },
         ]}
       />
+      <div className="hero-ambient border-b border-border">
+        <SiteHeader />
+      </div>
+
       <section className="section-pad">
       <SiteShell narrow>
         <h1 className="display-lg mt-4 font-display text-balance">

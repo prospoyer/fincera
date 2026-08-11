@@ -17,7 +17,7 @@ const MARQUEE_COPIES = 4;
 export function StackMarquee({ className }: { className?: string }) {
   return (
     <section
-      className={cn("border-b border-border bg-background py-12", className)}
+      className={cn("surface-wash-deep py-12", className)}
       aria-label="Platforms we work in"
     >
       <SiteShell>

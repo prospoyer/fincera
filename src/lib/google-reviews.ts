@@ -8,7 +8,6 @@ export type GoogleReview = {
   role?: string;
   relativeDate: string;
   rating: 5;
-  featured?: boolean;
 };
 
 /** Verified Google reviews for Fincera Accounting (formerly listed as Stellar Accounting). */
@@ -20,7 +19,6 @@ export const googleReviews: GoogleReview[] = [
       "I was so stressed about my company finance until I met Stellar Accounting—they are professional, reliable, and true team players. They answered all my questions and cleared all my worries about QuickBooks. My accounting has never been better. Thank you Stellar Accounting.",
     relativeDate: "a year ago",
     rating: 5,
-    featured: true,
   },
   {
     id: "rafay-ashraf",
@@ -29,7 +27,6 @@ export const googleReviews: GoogleReview[] = [
       "We hired them for a short term project for bookkeeping catch up work. They were so professional that now they handle our full accounting function at very reasonable rates.",
     relativeDate: "a year ago",
     rating: 5,
-    featured: true,
   },
   {
     id: "ron-waltz",
@@ -39,7 +36,6 @@ export const googleReviews: GoogleReview[] = [
       "Stellar has been a great organization to work with. Key is their responsiveness and follow through and accuracy, which is important as I am a small business. They give a lot for a very fair price.",
     relativeDate: "a year ago",
     rating: 5,
-    featured: true,
   },
   {
     id: "arthur-tracy-cutler",
@@ -49,7 +45,6 @@ export const googleReviews: GoogleReview[] = [
       "As a nonprofit President & CEO, we needed a bookkeeper who understood our unique needs. Hamza's team has been incredible. They're knowledgeable, reliable, and always go the extra mile. Highly recommend their nonprofit bookkeeping services.",
     relativeDate: "a year ago",
     rating: 5,
-    featured: true,
   },
   {
     id: "rana-mujtaba",
@@ -59,7 +54,6 @@ export const googleReviews: GoogleReview[] = [
       "Running an eCommerce store means handling hundreds of transactions every day, which can make bookkeeping a nightmare. Ever since Hamza's team took over, it's been a game-changer. They truly understand the ins and outs of eCommerce, and their detailed yet easy-to-read reports give me complete clarity over my finances. For the first time, I feel fully in control of my numbers—and that peace of mind is priceless.",
     relativeDate: "a year ago",
     rating: 5,
-    featured: true,
   },
   {
     id: "muhammad-umar",
@@ -69,7 +63,6 @@ export const googleReviews: GoogleReview[] = [
       "I was so stressed trying to handle my books while running my small business. Then I found Hamza and his team. They're amazing! Everything is done online, so I don't have to worry about meeting in person. Hamza explained everything so clearly, and now my books are always up-to-date. I finally have time to focus on my business instead of stressing over numbers. Great team.",
     relativeDate: "a year ago",
     rating: 5,
-    featured: true,
   },
   {
     id: "muhammad-adil",
@@ -135,8 +128,6 @@ export const googleReviews: GoogleReview[] = [
     rating: 5,
   },
 ];
-
-export const featuredGoogleReviews = googleReviews.filter((r) => r.featured);
 
 /*
   Derived from the reviews we actually publish, never hand-written.

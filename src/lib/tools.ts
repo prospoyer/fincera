@@ -3,41 +3,24 @@ export const tools = [
   {
     slug: "scope",
     title: "Scope your engagement",
-    tagline: "Five questions, and you know what you are buying",
-    description:
-      "Entities, transaction volume, payables and receivables, payroll and the state of the books. Returns the shape of engagement that fits and what it would cover.",
     minutes: "30 seconds",
     icon: "ClipboardList",
   },
   {
     slug: "books-health",
     title: "Books health check",
-    tagline: "Find out what shape your books are actually in",
-    description:
-      "Six questions on reconciliation, close timing, receivables, filings and account hygiene. Returns the specific risks worth fixing first, ranked.",
     minutes: "1 minute",
     icon: "Stethoscope",
   },
   {
     slug: "close-date",
     title: "Close date calculator",
-    tagline: "See when your first close would land",
-    description:
-      "Pick a start date and see the first close date, plus what happens in each week leading up to it.",
     minutes: "15 seconds",
     icon: "CalendarClock",
   },
 ] as const;
 
 export type ToolSlug = (typeof tools)[number]["slug"];
-
-export function toolPath(slug: string) {
-  return `/tools/${slug}`;
-}
-
-export function getTool(slug: string) {
-  return tools.find((t) => t.slug === slug);
-}
 
 /* ---------------------------------------------------------------------------
    Books health check

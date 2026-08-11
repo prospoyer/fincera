@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ChevronDown, Menu, Phone } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import { siteConfig, navLinks } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Button } from "@/components/ui/button";
@@ -17,12 +17,18 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
+/**
+ * Header in normal flow, not fixed.
+ *
+ * It belongs to the hero and scrolls away with it, so the first screen reads
+ * as the page rather than as a frame wrapped around one. Two destinations
+ * only — everything else is a section of the homepage now — and the booking
+ * action sits in the CTA rather than competing as a nav item.
+ */
 export function SiteHeader() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
-  /* Active state is a gold underline rather than a colour swap, so the nav
-     keeps one weight and one colour at rest. */
   const linkClass = (href: string) =>
     cn(
       "relative py-1 text-sm font-medium transition-colors hover:text-foreground",
@@ -33,100 +39,37 @@ export function SiteHeader() {
     );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-      <SiteShell className="flex h-[4.5rem] items-center justify-between lg:h-20">
+    <header className="relative z-50 bg-transparent pt-[env(safe-area-inset-top)]">
+      <SiteShell className="flex h-20 items-center justify-between sm:h-24 lg:h-28">
         <Link
           href="/"
           className="group flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
+          {/* Larger than a utility header mark: this is the hero's wordmark. */}
           <Image
             src="/brand/logo.png"
             alt="Fincera Accounting"
-            width={210}
-            height={60}
+            width={420}
+            height={120}
             priority
-            className="h-11 w-auto transition group-hover:opacity-90 lg:h-14"
+            className="h-11 w-auto transition group-hover:opacity-90 sm:h-14 md:h-16 lg:h-20"
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
-          {navLinks.map((link) => {
-            const children = "children" in link ? link.children : undefined;
-            const active =
-              pathname === link.href ||
-              children?.some((c) => c.href === pathname);
-
-            if (!children) {
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    linkClass(link.href),
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            }
-
-            /*
-              Opens on hover and on keyboard focus within, so the menu is
-              reachable by tab as well as by pointer. The parent stays a real
-              link, so Tools is still a destination and not just a toggle.
-            */
-            return (
-              <div key={link.href} className="group/menu relative">
-                <Link
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    linkClass(link.href),
-                    active && "text-foreground after:scale-x-100",
-                    "inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  )}
-                >
-                  {link.label}
-                  <ChevronDown
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover/menu:rotate-180"
-                    aria-hidden
-                  />
-                </Link>
-
-                <div
-                  className={cn(
-                    "invisible absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 pt-3 opacity-0",
-                    "transition-[opacity,visibility] duration-200",
-                    "group-hover/menu:visible group-hover/menu:opacity-100",
-                    "group-focus-within/menu:visible group-focus-within/menu:opacity-100"
-                  )}
-                >
-                  <ul className="tile overflow-hidden py-1 shadow-[0_2px_4px_oklch(0.21_0.035_240/0.06),0_24px_48px_-24px_oklch(0.21_0.035_240/0.45)]">
-                    {children.map((child) => (
-                      <li key={child.href}>
-                        <Link
-                          href={child.href}
-                          aria-current={
-                            pathname === child.href ? "page" : undefined
-                          }
-                          className={cn(
-                            "block px-4 py-2.5 text-sm transition-colors",
-                            pathname === child.href
-                              ? "bg-primary/[0.06] text-primary"
-                              : "text-foreground/85 hover:bg-muted hover:text-primary"
-                          )}
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
-          })}
+        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={cn(
+                linkClass(link.href),
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -138,7 +81,7 @@ export function SiteHeader() {
             {siteConfig.phone}
           </a>
           <Button asChild variant="gold" size="cta" className="h-11">
-            <Link href="/book">Free books check</Link>
+            <Link href="/book">Book a call</Link>
           </Button>
         </div>
 
@@ -170,53 +113,23 @@ export function SiteHeader() {
               </Link>
             </SheetHeader>
 
-            <nav
-              className="flex flex-1 flex-col px-3 py-4"
-              aria-label="Mobile"
-            >
-              {navLinks.map((link) => {
-                const children = "children" in link ? link.children : undefined;
-                return (
-                  <div key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={pathname === link.href ? "page" : undefined}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "block rounded-md px-3 py-3.5 text-base font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                        pathname === link.href
-                          ? "border-l-2 border-accent bg-primary/[0.06] text-primary"
-                          : "border-l-2 border-transparent text-foreground hover:bg-muted hover:text-primary"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                    {children ? (
-                      <ul className="mb-1 ml-3 border-l border-border pl-3">
-                        {children.map((child) => (
-                          <li key={child.href}>
-                            <Link
-                              href={child.href}
-                              aria-current={
-                                pathname === child.href ? "page" : undefined
-                              }
-                              onClick={() => setOpen(false)}
-                              className={cn(
-                                "block rounded-md px-3 py-2.5 text-sm transition",
-                                pathname === child.href
-                                  ? "text-primary"
-                                  : "text-muted-foreground hover:text-primary"
-                              )}
-                            >
-                              {child.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                );
-              })}
+            <nav className="flex flex-1 flex-col px-3 py-4" aria-label="Mobile">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "block rounded-md px-3 py-3.5 text-base font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    pathname === link.href
+                      ? "border-l-2 border-accent bg-primary/[0.06] text-primary"
+                      : "border-l-2 border-transparent text-foreground hover:bg-muted hover:text-primary"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
 
             <div className="mt-auto border-t border-border px-5 py-5">
@@ -234,7 +147,7 @@ export function SiteHeader() {
                 className="mt-4 w-full"
               >
                 <Link href="/book" onClick={() => setOpen(false)}>
-                  Free books health check
+                  Book a call
                 </Link>
               </Button>
             </div>

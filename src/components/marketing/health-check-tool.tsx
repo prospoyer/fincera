@@ -90,7 +90,7 @@ export function HealthCheckTool() {
         <StepTransition stepKey={done ? "result" : step} direction={direction}>
         {!done && current ? (
           <div>
-            <h2 className="display-md font-display">{current.question}</h2>
+            <h3 className="display-md font-display">{current.question}</h3>
             <p className="mt-3 text-sm text-muted-foreground sm:text-base">
               {current.help}
             </p>
@@ -136,9 +136,9 @@ export function HealthCheckTool() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className={cn("eyebrow", bandTone)}>{result.band}</p>
-                <h2 className="display-md mt-4 font-display">
+                <h3 className="display-md mt-4 font-display">
                   {result.headline}
-                </h2>
+                </h3>
               </div>
               <p className="figure-xl text-foreground">
                 {result.score}

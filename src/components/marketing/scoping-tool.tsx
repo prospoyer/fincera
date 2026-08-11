@@ -84,7 +84,7 @@ export function ScopingTool() {
         <StepTransition stepKey={done ? "result" : step} direction={direction}>
         {!done && current ? (
           <div>
-            <h2 className="display-md font-display">{current.question}</h2>
+            <h3 className="display-md font-display">{current.question}</h3>
             <p className="mt-3 text-sm text-muted-foreground sm:text-base">
               {current.help}
             </p>
@@ -128,7 +128,7 @@ export function ScopingTool() {
         ) : (
           <div>
             <p className="eyebrow text-primary">{result.tier}</p>
-            <h2 className="display-md mt-4 font-display">{result.headline}</h2>
+            <h3 className="display-md mt-4 font-display">{result.headline}</h3>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
               {result.summary}
             </p>
