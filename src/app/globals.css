@@ -335,8 +335,27 @@
     background: var(--paper);
   }
 
+  /*
+    The hero paints its own ground, which means it covers the page-wide grid
+    sitting behind the body. It carries its own copy instead — same 44px
+    module, and `background-attachment: fixed` on those two layers only, so it
+    stays in phase with the body grid and the seam at the bottom of the hero
+    does not show a jump in the lines. The two ambient washes stay on `scroll`
+    so they travel with the section they belong to.
+  */
   .hero-ambient {
-    background:
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(
+        to right,
+        oklch(0.38 0.088 238 / 4.5%) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        oklch(0.38 0.088 238 / 4.5%) 1px,
+        transparent 1px
+      ),
       radial-gradient(
         ellipse 65% 55% at 88% 8%,
         oklch(0.79 0.155 78 / 16%) 0%,
@@ -346,8 +365,9 @@
         ellipse 55% 45% at 2% 92%,
         oklch(0.38 0.088 238 / 9%) 0%,
         transparent 62%
-      ),
-      var(--paper);
+      );
+    background-size: 44px 44px, 44px 44px, auto, auto;
+    background-attachment: fixed, fixed, scroll, scroll;
   }
 
   /* ---------------------------------------------------------------------

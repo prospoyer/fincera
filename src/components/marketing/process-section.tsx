@@ -285,7 +285,7 @@ export function ProcessSection() {
           </div>
 
           {/* ── Chip rail, below md ──────────────────────────────────── */}
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-4 flex gap-2 overflow-x-auto scroll-px-4 px-4 pb-1 md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {processSteps.map((step, index) => {
               const isActive = index === active;
               return (
