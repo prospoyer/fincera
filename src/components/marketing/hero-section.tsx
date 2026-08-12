@@ -1,76 +1,76 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { statLine, storyBeats } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { RotatingHeadline } from "@/components/motion/rotating-headline";
 import { CloseReportCard } from "@/components/marketing/close-report-card";
 import { CredentialsMarquee } from "@/components/marketing/credentials-marquee";
 import { SiteHeader } from "@/components/marketing/site-header";
-import { CloseCycleField } from "@/components/graphics/close-cycle-field";
 import { Button } from "@/components/ui/button";
 
 const { hero } = storyBeats;
 
+/**
+ * The hero, on the brand's own navy.
+ *
+ * The previous version was near-white with a drawn month behind it. The
+ * drawing has gone at the client's request, and taking it away exposed how
+ * much work it had been doing: without it the band was a headline floating in
+ * paper. Rather than replace one background graphic with another, the whole
+ * band moved onto `#013F5C` — the navy sampled from the logo. That does three
+ * things a graphic could not. It makes the first screen unmistakably Fincera's
+ * rather than generically clean; it gives the gold somewhere to be a signal
+ * instead of decoration; and it turns the close-report card into the only
+ * light object on the screen, which is exactly where the eye should land.
+ *
+ * White on this navy measures 11.25:1 and the gold on it 6.62:1, so nothing
+ * here is carried by a colour that cannot support the text sitting on it.
+ *
+ * The `h1` still has no entrance. `motion-safe-fade-up` fills from opacity 0,
+ * and an element whose first paint is transparent is disqualified as an LCP
+ * candidate for the life of the page — that is how this hero once measured
+ * 11.6s. The animated part of the tagline is a rule underneath it, wiped with
+ * a transform, which cannot touch paint or layout.
+ */
 export function HeroSection() {
   return (
     <>
-      {/*
-        One viewport at every size. The header lives inside this section so
-        both share a single ambient background and the next band always starts
-        exactly at the fold.
-
-        Four elements only — headline, who it is for, the two actions, and the
-        document. An earlier version also carried a bullet list, but the card
-        below already names the deliverables and the stat band already carries
-        the figures, so it was the same promise stated a third time. Removing
-        it is what lets the hero hold one screen from 375 to 1920 without
-        gating content on viewport height.
-      */}
-      {/*
-        The h1 and the lede carry no entrance, deliberately.
-
-        `motion-safe-fade-up` is `animation: fade-up ... both`, so the element
-        paints at opacity 0 on its first frame — and an element whose first
-        paint is invisible is disqualified as an LCP candidate for the rest of
-        the page's life. With the h1 out of the running, LCP fell through to
-        the header logo, and then to the close-report card, which swaps a
-        paragraph every 4.2s: each swap painted a slightly larger text block,
-        so LCP kept being re-set. Measured on the live build: 11.6s.
-
-        Removing the entrance puts the h1 back where it belongs, as the LCP
-        element at first paint. It also matches the rule the rest of the site
-        now follows: headings and prose do not animate. The rotating second
-        line is still the page's one authored moment.
-      */}
       <section
-        className="relative flex min-h-[calc(100svh-4.25rem)] flex-col overflow-hidden hero-ambient lg:min-h-svh"
+        className="hero-navy grain relative flex min-h-[calc(100svh-4.25rem)] flex-col overflow-hidden lg:min-h-svh"
         aria-label="Introduction"
       >
-        {/*
-          The month, drawn. Sits behind everything at low opacity and fades
-          out to the right so it never reaches the copy column; the close date
-          lands under the card, which is what the card is about.
-        */}
-        <CloseCycleField uid="hero" className="z-0 h-[38%] lg:h-[42%]" />
+        <SiteHeader onDark />
 
-        <SiteHeader />
-
-        <SiteShell className="relative flex flex-1 items-center py-4 pb-8 sm:py-8 lg:py-10">
+        <SiteShell className="relative z-2 flex flex-1 items-center py-6 pb-10 sm:py-10 lg:py-12">
           <div className="grid w-full items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-14 xl:gap-16">
             <div className="w-full min-w-0 md:col-span-7">
-              <h1 className="display-xl font-display">
-                {hero.title}
-                <RotatingHeadline
-                  phrases={hero.titleRotating}
-                  className="mt-1.5 text-muted-foreground"
-                />
+              <h1 className="display-xl font-display text-balance text-primary-foreground">
+                {hero.titleLead}{" "}
+                <span className="relative inline-block whitespace-nowrap">
+                  {hero.titleAccent}
+                  <svg
+                    viewBox="0 0 200 8"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    focusable="false"
+                    className="tagline-rule absolute inset-x-0 -bottom-1 h-[0.14em] w-full overflow-visible"
+                  >
+                    <path
+                      d="M1 5.4 C48 1.6, 104 1.2, 199 4.2"
+                      fill="none"
+                      stroke="var(--accent)"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                </span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:mt-6 lg:mt-8 lg:text-lg 2xl:max-w-2xl 2xl:text-xl">
+              <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/75 sm:mt-7 lg:mt-8 lg:text-lg 2xl:max-w-2xl 2xl:text-xl">
                 {hero.body}
               </p>
 
-              <div className="motion-safe-fade-up mt-6 flex w-full flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:flex-wrap sm:items-center sm:mt-7 lg:mt-10">
+              <div className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center lg:mt-10">
                 <Button
                   asChild
                   variant="gold"
@@ -78,27 +78,37 @@ export function HeroSection() {
                   className="w-full sm:w-auto"
                 >
                   <Link href="/book">
-                    Free books health check
+                    {hero.callLabel}
                     <ArrowUpRight className="h-5 w-5" />
                   </Link>
                 </Button>
+                {/*
+                  The quiet variant is drawn for paper. On the navy it needs a
+                  light hairline and a light label, so it is styled inline
+                  rather than adding a fifth button variant used once.
+                */}
                 <Button
                   asChild
-                  variant="quiet"
                   size="cta-lg"
-                  className="w-full sm:w-auto"
+                  variant="ghost"
+                  className="w-full border border-primary-foreground/30 text-primary-foreground hover:border-primary-foreground/60 hover:bg-primary-foreground/8 hover:text-primary-foreground sm:w-auto"
                 >
-                  <Link href="/services">See what we run</Link>
+                  <Link href="/#tools">Free books health check</Link>
                 </Button>
               </div>
+
+              <p className="mt-5 flex items-center gap-2.5 text-sm text-primary-foreground/60">
+                <Check className="h-4 w-4 shrink-0 text-accent" aria-hidden />
+                {hero.callNote}
+              </p>
             </div>
 
             {/*
-              The document a client actually receives, in place of the stock
-              photograph this replaced. Below md it moves under the hero so
-              the first screen stays one screen.
+              The only light object on the screen. It is what a client actually
+              receives, so it earns the emphasis that a stock photograph in the
+              same slot would have borrowed.
             */}
-            <div className="motion-safe-fade-up hidden min-w-0 [animation-delay:200ms] md:col-span-5 md:block">
+            <div className="hidden min-w-0 md:col-span-5 md:block">
               <CloseReportCard className="ml-auto w-full max-w-sm lg:max-w-none" />
             </div>
           </div>
@@ -106,31 +116,25 @@ export function HeroSection() {
       </section>
 
       {/*
-        Phones get the document immediately under the fold. Padding is kept
-        tight on purpose: the hero already owns a full screen, so anything
-        here should meet the reader the moment they start scrolling rather
-        than after another band of white.
+        Phones get the document immediately under the fold, on paper, so it
+        reads as the first thing the site hands over rather than more hero.
       */}
       <div className="border-b border-border md:hidden">
-        <SiteShell className="pt-5 pb-8">
+        <SiteShell className="pt-6 pb-9">
           <CloseReportCard />
         </SiteShell>
       </div>
 
       {/*
-        The facts run inline inside a sentence rather than as a four-up grid
-        of oversized figures. The claims are the same; the big-number/small-
-        label metric template is not a structure this page earns.
+        The facts run inline inside a sentence rather than as a four-up grid of
+        oversized figures. Same claims, without the metric-tile template.
       */}
-      <div className="surface-ink-deep grain relative overflow-hidden">
-        <SiteShell className="relative z-2 py-10 sm:py-12">
-          <p className="max-w-4xl font-display text-lg leading-relaxed text-primary-foreground/80 sm:text-xl lg:text-2xl">
+      <div className="surface-wash-deep border-b border-border">
+        <SiteShell className="py-10 sm:py-12">
+          <p className="max-w-4xl font-display text-lg leading-relaxed text-ink/75 sm:text-xl lg:text-2xl">
             {statLine.map((part) =>
               part.strong ? (
-                <strong
-                  key={part.text}
-                  className="font-semibold text-primary-foreground"
-                >
+                <strong key={part.text} className="font-semibold text-ink">
                   {part.text}
                 </strong>
               ) : (
@@ -141,7 +145,7 @@ export function HeroSection() {
         </SiteShell>
       </div>
 
-      <CredentialsMarquee variant="strip" />
+      <CredentialsMarquee />
     </>
   );
 }

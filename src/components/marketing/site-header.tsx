@@ -25,17 +25,27 @@ import { cn } from "@/lib/utils";
  * only — everything else is a section of the homepage now — and the booking
  * action sits in the CTA rather than competing as a nav item.
  */
-export function SiteHeader() {
+export function SiteHeader({ onDark = false }: { onDark?: boolean } = {}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   const linkClass = (href: string) =>
     cn(
-      "relative py-1 text-sm font-medium transition-colors hover:text-foreground",
+      "relative py-1 text-sm font-medium transition-colors",
       "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100",
-      pathname === href
-        ? "text-foreground after:scale-x-100"
-        : "text-muted-foreground"
+      onDark
+        ? cn(
+            "hover:text-primary-foreground",
+            pathname === href
+              ? "text-primary-foreground after:scale-x-100"
+              : "text-primary-foreground/70"
+          )
+        : cn(
+            "hover:text-foreground",
+            pathname === href
+              ? "text-foreground after:scale-x-100"
+              : "text-muted-foreground"
+          )
     );
 
   return (
@@ -46,8 +56,13 @@ export function SiteHeader() {
           className="group flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {/* Larger than a utility header mark: this is the hero's wordmark. */}
+          {/*
+            The reversed mark is the client's own logo with the navy ink
+            mapped to white and the gold left exactly as it is — the navy
+            wordmark would be all but invisible on a navy ground.
+          */}
           <Image
-            src="/brand/logo.png"
+            src={onDark ? "/brand/logo-reversed.png" : "/brand/logo.png"}
             alt="Fincera Accounting"
             width={420}
             height={120}
@@ -75,9 +90,17 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-            className="font-mono-stat inline-flex min-h-11 items-center gap-2 rounded-sm text-xs text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={cn(
+              "font-mono-stat inline-flex min-h-11 items-center gap-2 rounded-sm text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              onDark
+                ? "text-primary-foreground/70 hover:text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
+            )}
           >
-            <Phone className="h-3.5 w-3.5 text-primary" aria-hidden />
+            <Phone
+              className={cn("h-3.5 w-3.5", onDark ? "text-accent" : "text-primary")}
+              aria-hidden
+            />
             {siteConfig.phone}
           </a>
           <Button asChild variant="gold" size="cta" className="h-11">
@@ -91,7 +114,10 @@ export function SiteHeader() {
               variant="ghost"
               size="icon"
               aria-label="Open menu"
-              className="min-h-11 min-w-11"
+              className={cn(
+                "min-h-11 min-w-11",
+                onDark && "text-primary-foreground hover:bg-primary-foreground/10"
+              )}
             >
               <Menu className="h-5 w-5" />
             </Button>

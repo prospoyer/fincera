@@ -23,7 +23,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="surface-wash section-pad scroll-mt-8"
+      className="surface-wash-deep section-pad scroll-mt-8"
     >
       <SiteShell>
         <div className="grid gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">

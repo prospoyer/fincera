@@ -86,15 +86,24 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.035 240);
 
-  --primary: oklch(0.38 0.088 238);
+  /*
+    #013F5C — sampled from the logo, not approximated. White on it is 11.25:1
+    and the logo gold on it is 6.62:1, so the navy can carry either.
+  */
+  --primary: oklch(0.348 0.075 237);
   --primary-foreground: oklch(0.985 0.008 88);
   --secondary: oklch(0.95 0.012 88);
   --secondary-foreground: oklch(0.28 0.05 240);
   --muted: oklch(0.952 0.011 88);
   --muted-foreground: oklch(0.475 0.032 238);
 
-  --accent: oklch(0.79 0.155 78);
-  --accent-foreground: oklch(0.23 0.05 245);
+  /*
+    #FFBB08 — the logo gold. It measures 1.70:1 as text on white, so it is a
+    fill and a mark and never small type on a light ground. Navy on it is
+    6.62:1 and ink on it is 10.31:1, so a gold button can carry either.
+  */
+  --accent: oklch(0.833 0.171 82);
+  --accent-foreground: oklch(0.348 0.075 237);
 
   /* Band tints. Navy-alpha only: rhythm comes from value, not from extra
      hues. Green/clay/cream bands were off-brand and have been removed. */
@@ -322,6 +331,30 @@
     background: var(--paper);
   }
 
+  /*
+    The hero ground: the logo navy, lifted slightly at the top-left and
+    deepened toward the bottom-right so a full-screen band does not read as a
+    flat rectangle of colour. The gold wash is kept far from the copy column.
+  */
+  .hero-navy {
+    background:
+      radial-gradient(
+        ellipse 70% 60% at 82% 6%,
+        oklch(0.833 0.171 82 / 13%) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 90% 80% at 6% 4%,
+        oklch(0.44 0.082 234) 0%,
+        transparent 66%
+      ),
+      linear-gradient(
+        160deg,
+        oklch(0.348 0.075 237) 0%,
+        oklch(0.268 0.062 240) 100%
+      );
+  }
+
   .hero-ambient {
     background:
       radial-gradient(
@@ -464,6 +497,132 @@
   @media (hover: hover) {
     .marquee-mask:hover .animate-marquee {
       animation-play-state: paused;
+    }
+  }
+
+  /* ── Service flow diagram ──────────────────────────────────────────────
+     SVG text cannot inherit Tailwind's utilities, so the diagram's type is
+     declared here against the same scale as the rest of the page. Sizes are
+     in viewBox units: the SVG is 1000 wide and scales with its container, so
+     these behave as fluid type without a single clamp.
+  */
+  .flow-eyebrow {
+    font-family: var(--font-mono-stat, ui-monospace, monospace);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    fill: var(--paper);
+    fill-opacity: 0.45;
+  }
+
+  .flow-node-text {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    fill: var(--paper);
+    fill-opacity: 0.88;
+  }
+
+  .flow-spine-text {
+    font-family: var(--font-display, var(--font-sans));
+    font-size: 16px;
+    font-weight: 500;
+    fill: var(--ink);
+  }
+
+  .flow-spine-text-quiet {
+    fill: var(--paper);
+    fill-opacity: 0.9;
+  }
+
+  /*
+    Labels crossfade when the service changes. The nodes never move — only the
+    words inside them — so switching service cannot shift the diagram or
+    anything under it, and CLS stays at zero.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .service-flow .flow-link {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .service-flow.is-drawn .flow-link {
+      animation: trace 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /*
+      The travelling highlight. A short dash chasing a long gap reads as
+      something moving along the line rather than the line itself blinking.
+    */
+    .service-flow .flow-pulse {
+      opacity: 0;
+    }
+
+    .service-flow.is-drawn .flow-pulse {
+      opacity: 1;
+      stroke-dasharray: 0.06 0.94;
+      animation: flow-drift 4.2s linear infinite;
+    }
+
+    .service-flow .flow-label {
+      animation: flow-label-in 0.42s var(--ease-expo-out) both;
+    }
+  }
+
+  @keyframes flow-drift {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes flow-label-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /*
+    The tagline rule. Draws once on load under the second half of the
+    headline — the client asked for an animated tagline, and a rule that
+    draws is the one treatment that cannot touch the headline's own paint,
+    so the h1 stays the LCP element.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    /*
+      Wiped with scaleX rather than stroke-dashoffset.
+
+      The dash approach broke here: the rule is stretched to the width of a
+      word, so the SVG carries a ~3.8x horizontal and ~1.5x vertical scale.
+      Under that much non-uniform scaling, `pathLength`-normalised dashes plus
+      `non-scaling-stroke` resolve against different lengths in each axis and
+      the line renders in pieces. A transform on the whole element has no such
+      dependency, stays on the compositor, and cannot affect layout.
+    */
+    .tagline-rule {
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: rule-wipe 0.72s cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+    }
+  }
+
+  @keyframes rule-wipe {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .process-spine .spine-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .process-spine.is-drawn .spine-line {
+      animation: trace 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   }
 

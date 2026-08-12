@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Fincera",
   legalName: "Fincera Accounting Services",
   description:
-    "Fincera is a New York-based accounting firm serving founders and property managers across the United States who need a dedicated bookkeeper and CPA oversight, not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
+    "Fincera is a US-wide accounting firm for founders, operators and property managers who need a dedicated bookkeeper and CPA oversight, not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
   url: "https://finceraaccounting.com",
   phone: "(646) 347-4827",
   email: "info@finceraaccounting.com",
@@ -47,9 +47,11 @@ export const siteConfig = {
 export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
 ] as const;
 
 export const footerLinks = [
+  { href: "/blog", label: "Blog" },
   { href: "/resources", label: "Resources" },
   { href: "/pricing", label: "How pricing works" },
   { href: "/#tools", label: "Free tools" },
@@ -64,33 +66,21 @@ export const legalLinks = [
 /** Homepage story beats — narrative, not feature lists */
 export const storyBeats = {
   hero: {
-    title: "Books closed by the 15th.",
     /*
-      Typed and cycled under the fixed first line: the page's one motion
-      moment. Kept short on purpose — the block reserves the tallest phrase to
-      avoid reflow, so a long phrase would leave a visible hole while typing.
+      The client's own positioning line. It is split across two elements so
+      the second half can be the animated half: "precision" is the system,
+      "partnership" is the person, and the whole pitch is that Fincera is both.
     */
-    titleRotating: [
-      "Reviewed by a CPA.",
-      "Ready for a lender.",
-      "Reconciled in full.",
-    ],
+    titleLead: "Where precision",
+    titleAccent: "meets partnership.",
     /*
-      Deliberately not a service list: the services section already carries
-      that, and the stat band below repeats any figure quoted here. This says
-      the one thing nothing else on the page says — who it is for, and what
-      the relationship actually is.
+      What the firm does, in three sentences, in the order a founder cares:
+      who is on your account, who checks the work, and what is covered.
     */
-    body: "The whole back office for founders and property managers who would rather not become their own accountant. One team, one relationship, working inside the software you already use.",
-    /*
-      Hero card. Deliberately a plain statement of what the client receives,
-      not a mock dashboard: the brief rules out fake live metrics and product
-      chrome, and inventing figures like "12/12 reconciled" would be both.
-    */
-    /*
-      Four documents, cycled in the hero. Each carries a plain description of
-      what it is — no figures, because nobody's books have been opened yet.
-    */
+    body: "One dedicated QuickBooks ProAdvisor learns your business inside out. A Big-4 CPA reviews every close before it reaches you. Bookkeeping through payroll, for founders and operators nationwide.",
+    /** The primary action Saad asked to lead with. */
+    callLabel: "Book a 30-minute call with a CPA",
+    callNote: "With a CPA, not a sales rep. No charge, no pitch deck.",
     closeCard: {
       label: "What lands in your inbox",
       period: "By the 15th",
@@ -138,61 +128,6 @@ export const storyBeats = {
       {
         q: "Would a lender trust this in a data room?",
         a: "Reconciled, accrual-ready statements with a CPA's review behind them, in the format diligence expects.",
-      },
-    ],
-  },
-  recognition: {
-    title: "Most weeks start the same way",
-    body: "A founder opens the bank feed, skims unpaid invoices, and wonders whether last month's close is even trustworthy. The business is growing. The books are not.",
-    /*
-      Paired, not two parallel lists. Each entry is one thing that changes, so
-      the markup can put the before and after on the same row and the reader
-      never has to work out which line answers which.
-    */
-    shifts: [
-      {
-        theme: "Cash",
-        before: {
-          title: "Cash feels like a mystery",
-          body: "Money moves. You only learn where it went after the month ends, if then.",
-        },
-        after: {
-          title: "Cash you can act on",
-          body: "Weekly visibility into position and burn without building the spreadsheet yourself.",
-        },
-      },
-      {
-        theme: "Payables & receivables",
-        before: {
-          title: "AP and AR eat the week",
-          body: "Vendors chase you. Clients delay. Nobody owns the aging report.",
-        },
-        after: {
-          title: "Payables and receivables that run",
-          body: "Bills paid on time, invoices chased with a process, aging that stays current.",
-        },
-      },
-      {
-        theme: "Reporting cadence",
-        before: {
-          title: "Reports arrive too late",
-          body: "By the time the P&L lands, the decision you needed it for is already made.",
-        },
-        after: {
-          title: "Close that keeps pace",
-          body: "Statements delivered while the month still matters for pricing, hiring, and runway.",
-        },
-      },
-      {
-        theme: "Your time",
-        before: {
-          title: "You are the bottleneck",
-          body: "Every number still routes through the person who should be selling, hiring, or leading.",
-        },
-        after: {
-          title: "A partner on the books",
-          body: "One accountant who knows your stack, your industry quirks, and your goals.",
-        },
       },
     ],
   },
@@ -461,60 +396,69 @@ export const pricingPreview = {
     "We do not sell packages, so there is no list price to quote you. Five things set the number, we walk all five on a free health check, and the flat monthly rate that comes out of it does not move unless the work does.",
 } as const;
 
-export const edgePillars = [
+export const serviceFlow = [
   {
-    title: "People first",
-    body: "You work with a dedicated bookkeeper who learns your vendors and close rhythm. Software handles the repetitive work; your bookkeeper handles the rest.",
+    slug: "bookkeeping",
+    label: "Bookkeeping",
+    icon: "BookOpen",
+    inputs: ["Bank & card feeds", "Receipts and bills", "Last year's ledger"],
+    outputs: ["Reconciled accounts", "P&L and balance sheet", "A close date you can plan around"],
   },
   {
-    title: "A clear operating rhythm",
-    body: "Kickoff, cleanup if needed, then a steady close cycle. Check-ins match how fast your business moves: weekly when cash is tight, monthly when you are stable.",
+    slug: "accounts-payable",
+    label: "Accounts payable",
+    icon: "Receipt",
+    inputs: ["Vendor bills", "Approval rules", "Payment calendar"],
+    outputs: ["Scheduled payment runs", "AP aging you can act on", "Vendor relationships intact"],
   },
   {
-    title: "Your software, not ours",
-    body: "We work in QuickBooks, AppFolio, Xero, or Wave. We tighten the workflow around what you already use instead of forcing a platform change.",
+    slug: "accounts-receivable",
+    label: "Accounts receivable",
+    icon: "TrendingUp",
+    inputs: ["Contracts and rates", "Billing schedule", "Customer terms"],
+    outputs: ["Invoices out on time", "Disciplined follow-up", "AR aging, oldest first"],
+  },
+  {
+    slug: "payroll",
+    label: "Payroll",
+    icon: "Users",
+    inputs: ["Hours and salaries", "State registrations", "Benefit deductions"],
+    outputs: ["On-time pay runs", "Multi-state filings", "Year-end W-2s and 1099s"],
+  },
+  {
+    slug: "property-management",
+    label: "Property management",
+    icon: "Building2",
+    inputs: ["Rent roll", "Trust & deposit accounts", "Owner agreements"],
+    outputs: ["Owner statements and draws", "Trust accounts reconciled", "CAM true-ups and 1099s"],
+  },
+  {
+    slug: "nonprofit",
+    label: "Nonprofit",
+    icon: "HeartHandshake",
+    inputs: ["Grants and restrictions", "Donations and pledges", "Program budgets"],
+    outputs: ["Fund accounting that holds", "Restriction tracking", "Board and Form 990 pack"],
+  },
+  {
+    slug: "fractional-cfo",
+    label: "Fractional CFO",
+    icon: "LineChart",
+    inputs: ["Clean monthly books", "Hiring and growth plan", "Runway questions"],
+    outputs: ["Cash forecast", "KPI package", "Board-ready narrative"],
   },
 ] as const;
 
-export const caseStudies = [
+export type ServiceFlow = (typeof serviceFlow)[number];
+
+/** The two constants in the middle of the diagram, whatever the service. */
+export const serviceFlowSpine = [
   {
-    industry: "E-Commerce",
-    problem:
-      "Hundreds of daily channel transactions left cash position unclear and month-end always late.",
-    solution:
-      "Automated reconciliation, channel-aware reporting, and a weekly cash snapshot the founder could trust.",
-    result:
-      "Books stayed investor-ready. The operator stopped guessing where the week's cash had gone.",
-    quote:
-      "For the first time, I feel fully in control of my numbers—and that peace of mind is priceless.",
-    author: "Rana Mujtaba",
-    role: "E-commerce operator",
+    title: "Your dedicated bookkeeper",
+    body: "A QuickBooks ProAdvisor who learns your vendors, your rhythm and your quirks. The same person, every month.",
   },
   {
-    industry: "Nonprofit",
-    problem:
-      "Restricted funds and grant tracking created board-report delays and compliance anxiety.",
-    solution:
-      "Nonprofit chart of accounts, restricted-fund workflows, and an audit-minded monthly close.",
-    result:
-      "Board packages arrived on time with a clear story for every donor dollar.",
-    quote:
-      "They're knowledgeable, reliable, and always go the extra mile. Highly recommend their nonprofit bookkeeping services.",
-    author: "Arthur and Tracy Cutler",
-    role: "Nonprofit President & CEO",
-  },
-  {
-    industry: "Small Business",
-    problem:
-      "The founder was still the close process, pulling every number while trying to grow the firm.",
-    solution:
-      "A dedicated bookkeeper, a simple KPI pack, and monthly reporting ready for advisory conversations.",
-    result:
-      "Hours returned to selling and hiring without giving up financial discipline.",
-    quote:
-      "I finally have time to focus on my business instead of stressing over numbers. Great team.",
-    author: "Muhammad Umar",
-    role: "Small Business Owner",
+    title: "Big-4 CPA review",
+    body: "Checked before it reaches you, with anything material flagged in plain language.",
   },
 ] as const;
 
@@ -620,17 +564,42 @@ export const pricingFactors = [
   },
 ] as const;
 
-export const founder = {
-  name: "Hamza K.",
-  role: "Founder & CPA",
-  credentials: "Ex Ernst & Young · CPA · Accounting & Finance",
-  bio: "Hamza spent more than a decade in accounting—including Big-4 work at Ernst & Young—before building Fincera for operators who needed a partner, not a portal. He leads with the same standard he used in large firms: accurate books, clear communication, and systems that survive growth. Clients in real estate, hospitality, healthcare, nonprofits, and professional services work with his team for clarity they can take to a board or a bank.",
+/*
+  The standard every engagement is held to.
+
+  This replaced a founder block built around one named person. The claim the
+  firm actually wants to make is about the review discipline, not about who
+  runs it — and a page that leans on a single name reads smaller than a firm
+  that can say the standard holds regardless of who is on the file.
+*/
+export const reviewStandard = {
+  title: "Every close is signed off by a Big-4 CPA.",
+  body: "Your bookkeeper does the day-to-day. A CPA trained in Big-4 review checks it before it reaches you — the same discipline used on audits, applied to a small company's month end.",
+  pillars: [
+    {
+      title: "One person, not a queue",
+      body: "A dedicated QuickBooks ProAdvisor who learns your vendors, your payroll rhythm and the questions you ask every month. You email a person, not a shared inbox.",
+    },
+    {
+      title: "A close date you can plan around",
+      body: "Kickoff, cleanup where it is needed, then a steady cycle. Statements land on the same date each month, so the number you act on is never last quarter's.",
+    },
+    {
+      title: "Your software, not ours",
+      body: "QuickBooks, Xero, Wave, AppFolio, Buildium. We tighten the workflow around what your team already opens instead of charging you to migrate.",
+    },
+    {
+      title: "Reviewed before you see it",
+      body: "Anything material is flagged in plain language by the CPA who signed the close off, ahead of the meeting where it would otherwise surface.",
+    },
+  ],
   specializations: [
-    "Real estate",
+    "Real estate & property management",
+    "E-commerce",
+    "Nonprofits",
     "Hospitality",
     "Medical",
-    "Nonprofits",
-    "Law firms",
+    "Professional services",
   ],
 } as const;
 

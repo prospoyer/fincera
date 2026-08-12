@@ -7,7 +7,7 @@ export const seoConfig = {
   defaultOgImageAlt: `${siteConfig.name} — Dedicated bookkeeping and CPA oversight for US businesses`,
   twitterCard: "summary_large_image" as const,
   /*
-    Local and national intent both kept. The firm is New York-based but serves
+    National intent leads, local intent kept. The firm has a New York office but serves
     the whole US, so dropping the city terms would lose the local pack while
     dropping the national terms would understate the service area.
   */

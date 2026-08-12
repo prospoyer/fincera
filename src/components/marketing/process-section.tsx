@@ -1,59 +1,69 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { processSteps } from "@/lib/site-config";
+import { StepVignette } from "@/components/graphics/step-vignette";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { cn } from "@/lib/utils";
 
 /*
-  Node positions along the onboarding path (viewBox 1000 x 120).
+  Node positions along the path (viewBox 1000 x 120).
 
-  The line climbs and then flattens, because that is what the engagement does:
-  four stages of setup and then a level state you stay in. The last two nodes
-  sit almost at the same height on purpose — "ongoing partnership" is not a
-  further ascent, and drawing it as one would promise something the firm does
-  not sell.
+  The line climbs then levels off, because that is what the engagement does:
+  four stages of setup and then a state you stay in. The last two nodes sit at
+  almost the same height on purpose — "ongoing partnership" is not a further
+  ascent, and drawing it as one would promise something the firm does not sell.
 */
 const NODES = [
-  { x: 42, y: 96 },
-  { x: 262, y: 79 },
-  { x: 494, y: 55 },
-  { x: 738, y: 31 },
-  { x: 958, y: 24 },
+  { x: 60, y: 96 },
+  { x: 275, y: 79 },
+  { x: 500, y: 55 },
+  { x: 725, y: 31 },
+  { x: 940, y: 24 },
 ];
 
 const PATH = `M${NODES.map((n) => `${n.x} ${n.y}`).join(" L")}`;
 
+/** How long a step holds before the timeline moves on, in milliseconds. */
+const DWELL = 5200;
+
 /**
- * How the first month goes, with the sequence drawn rather than numbered.
+ * The path to clean books — one step at a time.
  *
- * The spine is the graphic and the navigation at once. Every step is still
- * rendered in full underneath it, so nothing is hidden behind a click: the
- * nodes track which step is in view as the reader scrolls, and clicking one
- * moves to that step. Panels that swap on click would have kept four fifths of
- * this section out of the initial HTML for a crawler, which is a poor trade
- * for a graphic.
+ * The previous version listed all five steps down the page beneath a
+ * decorative spine, so the section stated its content twice: once as node
+ * labels, once as a full list directly under them. Now the spine is the
+ * control and there is a single panel below it. Clicking a node shows that
+ * step; left alone, the timeline advances itself so a reader who never touches
+ * it still sees all five.
  *
- * The numbers stay because the sequence *is* the information here — the
- * order of these five is the whole claim.
+ * Every panel stays mounted, stacked in one grid cell. That does two jobs at
+ * once: the tallest panel sets the height, so changing step cannot move the
+ * page by a pixel, and all five bodies are in the served HTML rather than
+ * behind a click. Inactive panels are `aria-hidden` and `inert`, so assistive
+ * tech and keyboard focus only ever meet the live one.
  *
- * No entrance animation on the list. The spine draws itself once when it
- * reaches the viewport and that is the section's whole motion budget.
+ * Autoplay stops for good the moment the reader takes control — a timeline
+ * that keeps moving after you have clicked is fighting you — and never starts
+ * under `prefers-reduced-motion`.
  */
 export function ProcessSection() {
   const [active, setActive] = useState(0);
   const [drawn, setDrawn] = useState(false);
+  const [autoplay, setAutoplay] = useState(false);
   const spineRef = useRef<HTMLDivElement>(null);
-  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const tabRefs = useRef(new Map<number, HTMLButtonElement | null>());
 
   /*
-    Draw the spine when it arrives, not on mount. `is-visible` is the same
-    class `Reveal` uses, so the field and the spine share one CSS contract.
-
-    No reduced-motion branch is needed: the dash offset that hides an undrawn
-    path is declared only inside `prefers-reduced-motion: no-preference`, so
-    under `reduce` the spine is already complete whether the class lands or not.
+    Draw the spine, and start the clock, when the section arrives rather than
+    on mount — otherwise a reader who scrolls slowly meets step four with no
+    idea there were three before it.
   */
   useEffect(() => {
     const node = spineRef.current;
@@ -61,222 +71,267 @@ export function ProcessSection() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setDrawn(true);
-          observer.disconnect();
+        if (!entry?.isIntersecting) return;
+        setDrawn(true);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setAutoplay(true);
         }
+        observer.disconnect();
       },
-      { rootMargin: "0px 0px -15% 0px" }
+      { rootMargin: "0px 0px -20% 0px" }
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
-  /*
-    The active node follows the reading position rather than a click, so the
-    spine stays truthful for the majority of readers who never touch it. A
-    generous top margin means a step counts as "current" while it occupies the
-    upper half of the viewport, which is where people actually read.
-  */
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .map((e) => Number((e.target as HTMLElement).dataset.index));
-        if (visible.length) setActive(Math.min(...visible));
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: 0 }
+    if (!autoplay) return;
+    const id = window.setTimeout(
+      () => setActive((i) => (i + 1) % processSteps.length),
+      DWELL
     );
+    return () => window.clearTimeout(id);
+  }, [autoplay, active]);
 
-    for (const el of stepRefs.current) if (el) observer.observe(el);
-    return () => observer.disconnect();
+  /** Any deliberate choice ends autoplay for the rest of the session. */
+  const choose = useCallback((index: number) => {
+    setAutoplay(false);
+    setActive(index);
   }, []);
 
-  const goTo = (index: number) => {
-    setActive(index);
-    stepRefs.current[index]?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "center",
-    });
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = processSteps.length - 1;
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        next = index === last ? 0 : index + 1;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        next = index === 0 ? last : index - 1;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = last;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    choose(next);
+    tabRefs.current.get(next)?.focus();
   };
 
   return (
-    <section
-      className="surface-wash-deep section-pad"
-      aria-labelledby="process-heading"
-    >
+    <section className="surface-wash section-pad" aria-labelledby="process-heading">
       <SiteShell>
         <div className="max-w-3xl">
-          <h2
-            id="process-heading"
-            className="display-lg font-display text-balance"
-          >
-            How the first month actually goes.
+          <h2 id="process-heading" className="display-lg font-display text-balance">
+            The path to clean books.
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/70 sm:text-lg">
-            Most clients are live within a few business days. If cleanup is
-            needed, it is scoped and priced at the start — not discovered
-            halfway through.
+            Five steps, most of them ours. Live within a few business days, and
+            if cleanup is needed it is scoped and priced up front rather than
+            discovered halfway through.
           </p>
         </div>
 
-        {/*
-          The spine is decoration plus a shortcut, never the only way through.
-          It is hidden below 768 where five labels cannot sit side by side
-          without stacking into illegibility; the list below carries everything
-          at every width.
-        */}
-        <div ref={spineRef} className="relative mt-14 hidden pt-8 md:block">
-          <svg
-            viewBox="0 0 1000 120"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            focusable="false"
-            className={cn("close-cycle-field block h-24 w-full lg:h-28", drawn && "is-visible")}
-          >
-            <defs>
-              <linearGradient id="spine-fill" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stopColor="var(--primary)" stopOpacity="0" />
-                <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.09" />
-              </linearGradient>
-            </defs>
+        <div
+          ref={spineRef}
+          role="tablist"
+          aria-label="Onboarding steps"
+          className="mt-14 sm:mt-16"
+        >
+          {/* ── Spine, md and up ─────────────────────────────────────── */}
+          <div className="relative hidden pt-12 md:block">
+            <svg
+              viewBox="0 0 1000 120"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+              className={cn("process-spine block h-24 w-full lg:h-28", drawn && "is-drawn")}
+            >
+              <defs>
+                <linearGradient id="spine-fill" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor="var(--primary)" stopOpacity="0" />
+                  <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.1" />
+                </linearGradient>
+              </defs>
+              <path d={`${PATH} L1000 120 L0 120 Z`} fill="url(#spine-fill)" />
+              <path
+                d={PATH}
+                fill="none"
+                stroke="var(--primary)"
+                strokeOpacity="0.28"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                pathLength={1}
+                className="spine-line"
+              />
+              {/*
+                The travelled portion, laid over the full line and revealed to
+                the active step. Only `stroke-dashoffset` changes, so the
+                progress animates without touching layout.
+              */}
+              <path
+                d={PATH}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                pathLength={1}
+                style={{
+                  strokeDasharray: 1,
+                  strokeDashoffset: 1 - active / (processSteps.length - 1),
+                  transition: "stroke-dashoffset 700ms cubic-bezier(0.16,1,0.3,1)",
+                }}
+              />
+            </svg>
 
-            <path
-              d={`${PATH} L1000 120 L0 120 Z`}
-              fill="url(#spine-fill)"
-              className="cycle-close"
-              style={{ animationDelay: "900ms", animationDuration: "0.8s" }}
-            />
-            <path
-              d={PATH}
-              fill="none"
-              stroke="var(--primary)"
-              strokeOpacity="0.32"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              pathLength={1}
-              className="cycle-rule"
-              style={{ animationDuration: "1.6s" }}
-            />
-          </svg>
+            <div className="absolute inset-x-0 bottom-0 top-12">
+              {processSteps.map((step, index) => {
+                const isActive = index === active;
+                const isDone = index < active;
+                return (
+                  <button
+                    key={step.title}
+                    ref={(node) => {
+                      tabRefs.current.set(index, node);
+                    }}
+                    role="tab"
+                    type="button"
+                    id={`step-tab-${index}`}
+                    aria-selected={isActive}
+                    aria-controls={`step-panel-${index}`}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => choose(index)}
+                    onKeyDown={(event) => onKeyDown(event, index)}
+                    className="group absolute -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                    style={{
+                      left: `${(NODES[index].x / 1000) * 100}%`,
+                      top: `${(NODES[index].y / 120) * 100}%`,
+                    }}
+                  >
+                    <span className="relative grid h-12 w-12 place-items-center">
+                      {isActive && autoplay ? (
+                        <span
+                          className="animate-pulse-ring absolute h-7 w-7 rounded-full bg-accent/40"
+                          aria-hidden
+                        />
+                      ) : null}
+                      <span
+                        className={cn(
+                          "font-mono-stat relative grid h-8 w-8 place-items-center rounded-full border text-xs transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                          isActive
+                            ? "scale-110 border-accent bg-accent text-accent-foreground"
+                            : isDone
+                              ? "border-primary/50 bg-card text-primary"
+                              : "border-ink/20 bg-card text-ink/50 group-hover:border-primary/45 group-hover:text-primary"
+                        )}
+                        aria-hidden
+                      >
+                        {index + 1}
+                      </span>
+                    </span>
+                    {/*
+                      Labels alternate above and below the line. Five on one
+                      baseline collide before 1280 — the path climbs 72 units
+                      across the band, so a fixed side leaves the later labels
+                      overlapping the earlier ones.
+                    */}
+                    <span
+                      className={cn(
+                        "absolute left-1/2 w-max max-w-[9.5rem] -translate-x-1/2 text-center text-xs leading-tight transition-colors duration-300 lg:text-sm",
+                        index % 2 === 0 ? "bottom-full mb-2.5" : "top-full mt-2.5",
+                        isActive ? "font-medium text-ink" : "text-ink/55 group-hover:text-ink/80"
+                      )}
+                    >
+                      {step.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          <div className="absolute inset-x-0 bottom-0 top-8">
+          {/* ── Chip rail, below md ──────────────────────────────────── */}
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {processSteps.map((step, index) => {
               const isActive = index === active;
-              const isDone = index < active;
               return (
                 <button
                   key={step.title}
-                  type="button"
-                  onClick={() => goTo(index)}
-                  aria-label={`Go to step ${index + 1}, ${step.title}`}
-                  aria-current={isActive ? "step" : undefined}
-                  className="group absolute -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                  style={{
-                    left: `${(NODES[index].x / 1000) * 100}%`,
-                    top: `${(NODES[index].y / 120) * 100}%`,
+                  ref={(node) => {
+                    if (window.innerWidth < 768) tabRefs.current.set(index, node);
                   }}
+                  role="tab"
+                  type="button"
+                  id={`step-chip-${index}`}
+                  aria-selected={isActive}
+                  aria-controls={`step-panel-${index}`}
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => choose(index)}
+                  onKeyDown={(event) => onKeyDown(event, index)}
+                  className={cn(
+                    "flex min-h-11 shrink-0 items-center gap-2.5 rounded-full border px-4 text-sm whitespace-nowrap transition-colors duration-300",
+                    "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    isActive
+                      ? "border-accent bg-accent text-accent-foreground"
+                      : "border-ink/15 bg-card text-ink/65"
+                  )}
                 >
-                  <span className="relative grid h-11 w-11 place-items-center">
-                    {isActive ? (
-                      <span
-                        className="animate-pulse-ring absolute h-6 w-6 rounded-full bg-accent/45"
-                        aria-hidden
-                      />
-                    ) : null}
-                    <span
-                      className={cn(
-                        "font-mono-stat relative grid h-7 w-7 place-items-center rounded-full border text-[0.65rem] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                        isActive
-                          ? "scale-110 border-accent bg-accent text-accent-foreground"
-                          : isDone
-                            ? "border-primary/45 bg-card text-primary"
-                            : "border-ink/20 bg-card text-ink/45 group-hover:border-primary/40 group-hover:text-primary"
-                      )}
-                      aria-hidden
-                    >
-                      {isDone ? <Check className="h-3 w-3" /> : index + 1}
-                    </span>
-                  </span>
-                  <span
-                    className={cn(
-                      "eyebrow absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap transition-colors duration-300",
-                      isActive
-                        ? "text-ink"
-                        : "text-ink/45 group-hover:text-ink/70"
-                    )}
-                    aria-hidden
-                  >
-                    {step.title}
-                  </span>
+                  <span className="font-mono-stat text-xs">{index + 1}</span>
+                  {step.title}
                 </button>
               );
             })}
           </div>
-
-          <div className="mt-4 flex items-center justify-between border-t border-ink/12 pt-3">
-            <span className="eyebrow text-ink/45">Discovery call</span>
-            <span className="eyebrow text-ink/45">Steady close</span>
-          </div>
         </div>
 
-        {/* role="list" survives the `list-style: none` in Tailwind's reset —
-            Safari drops list semantics without it. */}
-        <ol role="list" className="mt-12 md:mt-16">
+        <div className="mt-10 grid sm:mt-12">
           {processSteps.map((step, index) => {
-            const isLast = index === processSteps.length - 1;
+            const isActive = index === active;
             return (
-              <li
+              <div
                 key={step.title}
-                data-index={index}
-                ref={(node) => {
-                  stepRefs.current[index] = node;
-                }}
+                id={`step-panel-${index}`}
+                role="tabpanel"
+                aria-labelledby={`step-tab-${index}`}
+                aria-hidden={!isActive}
+                inert={!isActive}
                 className={cn(
-                  "relative flex scroll-mt-28 gap-4 sm:gap-7",
-                  index > 0 && "pt-2",
-                  isLast ? "pb-0" : "pb-10"
+                  "col-start-1 row-start-1 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                  isActive ? "opacity-100" : "pointer-events-none opacity-0"
                 )}
               >
-                {isLast ? null : (
-                  <span
-                    className="absolute inset-y-0 left-[1.25rem] w-px bg-ink/15 sm:left-[1.6875rem]"
+                <div className="tile flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:gap-10 sm:p-8 lg:gap-14 lg:p-10">
+                  <div
+                    className="h-20 w-20 shrink-0 text-primary sm:h-24 sm:w-24 lg:h-28 lg:w-28"
                     aria-hidden
-                  />
-                )}
-                <span
-                  className={cn(
-                    // 40px at phone widths so the copy column keeps its
-                    // measure; 54px from 640 up where there is room.
-                    "font-mono-stat relative z-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xs transition-colors duration-500 sm:h-13.5 sm:w-13.5 sm:text-sm",
-                    // The last step is the state you stay in, not a stage you
-                    // pass through. Gold as a fill marks it; it is never text.
-                    isLast
-                      ? "border-accent bg-accent text-accent-foreground"
-                      : index === active
-                        ? "border-primary/50 bg-card text-primary"
-                        : "border-ink/15 bg-card text-primary"
-                  )}
-                  aria-hidden
-                >
-                  {step.step}
-                </span>
-                <div className="min-w-0 pt-2">
-                  <h3 className="display-md font-display text-balance">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-ink/70 lg:text-lg">
-                    {step.body}
-                  </p>
+                  >
+                    <StepVignette index={index} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono-stat text-xs text-primary/70">
+                      Step {index + 1} of {processSteps.length}
+                    </p>
+                    <h3 className="display-md mt-2 font-display text-balance">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-ink/70 lg:text-lg">
+                      {step.body}
+                    </p>
+                  </div>
                 </div>
-              </li>
+              </div>
             );
           })}
-        </ol>
+        </div>
       </SiteShell>
     </section>
   );
