@@ -1,6 +1,5 @@
 import { storyBeats } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { CloseCycleField } from "@/components/graphics/close-cycle-field";
 
 const { founderQuestions } = storyBeats;
 
@@ -22,8 +21,6 @@ export function FounderQuestionsSection() {
       className="surface-ink-deep grain relative overflow-hidden section-pad"
       aria-labelledby="founder-questions-heading"
     >
-      <CloseCycleField uid="questions" tone="ink" trigger="scroll" className="h-[46%]" />
-
       <SiteShell className="relative z-2">
         <div className="max-w-3xl">
           <h2

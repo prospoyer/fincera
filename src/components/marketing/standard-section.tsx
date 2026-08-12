@@ -18,7 +18,7 @@ import { SiteShell } from "@/components/marketing/site-shell";
  */
 export function StandardSection() {
   return (
-    <section className="section-pad" aria-labelledby="standard-heading">
+    <section className="surface-wash section-pad" aria-labelledby="standard-heading">
       <SiteShell>
         <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-16">
           <div className="lg:col-span-5">

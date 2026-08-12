@@ -86,24 +86,15 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.035 240);
 
-  /*
-    #013F5C — sampled from the logo, not approximated. White on it is 11.25:1
-    and the logo gold on it is 6.62:1, so the navy can carry either.
-  */
-  --primary: oklch(0.348 0.075 237);
+  --primary: oklch(0.38 0.088 238);
   --primary-foreground: oklch(0.985 0.008 88);
   --secondary: oklch(0.95 0.012 88);
   --secondary-foreground: oklch(0.28 0.05 240);
   --muted: oklch(0.952 0.011 88);
   --muted-foreground: oklch(0.475 0.032 238);
 
-  /*
-    #FFBB08 — the logo gold. It measures 1.70:1 as text on white, so it is a
-    fill and a mark and never small type on a light ground. Navy on it is
-    6.62:1 and ink on it is 10.31:1, so a gold button can carry either.
-  */
-  --accent: oklch(0.833 0.171 82);
-  --accent-foreground: oklch(0.348 0.075 237);
+  --accent: oklch(0.79 0.155 78);
+  --accent-foreground: oklch(0.23 0.05 245);
 
   /* Band tints. Navy-alpha only: rhythm comes from value, not from extra
      hues. Green/clay/cream bands were off-brand and have been removed. */
@@ -139,7 +130,7 @@
   }
 
   html {
-    @apply font-sans;
+    @apply bg-background font-sans;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -150,7 +141,9 @@
   }
 
   body {
-    @apply min-h-full overflow-x-hidden bg-background text-foreground antialiased;
+    @apply min-h-full overflow-x-hidden text-foreground antialiased;
+    /* Transparent, so the fixed grid below it is visible over html's colour. */
+    background: transparent;
   }
 
   /*
@@ -162,10 +155,21 @@
     content: "";
     position: fixed;
     inset: 0;
-    z-index: 1;
+    z-index: -1;
     pointer-events: none;
-    opacity: 0.062;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
+    /*
+      A fine grid rather than film grain.
+
+      Fixed to the viewport, so it does not scroll with the content and reads
+      as a surface the page sits on. The same 44px module is used by the grid
+      inside the dark bands, and that one is `background-attachment: fixed`
+      too — which is what keeps the two in phase as you scroll, instead of the
+      lines drifting apart at every band boundary.
+    */
+    background-image:
+      linear-gradient(to right, oklch(0.38 0.088 238 / 4.5%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.38 0.088 238 / 4.5%) 1px, transparent 1px);
+    background-size: 44px 44px;
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -331,30 +335,6 @@
     background: var(--paper);
   }
 
-  /*
-    The hero ground: the logo navy, lifted slightly at the top-left and
-    deepened toward the bottom-right so a full-screen band does not read as a
-    flat rectangle of colour. The gold wash is kept far from the copy column.
-  */
-  .hero-navy {
-    background:
-      radial-gradient(
-        ellipse 70% 60% at 82% 6%,
-        oklch(0.833 0.171 82 / 13%) 0%,
-        transparent 60%
-      ),
-      radial-gradient(
-        ellipse 90% 80% at 6% 4%,
-        oklch(0.44 0.082 234) 0%,
-        transparent 66%
-      ),
-      linear-gradient(
-        160deg,
-        oklch(0.348 0.075 237) 0%,
-        oklch(0.268 0.062 240) 100%
-      );
-  }
-
   .hero-ambient {
     background:
       radial-gradient(
@@ -476,10 +456,14 @@
     pointer-events: none;
     position: absolute;
     inset: 0;
-    opacity: 0.045;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-    z-index: 1;
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 5.5%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 5.5%) 1px, transparent 1px);
+    background-size: 44px 44px;
+    /* Phase-locked to the body grid, which is fixed to the viewport. */
+    background-attachment: fixed;
+    /* Above the band's own colour, below everything written on it. */
+    z-index: 0;
   }
 
   /* ---------------------------------------------------------------------
@@ -623,6 +607,55 @@
 
     .process-spine.is-drawn .spine-line {
       animation: trace 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  /*
+    Trust lanes. Static and wrapped by default so the section has a height
+    before any script runs; the animated rails take over only where motion is
+    welcome. Each lane sets its own duration and direction inline, which is
+    the whole point — one shared speed reads as a widget.
+  */
+  .lane-static {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .lane-animated {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lane-static {
+      display: none;
+    }
+
+    .lane-animated {
+      display: block;
+    }
+
+    .lane-track {
+      animation-name: marquee;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .lane-animated:hover .lane-track {
+      animation-play-state: paused;
+    }
+  }
+
+  /*
+    The autoplay countdown on the live timeline node. Draws once per step and
+    is re-keyed on change, so it always starts from empty.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .step-countdown {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation-name: trace;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
     }
   }
 

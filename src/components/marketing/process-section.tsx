@@ -84,6 +84,16 @@ export function ProcessSection() {
     return () => observer.disconnect();
   }, []);
 
+  /*
+    Keep the live chip in view. The rail scrolls horizontally on a phone, so
+    an autoplay advance could otherwise move to a step the reader cannot see.
+    `nearest` means it only scrolls when it has to.
+  */
+  useEffect(() => {
+    const chip = document.getElementById(`step-chip-${active}`);
+    chip?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+  }, [active]);
+
   useEffect(() => {
     if (!autoplay) return;
     const id = window.setTimeout(
@@ -126,7 +136,7 @@ export function ProcessSection() {
   };
 
   return (
-    <section className="surface-wash section-pad" aria-labelledby="process-heading">
+    <section className="surface-wash-deep section-pad" aria-labelledby="process-heading">
       <SiteShell>
         <div className="max-w-3xl">
           <h2 id="process-heading" className="display-lg font-display text-balance">
@@ -219,10 +229,25 @@ export function ProcessSection() {
                   >
                     <span className="relative grid h-12 w-12 place-items-center">
                       {isActive && autoplay ? (
-                        <span
-                          className="animate-pulse-ring absolute h-7 w-7 rounded-full bg-accent/40"
+                        <svg
+                          viewBox="0 0 44 44"
+                          className="absolute h-11 w-11 -rotate-90"
                           aria-hidden
-                        />
+                        >
+                          <circle
+                            cx="22"
+                            cy="22"
+                            r="19"
+                            fill="none"
+                            stroke="var(--accent)"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            pathLength={1}
+                            className="step-countdown"
+                            style={{ animationDuration: `${DWELL}ms` }}
+                            key={active}
+                          />
+                        </svg>
                       ) : null}
                       <span
                         className={cn(
@@ -305,8 +330,11 @@ export function ProcessSection() {
                 aria-hidden={!isActive}
                 inert={!isActive}
                 className={cn(
-                  "col-start-1 row-start-1 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                  isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                  "col-start-1 row-start-1 motion-safe:transition-[opacity,transform]",
+                  "motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]",
+                  isActive
+                    ? "opacity-100 motion-safe:translate-y-0 motion-safe:delay-150 motion-safe:duration-500"
+                    : "pointer-events-none opacity-0 motion-safe:translate-y-3 motion-safe:duration-200"
                 )}
               >
                 <div className="tile flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:gap-10 sm:p-8 lg:gap-14 lg:p-10">

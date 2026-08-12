@@ -56,13 +56,8 @@ export function SiteHeader({ onDark = false }: { onDark?: boolean } = {}) {
           className="group flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {/* Larger than a utility header mark: this is the hero's wordmark. */}
-          {/*
-            The reversed mark is the client's own logo with the navy ink
-            mapped to white and the gold left exactly as it is — the navy
-            wordmark would be all but invisible on a navy ground.
-          */}
           <Image
-            src={onDark ? "/brand/logo-reversed.png" : "/brand/logo.png"}
+            src="/brand/logo.png"
             alt="Fincera Accounting"
             width={420}
             height={120}

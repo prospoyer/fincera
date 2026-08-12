@@ -77,7 +77,7 @@ export const storyBeats = {
       What the firm does, in three sentences, in the order a founder cares:
       who is on your account, who checks the work, and what is covered.
     */
-    body: "One dedicated QuickBooks ProAdvisor learns your business inside out. A Big-4 CPA reviews every close before it reaches you. Bookkeeping through payroll, for founders and operators nationwide.",
+    body: "From bookkeeping to payroll, one dedicated QuickBooks ProAdvisor learns your business inside out, while a Big-4 CPA ensures every close is flawless. Trusted financial clarity, tailored for founders and operators nationwide.",
     /** The primary action Saad asked to lead with. */
     callLabel: "Book a 30-minute call with a CPA",
     callNote: "With a CPA, not a sales rep. No charge, no pitch deck.",
@@ -122,7 +122,7 @@ export const storyBeats = {
         a: "Runway against committed payroll, not a gut check the week before the offer goes out.",
       },
       {
-        q: "Are the NY sales tax and payroll filings actually current?",
+        q: "Are the sales tax and payroll filings actually current, in every state we operate in?",
         a: "A compliance calendar your bookkeeper owns, with filings tracked rather than remembered.",
       },
       {
@@ -234,6 +234,87 @@ export const statLine = [
   wordmarks rather than brand logos avoids implying a partner or reseller
   relationship we have not verified.
 */
+/*
+  The trust lanes.
+
+  One section replaces four bands that each said a version of "here is what we
+  are certified in and what we work inside": the credentials strip, the
+  platform wordmark rail, the badge grid and the client rail. Splitting them
+  across the page made the same claim four times and cost four scroll depths.
+
+  Three lanes, three speeds, alternating directions. A single rail moving at
+  one speed reads as a widget; lanes at different rates read as a field of
+  things in motion, and the eye can rest on any one of them.
+
+  `image` is a real logo file on disk. Where a brand has no file yet the item
+  renders as a wordmark instead — a hand-approximated Stripe or Shopify mark
+  would be both wrong and a trademark problem, and a wordmark is what those
+  companies' own brand guidelines offer when the mark is unavailable. Dropping
+  the SVG into public/logos/ and adding `image` here is the whole change.
+*/
+export type TrustLaneItem = {
+  name: string;
+  image?: string;
+  /** Wordmarks and square marks cannot share one height without one looking stranded. */
+  wide?: boolean;
+};
+
+export type TrustLane = {
+  id: string;
+  label: string;
+  /** Seconds for one full pass. Different per lane, on purpose. */
+  duration: number;
+  reverse?: boolean;
+  items: TrustLaneItem[];
+};
+
+export const trustLanes: TrustLane[] = [
+  {
+    id: "credentials",
+    label: "Certified and supervised",
+    duration: 52,
+    items: [
+      { name: "QuickBooks ProAdvisor", image: "/badges/quickbooks.svg", wide: true },
+      { name: "CPA supervised", image: "/badges/cpa.svg" },
+      { name: "Ernst & Young alumni", image: "/badges/ey.svg" },
+      { name: "AICPA", image: "/badges/aicpa.svg" },
+      { name: "Better Business Bureau", image: "/badges/bbb.svg", wide: true },
+      { name: "Google verified reviews", image: "/badges/google.svg", wide: true },
+      { name: "Bank-grade security", image: "/badges/security.svg" },
+    ],
+  },
+  {
+    id: "books",
+    label: "Books, payroll and spend",
+    duration: 38,
+    reverse: true,
+    items: [
+      { name: "QuickBooks Online", image: "/badges/quickbooks.svg", wide: true },
+      { name: "Xero" },
+      { name: "Wave" },
+      { name: "Gusto" },
+      { name: "Rippling", image: "/badges/rippling.svg", wide: true },
+      { name: "Bill.com", image: "/badges/bill.svg", wide: true },
+      { name: "Ramp" },
+      { name: "Expensify" },
+      { name: "Dext", image: "/badges/dext.svg", wide: true },
+    ],
+  },
+  {
+    id: "property",
+    label: "Property and commerce",
+    duration: 45,
+    items: [
+      { name: "AppFolio", image: "/badges/appfolio.svg", wide: true },
+      { name: "Buildium", image: "/badges/buildium.svg", wide: true },
+      { name: "Rent Manager" },
+      { name: "Stripe" },
+      { name: "Shopify" },
+      { name: "Expensify" },
+    ],
+  },
+];
+
 export const stackTools = [
   "QuickBooks Online",
   "Xero",

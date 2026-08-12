@@ -13,7 +13,7 @@ import { SiteShell } from "@/components/marketing/site-shell";
  *
  * `id="faq"` is load-bearing: /faq was deleted and 301s to `/#faq`.
  *
- * No entrance animation. The band before it (TrustSection) already reveals its
+ * No entrance animation. The band before it already reveals its
  * heading line by line, and DESIGN.md rules out a second identical entrance;
  * the accordion's own height transition — CSS, via `interpolate-size` and
  * `::details-content` — is the only motion this section needs.
