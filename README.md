@@ -47,10 +47,13 @@ See [deploy/README.md](deploy/README.md) for full deployment guide.
 
 ## Design system
 
-- [docs/PRODUCT.md](docs/PRODUCT.md) — brand register, users, anti-references
-- [docs/DESIGN.md](docs/DESIGN.md) — tokens, typography, motion rules
-- `npx impeccable detect src/` — anti-slop checks before commits
+Tokens live in `src/app/globals.css` under `@theme inline` — that file is the
+source of truth for colour, type scale and motion, not a prose document.
 
 ## Pages
 
-`/` · `/services` · `/pricing` · `/about` · `/reviews` · `/faq` · `/book` · `/resources` · legal pages
+`/` · `/services` · `/services/[slug]` · `/pricing` · `/about` · `/book` ·
+`/resources` · legal pages
+
+`/reviews`, `/faq` and `/tools` were folded into `/about#reviews`, `/#faq` and
+`/#tools`; `next.config.ts` keeps permanent redirects for all of them.

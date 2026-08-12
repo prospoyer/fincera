@@ -25,8 +25,8 @@ const assurances = [
  * closing statement. This one answers the last FAQ instead ("what if my books
  * are a mess?") and does not compete with the tools band above it.
  *
- * No entrance of its own. Section headings do not animate here — ten bands
- * sharing one wipe is the identical-entrance problem `docs/DESIGN.md` names.
+ * No entrance of its own — ten bands sharing one identical wipe read as a
+ * tic rather than a decision.
  */
 export function CtaSection() {
   return (

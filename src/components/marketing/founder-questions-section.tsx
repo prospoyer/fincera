@@ -1,5 +1,6 @@
 import { storyBeats } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
+import { CloseCycleField } from "@/components/graphics/close-cycle-field";
 
 const { founderQuestions } = storyBeats;
 
@@ -13,8 +14,7 @@ const { founderQuestions } = storyBeats;
  * No entrance on the list itself. The hero above owns the page's one authored
  * moment, and this section, the next one and the one after it all used to run
  * the same stagger — an identical entrance on every band is the thing to
- * avoid. The heading does not animate either: `docs/DESIGN.md` rules that out
- * for every section heading on the site, for the same reason.
+ * avoid.
  */
 export function FounderQuestionsSection() {
   return (
@@ -22,6 +22,8 @@ export function FounderQuestionsSection() {
       className="surface-ink-deep grain relative overflow-hidden section-pad"
       aria-labelledby="founder-questions-heading"
     >
+      <CloseCycleField uid="questions" tone="ink" trigger="scroll" className="h-[46%]" />
+
       <SiteShell className="relative z-2">
         <div className="max-w-3xl">
           <h2

@@ -711,9 +711,81 @@ details[open]::details-content {
   }
 }
 
+/*
+  Draw-on for the generated SVG fields.
+
+  `pathLength={1}` normalises every path to a unit length, so one dash pair
+  works for a 9px week tick and a 1120px baseline alike — no per-element
+  measurement, and nothing to recompute on resize. Only `stroke-dashoffset`
+  animates, which never touches layout, so a field can draw itself through the
+  hero without costing a fraction of CLS.
+
+  The rules hold at offset 1 (undrawn) until `.is-visible` lands, so a field
+  further down the page waits for the reader rather than finishing unseen.
+*/
+@keyframes trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/*
+  The active node's halo. It expands and fades rather than pulsing in place,
+  so it reads as an emitted ring, not a throb — `PRODUCT.md` bans bounce, and
+  a scale that returns to its start is the same nervous energy.
+*/
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .close-cycle-field .cycle-rule {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .close-cycle-field.is-visible .cycle-rule {
+    animation: trace 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .close-cycle-field .cycle-close {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .close-cycle-field.is-visible .cycle-close {
+    animation: mark-in 0.5s var(--ease-expo-out) both;
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 2.6s var(--ease-expo-out) infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-caret {
+  .animate-caret,
+  .animate-pulse-ring {
     animation: none;
   }
 

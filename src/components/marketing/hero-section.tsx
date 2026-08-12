@@ -6,6 +6,7 @@ import { RotatingHeadline } from "@/components/motion/rotating-headline";
 import { CloseReportCard } from "@/components/marketing/close-report-card";
 import { CredentialsMarquee } from "@/components/marketing/credentials-marquee";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { CloseCycleField } from "@/components/graphics/close-cycle-field";
 import { Button } from "@/components/ui/button";
 
 const { hero } = storyBeats;
@@ -25,16 +26,39 @@ export function HeroSection() {
         it is what lets the hero hold one screen from 375 to 1920 without
         gating content on viewport height.
       */}
+      {/*
+        The h1 and the lede carry no entrance, deliberately.
+
+        `motion-safe-fade-up` is `animation: fade-up ... both`, so the element
+        paints at opacity 0 on its first frame — and an element whose first
+        paint is invisible is disqualified as an LCP candidate for the rest of
+        the page's life. With the h1 out of the running, LCP fell through to
+        the header logo, and then to the close-report card, which swaps a
+        paragraph every 4.2s: each swap painted a slightly larger text block,
+        so LCP kept being re-set. Measured on the live build: 11.6s.
+
+        Removing the entrance puts the h1 back where it belongs, as the LCP
+        element at first paint. It also matches the rule the rest of the site
+        now follows: headings and prose do not animate. The rotating second
+        line is still the page's one authored moment.
+      */}
       <section
         className="relative flex min-h-[calc(100svh-4.25rem)] flex-col overflow-hidden hero-ambient lg:min-h-svh"
         aria-label="Introduction"
       >
+        {/*
+          The month, drawn. Sits behind everything at low opacity and fades
+          out to the right so it never reaches the copy column; the close date
+          lands under the card, which is what the card is about.
+        */}
+        <CloseCycleField uid="hero" className="z-0 h-[38%] lg:h-[42%]" />
+
         <SiteHeader />
 
         <SiteShell className="relative flex flex-1 items-center py-4 pb-8 sm:py-8 lg:py-10">
           <div className="grid w-full items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-14 xl:gap-16">
             <div className="w-full min-w-0 md:col-span-7">
-              <h1 className="display-xl motion-safe-fade-up font-display [animation-delay:80ms]">
+              <h1 className="display-xl font-display">
                 {hero.title}
                 <RotatingHeadline
                   phrases={hero.titleRotating}
@@ -42,7 +66,7 @@ export function HeroSection() {
                 />
               </h1>
 
-              <p className="motion-safe-fade-up mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground [animation-delay:160ms] sm:mt-6 lg:mt-8 lg:text-lg 2xl:max-w-2xl 2xl:text-xl">
+              <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:mt-6 lg:mt-8 lg:text-lg 2xl:max-w-2xl 2xl:text-xl">
                 {hero.body}
               </p>
 
