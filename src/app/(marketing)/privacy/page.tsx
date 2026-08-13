@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -20,9 +19,7 @@ export default function PrivacyPage() {
           { name: "Privacy Policy", path: "/privacy" },
         ]}
       />
-      <div className="hero-ambient border-b border-border">
-        <SiteHeader />
-      </div>
+      <div className="hero-ambient border-b border-border">      </div>
 
       <section className="section-pad">
       <SiteShell narrow>

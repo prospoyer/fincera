@@ -106,13 +106,46 @@
   --input: oklch(0.28 0.05 240 / 18%);
   --ring: oklch(0.38 0.088 238 / 45%);
 
+  /* The bridge, walked end to end: navy → teal → sea green → brass → gold. */
   --chart-1: oklch(0.38 0.088 238);
-  --chart-2: oklch(0.79 0.155 78);
-  --chart-3: oklch(0.55 0.075 238);
-  --chart-4: oklch(0.66 0.115 78);
-  --chart-5: oklch(0.7 0.05 238);
+  --chart-2: var(--tide);
+  --chart-3: var(--sea);
+  --chart-4: var(--moss);
+  --chart-5: oklch(0.79 0.155 78);
 
   --radius: 6px;
+
+  /*
+    The Filed Return. The page is set the way a US information return is
+    printed: numbered lines, boxed fields, one rule weight for the sheet and a
+    heavier one for a total. Inverted to the logo's navy so the object reads as
+    an instrument rather than as the chore it is in life.
+  */
+  /*
+    The bridge between the two brand colours.
+
+    Navy sits at hue 238 and the gold at 78. Walking the short way round the
+    hue wheel between them passes through teal, sea green and brass — so these
+    are not invented accents, they are the colours that already lie between the
+    logo's own two, sampled at even steps and held at a lightness that works on
+    the navy sheet. The long way round would have gone through purple and red,
+    which is why the palette never wanders there.
+
+    Used for the things that sit between the ends of a story — the intake side
+    of the flow diagram, chart series, the middle of the page's gradient —
+    never as a third brand colour.
+  */
+  --tide: oklch(0.5 0.09 205); /* navy leaning teal */
+  --sea: oklch(0.6 0.1 178); /* true teal */
+  --moss: oklch(0.66 0.1 145); /* sea green */
+  --brass: oklch(0.74 0.12 105); /* green leaning gold */
+
+  --return-ground: oklch(0.185 0.042 240);
+  --return-ink: oklch(0.985 0.008 88);
+  /* Tinted from the ground's own hue. Gray secondary text on navy reads dead. */
+  --return-ink-soft: oklch(0.78 0.028 238);
+  --return-rule: oklch(1 0 0 / 15%);
+  --return-rule-strong: oklch(0.79 0.155 78 / 55%);
 
   --sidebar: oklch(0.965 0.009 88);
   --sidebar-foreground: oklch(0.21 0.035 240);
@@ -371,6 +404,209 @@
   }
 
   /* ---------------------------------------------------------------------
+     The Filed Return
+
+     Every US business owner already reads one printed system fluently: the
+     boxed, numbered grid of a federal return. The page borrows its grammar —
+     line numbers, ruled fields, a form id in the corner, a signature block at
+     the foot — and inverts it into the logo's navy. The grid here is a form,
+     not a decorative overlay: there is an actual ruled document underneath it.
+     --------------------------------------------------------------------- */
+
+  /*
+    The bare navy sheet: flat ground plus the ruling, nothing else.
+
+    Both layers are `background-attachment: fixed` on the same 44px module as
+    the body grid, which is what lets two stacked sections read as one
+    continuous sheet — the lines stay in phase across the join instead of
+    restarting at each section's own origin.
+
+    The ambient washes deliberately live in a separate class. When they were
+    part of this one, every section using it painted its own gold corner and
+    its own blue foot, so the hero and the rail below it met at a visible seam
+    where one section's wash ended and the next one's began.
+  */
+  .surface-return {
+    background-color: var(--return-ground);
+    color: var(--return-ink);
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 5%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 5%) 1px, transparent 1px);
+    background-size: 44px 44px, 44px 44px;
+    background-attachment: fixed, fixed;
+  }
+
+  /*
+    One navy field behind the hero, the logo rails and the flow diagram.
+
+    Three sections each painting their own ground met at visible steps in tone,
+    however carefully the colours were matched — the join is unavoidable when
+    each band starts its own gradient. This wraps all three instead, so a
+    single gradient runs the height of the stack: the lighter petrol of the
+    logo's mark at the top, deepening to near-black navy where the sheet ends.
+
+    The ruling sits on a pseudo-element rather than in this background, because
+    it is `background-attachment: fixed` — locked to the viewport so the lines
+    stay in phase as you scroll — while the gradient has to scale to the
+    element. Two attachments cannot share one background shorthand.
+  */
+  .navy-stack {
+    position: relative;
+    /*
+      The gradient leans through the bridge on its way down: the top is navy
+      pulled a few degrees toward teal, the middle sits on that cooler hue, and
+      the foot returns to the logo's own navy. It reads as one blue deepening
+      rather than as a hue shift, which is the point — the bridge does the work
+      without announcing itself.
+    */
+    background: linear-gradient(
+      to bottom,
+      oklch(0.31 0.072 225) 0%,
+      oklch(0.245 0.06 232) 40%,
+      oklch(0.185 0.042 238) 74%,
+      oklch(0.15 0.032 240) 100%
+    );
+    color: var(--return-ink);
+  }
+
+  .navy-stack::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 4.5%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 4.5%) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-attachment: fixed;
+  }
+
+  /* Everything in the stack sits above the ruling. */
+  .navy-stack > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /*
+    The hero's own light. Applied to the first navy section only, so the sheet
+    is lit once at the top rather than once per band.
+  */
+  .return-ambient {
+    background-image: radial-gradient(
+      ellipse 68% 58% at 86% 2%,
+      oklch(0.79 0.155 78 / 12%) 0%,
+      transparent 60%
+    );
+  }
+
+  .return-soft {
+    color: var(--return-ink-soft);
+  }
+
+  /*
+    The standard plate.
+
+    A flat navy panel was the one large surface on the page doing nothing —
+    it held the claim without contributing to it. This runs the bridge across
+    it instead: navy at the top-left, cooling through the teal that sits
+    between the brand's two colours, and settling back to deep navy at the
+    foot. A single low gold bloom in the top-right ties it to the column of
+    gold rows on the left rather than leaving the two ends of the palette
+    facing each other across an empty middle.
+  */
+  .standard-plate {
+    background:
+      radial-gradient(
+        ellipse 55% 70% at 88% 4%,
+        oklch(0.79 0.155 78 / 15%) 0%,
+        transparent 62%
+      ),
+      linear-gradient(
+        142deg,
+        oklch(0.34 0.078 230) 0%,
+        oklch(0.28 0.072 212) 34%,
+        oklch(0.225 0.055 226) 66%,
+        oklch(0.175 0.04 240) 100%
+      );
+  }
+
+  /*
+    The live row. Gold with a little depth in it, warmer at the top edge, so a
+    filled row reads as a lit surface rather than as a flat swatch.
+  */
+  .standard-row-live {
+    background: linear-gradient(
+      180deg,
+      oklch(0.84 0.15 84) 0%,
+      oklch(0.79 0.155 78) 55%,
+      oklch(0.74 0.15 74) 100%
+    );
+  }
+
+  /* The sheet's ordinary rule. One weight throughout. */
+  .return-rule {
+    border-top: 1px solid var(--return-rule);
+  }
+
+  /*
+    The double rule under a total. On a real return this is what says the
+    figure above it is final and checked — the page uses it for exactly that,
+    and nowhere else.
+  */
+  .return-total {
+    border-bottom: 3px double var(--return-rule-strong);
+  }
+
+  /* A boxed field. Square by construction: forms have no rounded corners. */
+  .field {
+    border: 1px solid var(--return-rule);
+    border-radius: 0;
+  }
+
+  .field-lit {
+    border-color: oklch(0.79 0.155 78 / 45%);
+    background: oklch(0.79 0.155 78 / 6%);
+  }
+
+  /*
+    A schedule row. The rule under the row thickens to gold and wipes in from
+    the margin, which is the one gesture a ruled document has: a line drawn
+    under the entry you are working. Transform only, so nothing reflows, and
+    the row is still perfectly usable with the effect off.
+  */
+  .service-row {
+    position: relative;
+  }
+
+  .service-row::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .service-row::after {
+      transition: transform 0.45s var(--ease-expo-out);
+    }
+  }
+
+  .service-row:hover::after,
+  .service-row:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .service-row:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+
+  /* ---------------------------------------------------------------------
      Tiles — near-square cards. The squareness is the point: it contrasts
      with the fully-pill buttons and stops the page reading as stock UI.
      --------------------------------------------------------------------- */
@@ -510,12 +746,20 @@
      in viewBox units: the SVG is 1000 wide and scales with its container, so
      these behave as fluid type without a single clamp.
   */
+  /*
+    The two column heads. They name what the reader gives and what they get —
+    the whole argument of the diagram — and at 11px and 45% opacity they were
+    the quietest thing in it, read as a caption rather than as the label of a
+    side. Sized up and brought closer to full strength so the diagram is
+    legible as "in / out" before any of the individual items are read.
+  */
   .flow-eyebrow {
-    font-family: var(--font-mono-stat, ui-monospace, monospace);
-    font-size: 11px;
-    letter-spacing: 0.16em;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     fill: var(--paper);
-    fill-opacity: 0.45;
+    fill-opacity: 0.9;
   }
 
   .flow-node-text {
@@ -628,6 +872,33 @@
     .process-spine.is-drawn .spine-line {
       animation: trace 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    /*
+      The travelled line IS the countdown.
+
+      It used to hold still for the whole dwell and then jump to the next node
+      in 520ms — after the step had already changed. However well the ring and
+      the step flip were synchronised, the line was never part of that clock,
+      so it always read as arriving late and moving to its own schedule.
+
+      Now it creeps from the current node to the next one across the dwell, at
+      the same linear rate as the ring draining beside it, and lands exactly as
+      the step turns over. `stroke-dashoffset` only, so it stays off the layout
+      path; the from/to come in as custom properties because they change per
+      step and keyframes cannot be authored inline.
+    */
+    .spine-progress-auto {
+      animation: spine-advance var(--spine-dwell) linear both;
+    }
+  }
+
+  @keyframes spine-advance {
+    from {
+      stroke-dashoffset: var(--spine-from);
+    }
+    to {
+      stroke-dashoffset: var(--spine-to);
+    }
   }
 
   /*
@@ -682,6 +953,47 @@
   /* Typing caret. Steps(2) gives a hard blink rather than a soft pulse. */
   .animate-caret {
     animation: caret 1.05s steps(2, jump-none) infinite;
+  }
+
+  /*
+    The initials disc's ring. A slow breath on the border colour and shadow
+    only — no scale, so the disc never nudges the card it overlaps. It marks
+    the placeholder as intentional rather than as an image that failed to load.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-pulse-ring-slow {
+      animation: pulse-ring-slow 3.2s var(--ease-expo-out) infinite;
+    }
+  }
+
+  /*
+    The live tab's rule, sweeping across as its dwell runs down. The highlight
+    and the countdown are the same object, so there is one thing to watch
+    rather than an underline and a timer disagreeing.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .tab-sweep {
+      animation: tab-sweep var(--tab-dwell) linear both;
+    }
+  }
+
+  @keyframes tab-sweep {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes pulse-ring-slow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 oklch(0.79 0.155 78 / 30%);
+    }
+    50% {
+      box-shadow: 0 0 0 10px oklch(0.79 0.155 78 / 0%);
+    }
   }
 
   /*

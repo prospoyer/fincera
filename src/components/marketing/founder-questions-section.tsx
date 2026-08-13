@@ -22,10 +22,10 @@ export function FounderQuestionsSection() {
       aria-labelledby="founder-questions-heading"
     >
       <SiteShell className="relative z-2">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           <h2
             id="founder-questions-heading"
-            className="display-lg font-display text-balance text-primary-foreground"
+            className="display-lg font-display font-bold text-balance text-primary-foreground"
           >
             {founderQuestions.title}
           </h2>
@@ -35,18 +35,30 @@ export function FounderQuestionsSection() {
         </div>
 
         {/*
-          Two columns only from 1024 up. At 768 a second column would drop the
-          answer measure to roughly 40 characters, which is worse than the
-          extra height; below that the cap on the answer keeps the line length
-          honest while the rules still run the full rail.
+          The question asked, then the answer given — as a ledger, not a grid.
+
+          Two columns of question-plus-paragraph made four equal blocks and
+          nothing led: the questions are the hook, and at 20px beside their own
+          answers they were the same size as everything else on the band. Each
+          pair now runs the full width as one ruled line, with the question set
+          large on the left and the answer held in a column of its own on the
+          right, so the eye can run down the questions alone and stop at the
+          one it recognises.
+
+          The gold rule under a row wipes in on hover, the same gesture the
+          services schedule uses — one shared vocabulary for "this is the row
+          you are on".
         */}
-        <dl className="mt-10 grid sm:mt-14 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-24">
+        <dl className="mt-12 border-t border-white/12 sm:mt-16">
           {founderQuestions.questions.map((item) => (
-            <div key={item.q} className="rule-ink py-7 sm:py-8">
-              <dt className="max-w-[42ch] font-display text-lg leading-snug text-balance text-primary-foreground sm:text-xl">
+            <div
+              key={item.q}
+              className="service-row group grid gap-x-12 gap-y-3 border-b border-white/12 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:py-10"
+            >
+              <dt className="font-display text-xl leading-snug font-semibold text-balance text-primary-foreground sm:text-2xl lg:text-[1.75rem] lg:leading-[1.25]">
                 {item.q}
               </dt>
-              <dd className="mt-3 max-w-[54ch] text-sm leading-relaxed text-primary-foreground/70 sm:text-base">
+              <dd className="max-w-[54ch] text-base leading-relaxed text-primary-foreground/70 lg:text-lg">
                 {item.a}
               </dd>
             </div>

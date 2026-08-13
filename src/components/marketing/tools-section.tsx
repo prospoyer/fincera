@@ -82,18 +82,25 @@ export function ToolsSection() {
     <section
       id="tools"
       aria-labelledby="tools-heading"
-      className="surface-wash section-pad scroll-mt-8"
+      /*
+        Gold, at band scale. The tools are the one place on the page a visitor
+        can do something before talking to anyone, so the section that offers
+        them is the one that earns the accent across a whole surface rather
+        than as a highlight inside it. Navy type on gold, matching the closing
+        CTA, so the two "act now" moments share a colour.
+      */
+      className="bg-accent section-pad scroll-mt-8 text-accent-foreground"
     >
       <SiteShell>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <h2 id="tools-heading" className="display-lg font-display">
               Answer a few questions.
-              <span className="block text-muted-foreground">
+              <span className="block text-white">
                 Get a straight answer.
               </span>
             </h2>
-            <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-accent-foreground/80 sm:text-lg">
               {toolCount} tools, no sign-up and no email address. None of them
               pretends to have seen your books, and none of them quotes you a
               price a CPA has not stood behind.
@@ -136,8 +143,8 @@ export function ToolsSection() {
                       "md:flex-col md:items-start md:gap-3 lg:flex-row lg:items-center lg:gap-4",
                       "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                       selected
-                        ? "border-primary/45 bg-primary/[0.05]"
-                        : "border-border bg-card hover:border-primary/30 motion-safe:hover:-translate-y-0.5"
+                        ? "border-[var(--ink)] bg-[var(--ink)] text-white shadow-[0_14px_30px_-18px_oklch(0.21_0.035_240/0.8)]"
+                        : "border-[var(--ink)]/20 bg-[var(--ink)]/[0.06] hover:border-[var(--ink)]/45 motion-safe:hover:-translate-y-0.5"
                     )}
                   >
                     <span
@@ -145,7 +152,7 @@ export function ToolsSection() {
                         "flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors",
                         selected
                           ? "bg-accent text-accent-foreground"
-                          : "bg-primary/8 text-primary"
+                          : "bg-[var(--ink)]/10 text-[var(--ink)]"
                       )}
                       aria-hidden
                     >
@@ -155,7 +162,12 @@ export function ToolsSection() {
                       <span className="block font-display text-base text-pretty">
                         {tool.title}
                       </span>
-                      <span className="mt-0.5 block text-sm text-muted-foreground">
+                      <span
+                        className={cn(
+                          "mt-0.5 block text-sm",
+                          selected ? "text-white/65" : "text-accent-foreground/65"
+                        )}
+                      >
                         {tool.minutes}
                       </span>
                     </span>
@@ -165,7 +177,13 @@ export function ToolsSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          {/*
+            The navy frame holds the tool, it does not float it. A padded
+            gutter between the frame and the card drew two nested boxes with a
+            sliver of ground between them; the card now fills the frame and the
+            frame reads as its edge.
+          */}
+          <div className="overflow-hidden rounded-[3px] border-2 border-[var(--ink)] bg-card lg:col-span-7">
             {tools.map((tool) =>
               active === tool.slug ? (
                 <div

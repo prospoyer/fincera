@@ -80,14 +80,14 @@ export function CloseDateTool() {
   }, [start]);
 
   return (
-    <div className="tile overflow-hidden">
+    <div className="flex h-full min-h-[26rem] flex-col border-0 bg-card">
       <div className="border-b border-border px-5 py-4 sm:px-7">
         <span className="font-display text-sm font-semibold">
           Pick a start date
         </span>
       </div>
 
-      <div className="p-5 sm:p-7">
+      <div className="flex flex-1 flex-col justify-center p-6 sm:p-9">
         <label
           htmlFor="close-start"
           className="block text-base text-foreground"

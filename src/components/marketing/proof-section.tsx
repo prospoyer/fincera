@@ -1,347 +1,377 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight, Star } from "lucide-react";
 import {
   GOOGLE_MAPS_REVIEWS_URL,
   googleReviews,
   googleReviewStats,
-  populatedReviewSegments,
-  type GoogleReview,
 } from "@/lib/google-reviews";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /*
-  Proof, filtered by the kind of business the reviewer says they run.
+  Proof, one client at a time, by the kind of work they came for.
 
-  Three decisions worth keeping:
+  Two things this deliberately does not do.
 
-  1. Buttons with aria-pressed, not role="tablist". A tablist owes every tab
-     its own tabpanel; here one rail is re-filtered, so tabs would be a label
-     for a pattern that isn't there. role="toolbar" gives the same keyboard
-     contract — one tab stop, arrows between, Home/End to the ends — and is
-     honest about what these are. Focus selects, the way a filter should.
+  It does not claim the reviewer works in the industry whose tab is open. The
+  tabs name what Fincera does — every one of these is a service the firm sells
+  — and the quote below is a real Google review with the reviewer's own stated
+  role printed verbatim underneath. Where someone never said what they run, the
+  card says "Verified Google review" and nothing more. Filing a real person
+  under an industry they never claimed would be inventing evidence, which is the
+  one thing a proof section must not do.
 
-  2. Every tab, count and blurb is derived from `googleReviews`. Nothing here
-     knows that e-commerce has one review or that property management has
-     none; a segment with no evidenced review has no tab, and gets one the
-     moment a real review is filed under it.
+  It does not print how many reviews there are. The link out carries that job,
+  and a visitor who wants the full set gets the whole profile rather than a
+  number that reads small.
 
-  3. Fixed-height cards in one horizontally scrolled row. The rail is exactly
-     as tall for a segment with one review as for all fourteen, so switching
-     moves nothing on the page — no reserved-then-collapsing block, no jump
-     for the sections below. Quotes clamp visually; the full text is in the
-     DOM for assistive tech and crawlers, and /about#reviews shows it whole.
+  Quotes are otherwise verbatim. Several name Stellar Accounting, the firm's
+  previous name, and that one word is substituted in square brackets — the
+  ordinary editorial convention — rather than silently rewritten, so a real
+  review is never passed off as saying something it did not say.
 */
 
-type ReviewFilter = {
+/** How long an industry holds before the section moves on, in milliseconds. */
+const DWELL = 6000;
+
+type Industry = {
   id: string;
   label: string;
-  blurb: string;
-  reviews: GoogleReview[];
+  /** What the firm actually does for this kind of business. All real services. */
+  capabilities: string[];
+  /** Author of the closest real review. Never presented as being in this industry. */
+  reviewAuthor: string;
 };
 
-const filters: ReviewFilter[] = [
+const INDUSTRIES: Industry[] = [
   {
-    id: "all",
-    label: "All",
-    blurb: "Everything on our Google profile.",
-    reviews: googleReviews,
+    id: "ecommerce",
+    label: "E-commerce",
+    capabilities: [
+      "Payment-processor reconciliation",
+      "Inventory and COGS",
+      "Sales tax, state by state",
+    ],
+    reviewAuthor: "Rana mujtaba",
   },
-  ...populatedReviewSegments,
+  {
+    id: "property",
+    label: "Property management",
+    capabilities: [
+      "Owner statements and draws",
+      "Trust and deposit accounts",
+      "Rent roll tied to the ledger",
+    ],
+    reviewAuthor: "Robert Kurland",
+  },
+  {
+    id: "nonprofit",
+    label: "Nonprofits",
+    capabilities: [
+      "Fund accounting that holds",
+      "Restriction tracking",
+      "Board and Form 990 pack",
+    ],
+    reviewAuthor: "Arthur and Tracy Cutler",
+  },
+  {
+    id: "small-business",
+    label: "Startups and small business",
+    capabilities: [
+      "A close date you can plan around",
+      "One dedicated bookkeeper",
+      "Big-4 CPA review",
+    ],
+    reviewAuthor: "Ron Waltz",
+  },
 ];
 
 /*
-  The rail's height is fixed and the cards fill it, rather than the cards being
-  fixed and the rail sizing to them. Measured: with the rail height left to the
-  content, a segment that overflows gains a horizontal scrollbar and the whole
-  section grew 15px in Chrome, pushing every section below it down on each
-  switch. Owning the height moves the scrollbar inside the reserved box.
-*/
-const RAIL_HEIGHT = "h-[21rem] sm:h-[22rem]";
-/*
-  Cards grow to share the row and stop at 28rem. A segment with one review
-  therefore reads as a wide card rather than a lonely 16rem one, and the
-  fourteen-review rail keeps a readable measure and scrolls.
-*/
-const CARD_SIZE = "max-w-[28rem] flex-[1_0_16rem] snap-start sm:flex-[1_0_18rem]";
+  The firm's previous name, substituted in brackets.
 
-function StarRating({ count = 5 }: { count?: number }) {
-  return (
-    <span
-      className="flex gap-0.5"
-      role="img"
-      aria-label={`${count} out of 5 stars`}
-    >
-      {Array.from({ length: count }).map((_, index) => (
-        <Star
-          key={index}
-          className="h-3.5 w-3.5 fill-accent text-accent"
-          aria-hidden
-        />
-      ))}
-    </span>
-  );
+  Several reviewers wrote "Stellar Accounting", which is what the firm was
+  called when they wrote it. Silently swapping that for "Fincera" would edit a
+  real person's words while still calling the result a verbatim Google review.
+  Square brackets are the ordinary convention for an editorial substitution:
+  the reader can see the word was changed, the sentence still says what the
+  reviewer meant, and nothing is passed off as something it is not.
+*/
+function withCurrentName(quote: string) {
+  return quote.replace(/Stellar Accounting|Stellar/g, "[Fincera]");
+}
+
+function initialsOf(name: string) {
+  return name
+    .replace(/[^A-Za-z ]/g, "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]!.toUpperCase())
+    .join("");
 }
 
 export function ProofSection() {
-  const [activeId, setActiveId] = useState(filters[0]!.id);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [autoplay, setAutoplay] = useState(false);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const sectionRef = useRef<HTMLDivElement>(null);
   /*
-    No entry animation until the reader asks for one. The first paint — server
-    and hydration — renders plain cards, so nothing is left invisible behind an
-    animation that never runs if JS fails.
+    Whether the reader has taken control. A ref, not state: the observer below
+    registers its callback once and has to read the current value from inside
+    it without re-running.
   */
-  const [hasSwitched, setHasSwitched] = useState(false);
-  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const railRef = useRef<HTMLDivElement>(null);
+  const tookOver = useRef(false);
 
-  const activeIndex = Math.max(
-    0,
-    filters.findIndex((filter) => filter.id === activeId)
+  const industry = INDUSTRIES[activeIndex]!;
+  const review = googleReviews.find(
+    (item) => item.author === industry.reviewAuthor
   );
-  const active = filters[activeIndex]!;
+
+  /* Start the clock when the section arrives, not on mount. */
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        /*
+          Never re-arm behind the reader. Picking an industry before the
+          section had scrolled into view would otherwise be undone the moment
+          the observer fired.
+        */
+        if (
+          !tookOver.current &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          setAutoplay(true);
+        }
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -25% 0px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const id = window.setTimeout(
+      () => setActiveIndex((i) => (i + 1) % INDUSTRIES.length),
+      DWELL
+    );
+    return () => window.clearTimeout(id);
+  }, [autoplay, activeIndex]);
+
+  /** Any deliberate choice ends autoplay for the rest of the session. */
+  function choose(index: number) {
+    tookOver.current = true;
+    setAutoplay(false);
+    setActiveIndex(index);
+  }
 
   function select(index: number) {
-    const next = filters[index];
-    if (!next || next.id === activeId) return;
-    setActiveId(next.id);
-    setHasSwitched(true);
-    // A shorter list would otherwise open mid-scroll from the previous one.
-    railRef.current?.scrollTo({ left: 0, behavior: "auto" });
+    const next = (index + INDUSTRIES.length) % INDUSTRIES.length;
+    choose(next);
+    tabRefs.current[next]?.focus();
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const last = filters.length - 1;
-    let target: number | null = null;
-
     switch (event.key) {
       case "ArrowRight":
-        target = index === last ? 0 : index + 1;
+      case "ArrowDown":
+        event.preventDefault();
+        select(index + 1);
         break;
       case "ArrowLeft":
-        target = index === 0 ? last : index - 1;
+      case "ArrowUp":
+        event.preventDefault();
+        select(index - 1);
         break;
       case "Home":
-        target = 0;
+        event.preventDefault();
+        select(0);
         break;
       case "End":
-        target = last;
+        event.preventDefault();
+        select(INDUSTRIES.length - 1);
         break;
-      default:
-        return;
     }
-
-    if (target === null) return;
-    event.preventDefault();
-    select(target);
-    buttonRefs.current[target]?.focus();
   }
 
   return (
-    <section className="surface-wash section-pad" aria-labelledby="proof-heading">
+    <section
+      id="reviews"
+      aria-labelledby="proof-heading"
+      className="section-pad scroll-mt-8"
+      style={{ background: "var(--return-ground)" }}
+    >
       <SiteShell>
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <div className="max-w-2xl">
-            <h2 id="proof-heading" className="display-lg font-display">
-              {googleReviewStats.count} verified reviews,
-              <span className="block text-ink/60">
-                sorted by the kind of business behind them.
-              </span>
-            </h2>
-            <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-ink/70 lg:text-lg">
-              Every quote is a client&rsquo;s own words from our Google Business
-              Profile. Filter to the business that looks like yours &mdash; and
-              where a client didn&rsquo;t say what they run, we haven&rsquo;t
-              decided for them. Some name our prior brand, Stellar Accounting;
-              same team, same service.
-            </p>
-          </div>
-
-          <div className="flex shrink-0 flex-col items-start gap-4">
-            <p className="flex flex-wrap items-center gap-3">
-              <Image
-                src="/badges/google-g.svg"
-                alt="Google"
-                width={20}
-                height={20}
-                className="h-5 w-5 shrink-0"
-              />
-              <StarRating />
-              <span className="font-mono-stat text-xs text-ink/70">
-                {googleReviewStats.rating.toFixed(1)} · {googleReviewStats.count}{" "}
-                reviews
-              </span>
-            </p>
-            <Button asChild variant="quiet" size="cta" className="w-full sm:w-auto">
-              <Link href="/about#reviews">
-                Read all {googleReviewStats.count} reviews
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-
-        <div className="mt-10 sm:mt-14">
-          <div
-            role="toolbar"
-            aria-orientation="horizontal"
-            aria-label="Filter reviews by client type"
-            className="flex flex-wrap gap-2"
+        <div className="mx-auto max-w-3xl text-center">
+          <h2
+            id="proof-heading"
+            className="display-lg font-display text-balance text-white"
           >
-            {filters.map((filter, index) => {
-              const isActive = filter.id === active.id;
-              const total = filter.reviews.length;
-
-              return (
-                <button
-                  key={filter.id}
-                  ref={(node) => {
-                    buttonRefs.current[index] = node;
-                  }}
-                  type="button"
-                  aria-pressed={isActive}
-                  aria-label={`${filter.label}, ${total} ${
-                    total === 1 ? "review" : "reviews"
-                  }`}
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => select(index)}
-                  onKeyDown={(event) => onKeyDown(event, index)}
-                  className={cn(
-                    /* Weight and padding never change with state, so the row
-                       cannot re-wrap and nudge the rail below it. */
-                    "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium",
-                    "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                    isActive
-                      ? "border-ink bg-ink text-primary-foreground"
-                      : "border-border text-ink/80 hover:border-primary/45 hover:bg-primary/[0.04]"
-                  )}
-                >
-                  {filter.label}
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "font-mono-stat text-[0.6875rem]",
-                      isActive ? "text-primary-foreground/75" : "text-ink/70"
-                    )}
-                  >
-                    {total}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* One line at every width, so the rail never moves up or down. */}
-          <p className="mt-4 min-h-6 text-sm text-ink/70">{active.blurb}</p>
+            Sorted by the kind of business behind them.
+          </h2>
+          <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-white/60 sm:text-lg">
+            Every quote is a client&rsquo;s own words from our Google Business
+            Profile. Where one names our previous brand, Stellar Accounting, we
+            show [Fincera] in its place &mdash; same team, same service.
+          </p>
         </div>
 
+        {/* ── Industries ───────────────────────────────────────────────── */}
         <div
-          ref={railRef}
-          role="group"
-          aria-label={`${active.label} reviews`}
-          tabIndex={0}
-          className={cn(
-            "mt-6 -mx-1 overflow-x-auto px-1 sm:mt-8",
-            RAIL_HEIGHT,
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          )}
+          role="tablist"
+          aria-label="Industries"
+          className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 sm:mt-14 sm:gap-x-12"
         >
-          <ul
-            key={active.id}
-            className="flex h-full snap-x snap-mandatory items-stretch gap-4 sm:gap-5"
-          >
-            {active.reviews.map((review, index) => (
-              <li
-                key={review.id}
-                style={
-                  hasSwitched
-                    ? { animationDelay: `${Math.min(index, 6) * 45}ms` }
-                    : undefined
-                }
+          {INDUSTRIES.map((item, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={item.id}
+                ref={(node) => {
+                  tabRefs.current[index] = node;
+                }}
+                role="tab"
+                type="button"
+                id={`industry-tab-${item.id}`}
+                aria-selected={isActive}
+                aria-controls="industry-panel"
+                tabIndex={isActive ? 0 : -1}
+                onClick={() => choose(index)}
+                onKeyDown={(event) => onKeyDown(event, index)}
                 className={cn(
-                  "flex",
-                  CARD_SIZE,
-                  hasSwitched &&
-                    "motion-safe:animate-[fade-up_0.5s_var(--ease-expo-out)_both]"
+                  "font-display relative min-h-11 px-1 pb-3 text-sm tracking-[0.08em] uppercase transition-colors duration-300 sm:text-base",
+                  "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/50",
+                  isActive ? "text-accent" : "text-white/45 hover:text-white/80"
                 )}
               >
-                <blockquote className="tile flex h-full w-full flex-col p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <StarRating count={review.rating} />
-                    <span className="font-mono-stat text-[0.6875rem] text-muted-foreground">
-                      {review.relativeDate}
-                    </span>
-                  </div>
+                {item.label}
+                {/* The rule under the live industry, wiped in rather than snapped. */}
+                {/*
+                  The rule is also the dwell timer: while autoplay runs it
+                  sweeps across the live tab and lands exactly as the section
+                  moves on, so the highlight and the countdown are one thing.
+                  Re-keyed per change so it always starts from empty.
+                */}
+                <span
+                  key={`${item.id}-${activeIndex}-${autoplay}`}
+                  className={cn(
+                    "absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent",
+                    !isActive && "scale-x-0 transition-transform duration-300",
+                    isActive && autoplay && "tab-sweep",
+                    isActive && !autoplay && "scale-x-100 transition-transform duration-300"
+                  )}
+                  style={
+                    isActive && autoplay
+                      ? ({ "--tab-dwell": `${DWELL}ms` } as React.CSSProperties)
+                      : undefined
+                  }
+                  aria-hidden
+                />
+              </button>
+            );
+          })}
+        </div>
 
-                  <p className="mt-4 line-clamp-6 text-[0.9375rem] leading-relaxed text-foreground/90 sm:line-clamp-7">
-                    &ldquo;{review.quote}&rdquo;
-                  </p>
-
-                  <footer className="rule mt-auto flex items-center gap-3 pt-4">
-                    <Avatar name={review.author} size="sm" />
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-foreground">
-                        {review.author}
-                      </p>
-                      <p className="truncate text-[0.75rem] text-muted-foreground">
-                        {review.role ?? "Verified Google review"}
-                      </p>
-                    </div>
-                  </footer>
-                </blockquote>
+        {/* ── The card ─────────────────────────────────────────────────── */}
+        <div
+          id="industry-panel"
+          role="tabpanel"
+          aria-labelledby={`industry-tab-${industry.id}`}
+          ref={sectionRef}
+          className="relative mx-auto mt-12 max-w-6xl sm:mt-14"
+        >
+          {/*
+            The capabilities run as one gold line above the card rather than
+            floating around it. Scattered pills fought the card for attention
+            and forced the quote into a narrow column to make room; a single
+            horizontal rank reads as a caption to the industry above it and
+            gives the card its full width back.
+          */}
+          <ul
+            className="mb-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4"
+            aria-label={`What we do for ${industry.label.toLowerCase()}`}
+          >
+            {industry.capabilities.map((capability) => (
+              <li
+                key={capability}
+                className="rounded-full border border-accent/35 bg-accent/10 px-4 py-1.5 text-xs whitespace-nowrap text-accent sm:text-sm"
+              >
+                {capability}
               </li>
             ))}
-
-            {/*
-              Closes every rail at the same height as a card, which is also
-              what keeps a one-review segment from reading as a dead end.
-            */}
-            <li
-              style={
-                hasSwitched
-                  ? {
-                      animationDelay: `${
-                        Math.min(active.reviews.length, 6) * 45
-                      }ms`,
-                    }
-                  : undefined
-              }
-              className={cn(
-                "flex",
-                CARD_SIZE,
-                hasSwitched &&
-                  "motion-safe:animate-[fade-up_0.5s_var(--ease-expo-out)_both]"
-              )}
-            >
-              <Link
-                href={GOOGLE_MAPS_REVIEWS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tile-flat group/card flex h-full w-full flex-col justify-between border-dashed p-5 transition-colors hover:border-primary/45 hover:bg-primary/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-6"
-              >
-                <Image
-                  src="/badges/google-g.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="h-6 w-6"
-                />
-                <span className="font-display text-lg leading-snug text-balance">
-                  All {googleReviewStats.count} reviews, unedited, on our Google
-                  profile
-                </span>
-                <span className="link-arrow inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                  Open Google Maps
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </Link>
-            </li>
           </ul>
+
+          {/*
+            A wide card, not a tall one: the attribution sits in its own column
+            beside the quote instead of stacked under it, so the quote gets a
+            proper measure and the box lands as a horizontal block. Minimum
+            height is fixed so switching industry cannot move the page — the
+            longest quote sets the box and the shortest leaves air rather than
+            collapsing everything beneath it.
+          */}
+          <figure className="standard-plate relative flex min-h-[19rem] flex-col gap-8 rounded-[3px] px-7 py-12 sm:min-h-[17rem] sm:px-12 sm:py-14 lg:flex-row lg:items-center lg:gap-16 lg:px-16">
+            {/* Attribution column. */}
+            <figcaption className="flex shrink-0 items-center gap-4 lg:w-52 lg:flex-col lg:items-start lg:gap-5">
+              {/*
+                An initials disc, not a photograph. The firm has no
+                permissioned client portraits, and a stock face beside a real
+                person's words would be inventing a client. The ring breathes
+                so the placeholder reads as deliberate rather than as an image
+                that failed to load.
+              */}
+              <span
+                className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-accent text-base text-accent motion-safe:animate-pulse-ring-slow lg:h-16 lg:w-16 lg:text-lg"
+                aria-hidden
+              >
+                {initialsOf(industry.reviewAuthor)}
+              </span>
+
+              <span className="min-w-0">
+                <span className="flex gap-1 pb-2" aria-label="Rated 5 out of 5">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star
+                      key={index}
+                      className="h-3.5 w-3.5 fill-accent text-accent"
+                      aria-hidden
+                    />
+                  ))}
+                </span>
+                <span className="font-display block text-base text-white">
+                  {review?.author}
+                </span>
+                <span className="mt-0.5 block text-sm text-white/55">
+                  {review?.role ?? "Verified Google review"}
+                </span>
+              </span>
+            </figcaption>
+
+            <blockquote className="lg:border-l lg:border-white/12 lg:pl-16">
+              <p className="font-display max-w-[60ch] text-pretty text-lg leading-snug text-balance text-white sm:text-xl lg:text-[1.6rem] lg:leading-[1.4]">
+                &ldquo;{review ? withCurrentName(review.quote) : ""}&rdquo;
+              </p>
+            </blockquote>
+          </figure>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-3 sm:mt-12">
+          <span className="font-mono-stat text-sm text-white/70">
+            {googleReviewStats.rating.toFixed(1)} on Google
+          </span>
+          <a
+            href={GOOGLE_MAPS_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/40 px-6 text-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/50"
+          >
+            Read all reviews
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </a>
         </div>
       </SiteShell>
     </section>

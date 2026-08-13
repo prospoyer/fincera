@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { statLine, trustLanes, type TrustLane } from "@/lib/site-config";
+import { trustLanes, type TrustLane } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { cn } from "@/lib/utils";
 
@@ -33,57 +33,40 @@ const COPIES = 3;
  */
 export function TrustLanesSection() {
   return (
+    /*
+      The rails sit on the hero's own ground rather than on a pale band below
+      it. `surface-return` carries the same 44px ruling at
+      `background-attachment: fixed`, which is what keeps this band's grid in
+      phase with the hero's across the seam — the two read as one navy sheet
+      that happens to have the marks at the bottom of it, instead of as a hero
+      and then a separate logo strip.
+    */
     <section
-      className="surface-wash-deep relative overflow-hidden border-y border-border py-14 sm:py-16 lg:py-20"
+      className="relative overflow-hidden py-14 sm:py-16 lg:py-20"
       aria-labelledby="trust-lanes-heading"
     >
       <SiteShell>
         <h2 id="trust-lanes-heading" className="sr-only">
           Certifications and the software we work in
         </h2>
-        {/*
-          The facts run inline inside a sentence rather than as a grid of
-          oversized figures — same claims, without the metric-tile template.
-        */}
-        <p className="max-w-4xl font-display text-lg leading-relaxed text-ink/75 sm:text-xl lg:text-2xl">
-          {statLine.map((part) =>
-            part.strong ? (
-              <strong key={part.text} className="font-semibold text-ink">
-                {part.text}
-              </strong>
-            ) : (
-              <span key={part.text}>{part.text}</span>
-            )
-          )}
-        </p>
       </SiteShell>
 
-      <div className="mt-12 flex flex-col gap-6 sm:mt-14 sm:gap-7">
+      {/*
+        The rails run full-bleed and fade at both edges, so a mark never appears
+        to be cut off by the viewport.
+
+        Masked rather than covered by two gradient overlays. The overlays had to
+        be painted in the band's own ground colour, and the ground is now a
+        gradient that changes down the stack — so a solid-colour fade matched at
+        exactly one scroll position and banded everywhere else. A mask removes
+        the pixels instead of painting over them, which is correct against any
+        ground.
+      */}
+      <div className="marquee-mask flex flex-col gap-6 sm:gap-7">
         {trustLanes.map((lane) => (
           <Lane key={lane.id} lane={lane} />
         ))}
       </div>
-
-      {/*
-        The rails run full-bleed and fade at both edges, so a mark never
-        appears to be cut off by the viewport.
-      */}
-      <div
-        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28"
-        style={{
-          background:
-            "linear-gradient(to right, var(--wash-deep) 0%, transparent 100%)",
-        }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28"
-        style={{
-          background:
-            "linear-gradient(to left, var(--wash-deep) 0%, transparent 100%)",
-        }}
-        aria-hidden
-      />
     </section>
   );
 }
@@ -134,16 +117,32 @@ function Mark({
   item: TrustLane["items"][number];
   decorative?: boolean;
 }) {
+  /*
+    No box. The marks run bare on the band, which is what a logo rail is for —
+    a grid of identical bordered cells turned nine different brands into nine
+    instances of one component and read as a spec sheet.
+  */
   return (
-    <span className="tile flex h-16 w-40 shrink-0 items-center justify-center px-4 sm:h-[4.5rem] sm:w-48">
+    <span className="flex h-16 shrink-0 items-center justify-center px-6 sm:h-[4.5rem] sm:px-9">
       {item.image ? (
+        /*
+          Every mark is knocked out to white.
+
+          `brightness(0)` crushes each logo to solid black whatever its own
+          colours are, and `invert(1)` flips that to white — so a navy CPA
+          seal, an orange Dext and a four-colour Google all arrive at the same
+          value. That is the point: on a dark rail, marks in their brand
+          colours compete with each other and with the page, and the ones that
+          are dark to begin with disappear. A single-value treatment is also
+          what most brand guidelines offer for use on a coloured ground.
+        */
         <Image
           src={item.image}
           alt={decorative ? "" : item.name}
           width={item.wide ? 150 : 56}
           height={56}
           className={cn(
-            "w-auto object-contain",
+            "w-auto object-contain opacity-75 brightness-0 invert transition-opacity duration-300 hover:opacity-100",
             item.wide ? "h-7 max-w-[8.5rem]" : "h-10"
           )}
         />
@@ -153,7 +152,7 @@ function Mark({
           someone else's mark would be both inaccurate and a trademark
           problem, so the name is set as a wordmark until the real SVG lands.
         */
-        <span className="font-display text-base font-medium whitespace-nowrap text-ink/65 sm:text-lg">
+        <span className="font-display text-base font-medium whitespace-nowrap text-white/70 sm:text-lg">
           {item.name}
         </span>
       )}

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { CredentialsMarquee } from "@/components/marketing/credentials-marquee";
-import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { cn } from "@/lib/utils";
 
@@ -41,9 +40,7 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <>
-      <section className="hero-ambient relative flex min-h-[calc(100svh-4.25rem)] flex-col overflow-hidden border-b border-border py-0 pb-14 sm:pb-20 lg:min-h-svh lg:py-24">
-        <SiteHeader />
-        <SiteShell className="flex flex-1 flex-col justify-center">
+      <section className="hero-ambient relative flex min-h-[calc(100svh-4.25rem)] flex-col overflow-hidden border-b border-border py-0 pb-14 sm:pb-20 lg:min-h-svh lg:py-24">        <SiteShell className="flex flex-1 flex-col justify-center">
           <div
             className={cn(
               aside && "grid items-center gap-12 lg:grid-cols-12 lg:gap-16"

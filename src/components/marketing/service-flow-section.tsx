@@ -10,8 +10,12 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+import Link from "next/link";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { serviceFlow, serviceFlowSpine } from "@/lib/site-config";
+import { serviceDetails, servicePath } from "@/lib/service-pages";
 import { SiteShell } from "@/components/marketing/site-shell";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const ICONS = {
@@ -52,8 +56,26 @@ const PILL_W = 300;
 
 const IN_Y = [78, 213, 348];
 const OUT_Y = [90, 213, 336];
-const BOOKKEEPER_Y = 168;
-const CPA_Y = 300;
+
+/*
+  The bookkeeper is the hub.
+
+  Everything the client hands over arrives at the bookkeeper, the CPA feeds
+  into the bookkeeper from below, and every deliverable leaves from the
+  bookkeeper. That matches how the engagement is actually sold: the client
+  deals with one person, and the review is something that reaches that person
+  rather than a stage the client's work is handed along to.
+*/
+/*
+  Centred as a pair, not individually.
+
+  At 168 and 300 the two pills spanned 135 to 333 in a 386-unit box — a centre
+  of 234 against the box's 193, so the pair sat 41 units low and the diagram
+  looked bottom-heavy against the label columns either side. Holding the 132
+  units between them and centring the pair puts them at 127 and 259.
+*/
+const BOOKKEEPER_Y = 127;
+const CPA_Y = 259;
 
 /** A flat-ended S-curve. Horizontal control points keep the joins tangent. */
 function link(x1: number, y1: number, x2: number, y2: number) {
@@ -62,8 +84,12 @@ function link(x1: number, y1: number, x2: number, y2: number) {
 }
 
 const INTAKE = IN_Y.map((y) => link(IN_X + 12, y, MID_X - PILL_W / 2, BOOKKEEPER_Y));
-const HANDOFF = link(MID_X, BOOKKEEPER_Y + 33, MID_X, CPA_Y - 33);
-const DELIVERY = OUT_Y.map((y) => link(MID_X + PILL_W / 2, CPA_Y, OUT_X - 12, y));
+/* The review, feeding up into the bookkeeper. The one vertical in the diagram. */
+const HANDOFF = link(MID_X, CPA_Y - 33, MID_X, BOOKKEEPER_Y + 33);
+/* Every deliverable leaves from the bookkeeper, not from the review. */
+const DELIVERY = OUT_Y.map((y) =>
+  link(MID_X + PILL_W / 2, BOOKKEEPER_Y, OUT_X - 12, y)
+);
 
 /**
  * How the work actually moves, drawn.
@@ -95,6 +121,12 @@ export function ServiceFlowSection() {
   const uid = useId().replace(/:/g, "");
 
   const service = serviceFlow[active];
+  /*
+    Not every flow has a page behind it — `nonprofit` is a flow the firm runs
+    but has no service page written for it — so the link is conditional rather
+    than assumed.
+  */
+  const detail = serviceDetails.find((item) => item.slug === service.slug);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -144,11 +176,17 @@ export function ServiceFlowSection() {
 
   return (
     <section
-      className="surface-ink-deep grain relative overflow-hidden section-pad"
+      /*
+        The same ground as the hero and the rails above, not `surface-ink-deep`
+        with its own `grain` overlay. Both drew a 44px grid, but from different
+        base colours and with their own radial washes, so the join between this
+        band and the rails showed as a step in tone. One class, one sheet.
+      */
+      className="relative overflow-hidden section-pad"
       aria-labelledby="flow-heading"
     >
       <SiteShell className="relative z-2">
-        <div className="max-w-3xl">
+        <div className="mx-auto max-w-3xl text-center">
           <h2
             id="flow-heading"
             className="display-lg font-display text-balance text-primary-foreground"
@@ -158,16 +196,28 @@ export function ServiceFlowSection() {
               A CPA checks it. Every service, every month.
             </span>
           </h2>
-          <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/70 sm:text-lg">
-            Pick what you need. The ends change; the middle never does.
+          {/*
+            Replaces "Pick what you need. The ends change; the middle never
+            does." — which made the reader decode a riddle to learn that the
+            row below is a control. This says what to do and what stays fixed,
+            in the site's own plain register.
+          */}
+          <p className="mx-auto mt-6 max-w-[54ch] text-pretty text-base leading-relaxed text-primary-foreground/70 sm:text-lg">
+            Choose a service to see what you hand over and what comes back. The
+            two in the middle never change: the same bookkeeper, and a CPA who
+            checks the work before you see it.
           </p>
         </div>
 
-        {/* Service picker */}
+        {/*
+          Service picker. Centred under the heading — the row wraps rather than
+          scrolling, so centring cannot strand a chip out of reach the way it
+          would inside an overflow container.
+        */}
         <div
           role="tablist"
           aria-label="Services"
-          className="mt-10 flex flex-wrap gap-2 sm:mt-12"
+          className="mt-10 flex flex-wrap justify-center gap-2 sm:mt-12"
         >
           {serviceFlow.map((item, index) => {
             const Icon = ICONS[item.icon as keyof typeof ICONS];
@@ -216,9 +266,16 @@ export function ServiceFlowSection() {
             aria-label={`${service.label}: ${service.inputs.join(", ")} go to your dedicated bookkeeper, are reviewed by a Big-4 CPA, and come back as ${service.outputs.join(", ")}.`}
           >
             <defs>
+              {/*
+                The intake side runs on the bridge tones rather than plain
+                white-alpha: what the client hands over arrives cool, and what
+                comes back leaves gold. The two sides of the diagram now differ
+                in hue as well as in direction, which is the fastest way to
+                read which is which.
+              */}
               <linearGradient id={`flow-in-${uid}`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="var(--paper)" stopOpacity="0.16" />
-                <stop offset="100%" stopColor="var(--paper)" stopOpacity="0.42" />
+                <stop offset="0%" stopColor="var(--sea)" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="var(--sea)" stopOpacity="0.75" />
               </linearGradient>
               <linearGradient id={`flow-out-${uid}`} x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.55" />
@@ -231,7 +288,7 @@ export function ServiceFlowSection() {
               {INTAKE.map((d, i) => (
                 <g key={`in-${i}`}>
                   <path d={d} stroke={`url(#flow-in-${uid})`} pathLength={1} className="flow-link" style={{ animationDelay: `${i * 90}ms` }} />
-                  <path d={d} stroke="var(--paper)" strokeOpacity="0.5" pathLength={1} className="flow-pulse" style={{ animationDelay: `${i * 700}ms` }} />
+                  <path d={d} stroke="var(--sea)" strokeOpacity="0.85" pathLength={1} className="flow-pulse" style={{ animationDelay: `${i * 700}ms` }} />
                 </g>
               ))}
               <path d={HANDOFF} stroke={`url(#flow-in-${uid})`} pathLength={1} className="flow-link" style={{ animationDelay: "300ms" }} />
@@ -300,11 +357,73 @@ export function ServiceFlowSection() {
           </svg>
 
           {/* ── Stacked, below md ────────────────────────────────────── */}
-          <div className="md:hidden">
+          {/*
+            The phone rendering is a flow, not three lists.
+
+            It used to be a heading, some bullets, two cards and more bullets —
+            everything the diagram says, with none of what the diagram shows.
+            Nothing connected to anything, so the one idea worth carrying to a
+            small screen, that the work moves through a person, was the idea
+            that got dropped.
+
+            A single spine runs the height of the column and every item hangs
+            off it, so the eye follows one path from what you hand over to what
+            comes back. The review is drawn as a branch feeding up into the
+            bookkeeper rather than as a stage in the middle, which is the same
+            relationship the desktop diagram draws.
+          */}
+          <div className="relative pl-7 md:hidden">
+            <span
+              className="absolute top-3 bottom-3 left-[7px] w-px bg-primary-foreground/20"
+              aria-hidden
+            />
+
             <FlowStage eyebrow="You hand over" items={service.inputs} />
-            <FlowSpineCard {...serviceFlowSpine[0]} accent />
-            <FlowSpineCard {...serviceFlowSpine[1]} />
+
+            <div className="relative my-5">
+              <FlowNodeCard {...serviceFlowSpine[0]} accent />
+
+              {/*
+                The review, attached under the hub it reports into. The arrow
+                is the whole point: it points up, because the CPA hands back to
+                your bookkeeper rather than passing the work along.
+              */}
+              <div className="relative mt-3 pl-5">
+                <span
+                  className="absolute top-0 left-[7px] h-6 w-px bg-primary-foreground/25"
+                  aria-hidden
+                />
+                <ArrowUp
+                  className="absolute top-0 left-[2px] h-3 w-3 text-accent"
+                  aria-hidden
+                />
+                <FlowNodeCard {...serviceFlowSpine[1]} />
+              </div>
+            </div>
+
             <FlowStage eyebrow="You get back" items={service.outputs} tone="accent" />
+          </div>
+
+          {/*
+            The service's own promise, and the way through to its page.
+
+            This is what the separate services band used to carry. Running both
+            put the same seven names on the page twice, a screen apart — once
+            as a picker and once as a list — so the list folded in here, where
+            the reader has already chosen which service they care about.
+          */}
+          <div className="rule-ink mt-10 flex flex-col gap-5 pt-8 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+            <p className="font-display text-pretty text-xl text-balance text-primary-foreground sm:text-2xl">
+              {detail?.tagline ?? service.outputs[0]}
+            </p>
+            {detail ? (
+              <Button asChild variant="quiet-ink" size="cta" className="shrink-0">
+                <Link href={servicePath(detail.slug)}>
+                  <span className="whitespace-nowrap">{detail.title} in detail</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            ) : null}
           </div>
         </div>
       </SiteShell>
@@ -323,22 +442,36 @@ function FlowStage({
 }) {
   return (
     <div className="py-2">
-      <p className="eyebrow text-primary-foreground/50">{eyebrow}</p>
-      <ul role="list" className="mt-3 space-y-2">
+      {/*
+        Sized to match the diagram's own column heads. The desktop labels were
+        enlarged to 17px semibold; leaving this rendering on the 11px `.eyebrow`
+        would have fixed the problem on one breakpoint only.
+      */}
+      <p className="font-display text-base font-semibold tracking-[0.08em] text-primary-foreground/90 uppercase">
+        {eyebrow}
+      </p>
+      <ul role="list" className="mt-3 space-y-2.5">
         {items.map((item) => (
           <li
             key={item}
             className={cn(
-              "flex items-start gap-3 text-base leading-snug",
+              "relative flex items-start text-base leading-snug",
               tone === "accent"
                 ? "text-primary-foreground"
                 : "text-primary-foreground/80"
             )}
           >
+            {/*
+              The node sits ON the spine, not beside the text — it is placed
+              against the column's own left edge so every dot lines up on the
+              one vertical whatever the label wraps to.
+            */}
             <span
               className={cn(
-                "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
-                tone === "accent" ? "bg-accent" : "bg-primary-foreground/40"
+                "absolute top-[0.55rem] -left-[1.55rem] h-2 w-2 shrink-0 rounded-full ring-4",
+                tone === "accent"
+                  ? "bg-accent ring-[color:var(--return-ground)]"
+                  : "bg-primary-foreground/50 ring-[color:var(--return-ground)]"
               )}
               aria-hidden
             />
@@ -350,7 +483,7 @@ function FlowStage({
   );
 }
 
-function FlowSpineCard({
+function FlowNodeCard({
   title,
   body,
   accent,
@@ -360,12 +493,7 @@ function FlowSpineCard({
   accent?: boolean;
 }) {
   return (
-    <div className="relative my-4 pl-6">
-      {/* The connector, so the stack still reads as a flow on a phone. */}
-      <span
-        className="absolute left-[3px] top-0 h-full w-px bg-primary-foreground/20"
-        aria-hidden
-      />
+    <div className="relative">
       <div
         className={cn(
           "rounded-[3px] border p-4",

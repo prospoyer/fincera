@@ -76,7 +76,7 @@ const facts: Fact[] = [
       <>
         {siteConfig.hoursDetail.weekdays} ET.
         <span className="mt-1 block text-muted-foreground">
-          {siteConfig.hoursDetail.thursday} · {siteConfig.hoursDetail.weekend}
+          {siteConfig.hoursDetail.weekend}
         </span>
       </>
     ),

@@ -9,10 +9,9 @@ export const siteConfig = {
   phone: "(646) 347-4827",
   email: "info@finceraaccounting.com",
   address: "1178 Broadway, 3rd Floor #247, New York, NY 10001",
-  hours: "Mon, Tue, Wed & Fri · 8am–6pm ET",
+  hours: "Monday–Friday · 8am–6pm ET",
   hoursDetail: {
-    weekdays: "Mon, Tue, Wed & Fri: 8 AM – 6 PM",
-    thursday: "Thu: Closed",
+    weekdays: "Mon–Fri: 8 AM – 6 PM",
     weekend: "Sat & Sun: Closed",
   },
   location: "New York",
@@ -81,32 +80,6 @@ export const storyBeats = {
     /** The primary action Saad asked to lead with. */
     callLabel: "Book a 30-minute call with a CPA",
     callNote: "With a CPA, not a sales rep. No charge, no pitch deck.",
-    closeCard: {
-      label: "What lands in your inbox",
-      period: "By the 15th",
-      items: [
-        {
-          title: "Reconciled accounts",
-          detail:
-            "Every bank and credit-card account matched line by line, so the balance sheet is something you can build on.",
-        },
-        {
-          title: "P&L, balance sheet, cash flow",
-          detail:
-            "The three statements, on the same date each month, in a format a lender or a board already recognises.",
-        },
-        {
-          title: "AR and AP aging",
-          detail:
-            "Who owes you, who you owe, and what is old enough to need chasing this week rather than next quarter.",
-        },
-        {
-          title: "A CPA's review note",
-          detail:
-            "Anything material flagged in plain language before it reaches you, by the person who signed the close off.",
-        },
-      ],
-    },
   },
   founderQuestions: {
     title: "Questions your reports should answer without a phone call.",
@@ -206,25 +179,6 @@ export const industries = [
   "Healthcare",
 ] as const;
 
-/*
-  The same claims the old four-up metric grid carried, written as one
-  sentence. `strong` marks the figure so it still lands without needing the
-  oversized-number treatment.
-*/
-export const statLine = [
-  { text: "Your close lands by the ", strong: false },
-  { text: "15th", strong: true },
-  { text: ", questions come back inside ", strong: false },
-  { text: "24 hours", strong: true },
-  { text: ", and the work is done by a team carrying ", strong: false },
-  { text: "50+ years", strong: true },
-  { text: " of U.S. accounting and a ", strong: false },
-  { text: `${googleReviewStats.rating.toFixed(1)} rating`, strong: true },
-  {
-    text: ` across ${googleReviewStats.count} verified Google reviews.`,
-    strong: false,
-  },
-] as const;
 
 /*
   Software we work inside rather than replace.
@@ -274,11 +228,20 @@ export const trustLanes: TrustLane[] = [
     label: "Certified and supervised",
     duration: 52,
     items: [
+      /*
+        AICPA and BBB are gone from this lane.
+
+        Their files were not real marks — each was a hand-drawn rectangle with
+        the acronym set in Arial, which is a fabricated credential badge
+        whatever the intent. Both also carry `confirmed: false` in
+        `certificationBadges` below, meaning nobody has verified the firm holds
+        them. Showing an invented BBB accreditation mark is a trademark and
+        false-advertising problem, not a styling one. If the firm does hold
+        either, add the real supplied asset and flip `confirmed`.
+      */
       { name: "QuickBooks ProAdvisor", image: "/badges/quickbooks.svg", wide: true },
       { name: "CPA supervised", image: "/badges/cpa.svg" },
       { name: "Ernst & Young alumni", image: "/badges/ey.svg" },
-      { name: "AICPA", image: "/badges/aicpa.svg" },
-      { name: "Better Business Bureau", image: "/badges/bbb.svg", wide: true },
       { name: "Google verified reviews", image: "/badges/google.svg", wide: true },
       { name: "Bank-grade security", image: "/badges/security.svg" },
     ],
@@ -290,13 +253,13 @@ export const trustLanes: TrustLane[] = [
     reverse: true,
     items: [
       { name: "QuickBooks Online", image: "/badges/quickbooks.svg", wide: true },
-      { name: "Xero" },
+      { name: "Xero", image: "/badges/xero.svg" },
       { name: "Wave" },
-      { name: "Gusto" },
+      { name: "Gusto", image: "/badges/gusto.svg" },
       { name: "Rippling", image: "/badges/rippling.svg", wide: true },
       { name: "Bill.com", image: "/badges/bill.svg", wide: true },
       { name: "Ramp" },
-      { name: "Expensify" },
+      { name: "Expensify", image: "/badges/expensify.svg" },
       { name: "Dext", image: "/badges/dext.svg", wide: true },
     ],
   },
@@ -308,9 +271,9 @@ export const trustLanes: TrustLane[] = [
       { name: "AppFolio", image: "/badges/appfolio.svg", wide: true },
       { name: "Buildium", image: "/badges/buildium.svg", wide: true },
       { name: "Rent Manager" },
-      { name: "Stripe" },
-      { name: "Shopify" },
-      { name: "Expensify" },
+      { name: "Stripe", image: "/badges/stripe.svg" },
+      { name: "Shopify", image: "/badges/shopify.svg" },
+      { name: "Expensify", image: "/badges/expensify.svg" },
     ],
   },
 ];
@@ -698,7 +661,7 @@ export const faqs = [
   {
     question: "What if I need help outside business hours?",
     answer:
-      "Our core hours are Mon–Wed & Fri, 8am–6pm ET (closed Thursday). For urgent items, your dedicated bookkeeper can arrange coverage outside that window when the work requires it.",
+      "Our core hours are Monday to Friday, 8am–6pm ET. For urgent items, your dedicated bookkeeper can arrange coverage outside that window when the work requires it.",
   },
   {
     question: "How does your pricing work? Are there hidden fees?",

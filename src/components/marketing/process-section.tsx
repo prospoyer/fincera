@@ -7,6 +7,14 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import {
+  Check,
+  Handshake,
+  KeyRound,
+  PhoneCall,
+  SlidersHorizontal,
+  UserRoundCheck,
+} from "lucide-react";
 import { processSteps } from "@/lib/site-config";
 import { StepVignette } from "@/components/graphics/step-vignette";
 import { SiteShell } from "@/components/marketing/site-shell";
@@ -30,8 +38,52 @@ const NODES = [
 
 const PATH = `M${NODES.map((n) => `${n.x} ${n.y}`).join(" L")}`;
 
+/*
+  How far along the line each node actually sits, as a fraction of total path
+  length.
+
+  The nodes are not evenly spaced and the segments climb by different amounts,
+  so the real fractions are 0, 0.244, 0.500, 0.756, 1 — not the 0, 0.25, 0.5,
+  0.75, 1 that `index / (count - 1)` gives you. Driving the gold progress line
+  with the index left it stopping just past node 2 and just short of node 4.
+  Derived from the coordinates so it stays true if a node ever moves.
+*/
+const NODE_PROGRESS = (() => {
+  const lengths = NODES.slice(1).map((node, i) =>
+    Math.hypot(node.x - NODES[i].x, node.y - NODES[i].y)
+  );
+  const total = lengths.reduce((sum, l) => sum + l, 0);
+  let travelled = 0;
+  return [0, ...lengths.map((l) => (travelled += l) / total)];
+})();
+
+/*
+  One icon per stage, in order: a call, access granted, the person you get,
+  the system being tuned, the standing relationship.
+*/
+const STEP_ICONS = [
+  PhoneCall,
+  KeyRound,
+  UserRoundCheck,
+  SlidersHorizontal,
+  Handshake,
+] as const;
+
 /** How long a step holds before the timeline moves on, in milliseconds. */
 const DWELL = 5200;
+
+/*
+  One shared beat for the step change.
+
+  The panel, the gold progress line and the node's own scale used to run at
+  500ms, 700ms and 500ms with a 150ms delay on the panel — three timings that
+  never landed together, which is what made the change read as sloppy rather
+  than as one movement. They now share this value, and only the outgoing panel
+  differs: it leaves faster than the new one arrives, which is what stops the
+  card blanking between the two.
+*/
+const BEAT = 520;
+const BEAT_OUT = 260;
 
 /**
  * The path to clean books — one step at a time.
@@ -59,6 +111,14 @@ export function ProcessSection() {
   const [autoplay, setAutoplay] = useState(false);
   const spineRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef(new Map<number, HTMLButtonElement | null>());
+  /*
+    Whether the reader has taken control.
+
+    A ref rather than state: the observer below has to read the current value
+    from inside a callback it registered once, and it must not re-run when this
+    changes.
+  */
+  const tookOver = useRef(false);
 
   /*
     Draw the spine, and start the clock, when the section arrives rather than
@@ -73,7 +133,20 @@ export function ProcessSection() {
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         setDrawn(true);
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        /*
+          Do not start the clock if the reader has already picked a step.
+
+          Clicking a node before the section had scrolled 20% into view set
+          `autoplay` false, and then this observer fired a moment later and set
+          it straight back to true — so the timeline re-armed itself behind the
+          reader, and the travelled line carried on creeping toward the next
+          node instead of resting on the one that had just been chosen. It
+          looked like the line had frozen partway between two steps.
+        */
+        if (
+          !tookOver.current &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
           setAutoplay(true);
         }
         observer.disconnect();
@@ -103,8 +176,15 @@ export function ProcessSection() {
     return () => window.clearTimeout(id);
   }, [autoplay, active]);
 
+  /*
+    The line only creeps when there is a clock to creep against: autoplay
+    running, and a next node to creep toward.
+  */
+  const creeping = autoplay && active < processSteps.length - 1;
+
   /** Any deliberate choice ends autoplay for the rest of the session. */
   const choose = useCallback((index: number) => {
+    tookOver.current = true;
     setAutoplay(false);
     setActive(index);
   }, []);
@@ -136,7 +216,13 @@ export function ProcessSection() {
   };
 
   return (
-    <section className="surface-wash-deep section-pad" aria-labelledby="process-heading">
+    /*
+      Paper, not the same wash as the band above it. The standard section
+      directly overhead is `surface-wash-deep`, and two adjacent bands on one
+      ground read as a single long section — the page loses the beat that tells
+      a reader they have moved on to a new idea.
+    */
+    <section className="surface-paper section-pad" aria-labelledby="process-heading">
       <SiteShell>
         <div className="max-w-3xl">
           <h2 id="process-heading" className="display-lg font-display text-balance">
@@ -156,13 +242,41 @@ export function ProcessSection() {
           className="mt-14 sm:mt-16"
         >
           {/* ── Spine, md and up ─────────────────────────────────────── */}
-          <div className="relative hidden pt-12 md:block">
+          {/*
+            Bottom padding reserves the room the labels now hang into. With
+            every caption below its node, the lowest one (step 1) extends about
+            46px past the box, and without this it would collide with the panel
+            beneath at the moment the panel is tallest.
+          */}
+          <div className="hidden pt-12 pb-14 md:block">
+            {/*
+              The positioning context is this inner box, not the padded wrapper
+              above it — the node overlay sizes itself from `inset-0`, so it has
+              to be the SVG's own box or every `top: y%` lands somewhere else.
+            */}
+            <div className="relative">
+            {/*
+              The box keeps the viewBox's own 1000:120 ratio instead of being
+              stretched to a fixed height.
+
+              It used to carry `preserveAspectRatio="none"` with `h-24`, which
+              at this width meant a 0.927x horizontal and 0.8x vertical scale.
+              That is the failure this codebase already documents for
+              `.tagline-rule`: under non-uniform scaling, `pathLength`-
+              normalised dashes plus `non-scaling-stroke` resolve against a
+              different length in each axis, and the line draws in pieces
+              rather than as one stroke. Both the draw-on and the gold progress
+              were subject to it.
+
+              Holding the ratio fixes the stroke and costs nothing else: the
+              node overlay below positions by percentage of the same box, so
+              with both axes on one scale its arithmetic stays exact.
+            */}
             <svg
               viewBox="0 0 1000 120"
-              preserveAspectRatio="none"
               aria-hidden="true"
               focusable="false"
-              className={cn("process-spine block h-24 w-full lg:h-28", drawn && "is-drawn")}
+              className={cn("process-spine block aspect-[1000/120] w-full", drawn && "is-drawn")}
             >
               <defs>
                 <linearGradient id="spine-fill" x1="0" y1="1" x2="0" y2="0">
@@ -187,7 +301,19 @@ export function ProcessSection() {
                 the active step. Only `stroke-dashoffset` changes, so the
                 progress animates without touching layout.
               */}
+              {/*
+                While autoplay runs, the line creeps toward the node it is
+                about to reach, at the same rate as that node's countdown ring
+                — so the two are visibly one clock and the line lands exactly
+                as the step turns over. Re-keyed per step so the animation
+                restarts from the right place.
+
+                On the last step there is nowhere further to travel, and once
+                the reader takes control there is no clock at all, so both fall
+                back to easing straight to the current node.
+              */}
               <path
+                key={creeping ? `auto-${active}` : "manual"}
                 d={PATH}
                 fill="none"
                 stroke="var(--accent)"
@@ -195,15 +321,25 @@ export function ProcessSection() {
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
                 pathLength={1}
-                style={{
-                  strokeDasharray: 1,
-                  strokeDashoffset: 1 - active / (processSteps.length - 1),
-                  transition: "stroke-dashoffset 700ms cubic-bezier(0.16,1,0.3,1)",
-                }}
+                className={cn(creeping && "spine-progress-auto")}
+                style={
+                  creeping
+                    ? ({
+                        strokeDasharray: 1,
+                        "--spine-from": 1 - NODE_PROGRESS[active],
+                        "--spine-to": 1 - NODE_PROGRESS[active + 1],
+                        "--spine-dwell": `${DWELL}ms`,
+                      } as React.CSSProperties)
+                    : {
+                        strokeDasharray: 1,
+                        strokeDashoffset: 1 - NODE_PROGRESS[active],
+                        transition: `stroke-dashoffset ${BEAT}ms cubic-bezier(0.16,1,0.3,1)`,
+                      }
+                }
               />
             </svg>
 
-            <div className="absolute inset-x-0 bottom-0 top-12">
+            <div className="absolute inset-0">
               {processSteps.map((step, index) => {
                 const isActive = index === active;
                 const isDone = index < active;
@@ -249,30 +385,49 @@ export function ProcessSection() {
                           />
                         </svg>
                       ) : null}
+                      {/*
+                        An icon per stage rather than 01/02/03.
+
+                        The numbers said only "there are five of these", which
+                        the row of nodes already showed — and craft rules out a
+                        counter that carries no information. A key, a pair of
+                        people, a wrench and a handshake each say what actually
+                        happens at that stop, and a step already completed
+                        earns a tick, which a numeral could never show.
+                      */}
                       <span
                         className={cn(
-                          "font-mono-stat relative grid h-8 w-8 place-items-center rounded-full border text-xs transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                          "relative grid h-9 w-9 place-items-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
                           isActive
                             ? "scale-110 border-accent bg-accent text-accent-foreground"
                             : isDone
                               ? "border-primary/50 bg-card text-primary"
-                              : "border-ink/20 bg-card text-ink/50 group-hover:border-primary/45 group-hover:text-primary"
+                              : "border-ink/20 bg-card text-ink/45 group-hover:border-primary/45 group-hover:text-primary"
                         )}
                         aria-hidden
                       >
-                        {index + 1}
+                        {(() => {
+                          const Icon = isDone ? Check : STEP_ICONS[index];
+                          return <Icon className="h-4 w-4" strokeWidth={2} />;
+                        })()}
                       </span>
                     </span>
                     {/*
-                      Labels alternate above and below the line. Five on one
-                      baseline collide before 1280 — the path climbs 72 units
-                      across the band, so a fixed side leaves the later labels
-                      overlapping the earlier ones.
+                      Every label sits below its own node, on the same side.
+
+                      They used to alternate above and below to avoid
+                      collisions, which solved the geometry and broke the
+                      reading: with the line climbing, an alternating label
+                      never sits where the eye expects it, and it stops being
+                      obvious which caption belongs to which number. Capping
+                      the width is the cheaper fix — the nodes are ~199px apart
+                      at this width and ~165px at the md breakpoint, so a label
+                      that cannot exceed 7.5rem has room on both sides at every
+                      width the spine is shown at.
                     */}
                     <span
                       className={cn(
-                        "absolute left-1/2 w-max max-w-[9.5rem] -translate-x-1/2 text-center text-xs leading-tight transition-colors duration-300 lg:text-sm",
-                        index % 2 === 0 ? "bottom-full mb-2.5" : "top-full mt-2.5",
+                        "absolute top-full left-1/2 mt-3 w-max max-w-[7.5rem] -translate-x-1/2 text-center text-xs leading-tight transition-colors duration-300 lg:max-w-[9.5rem] lg:text-sm",
                         isActive ? "font-medium text-ink" : "text-ink/55 group-hover:text-ink/80"
                       )}
                     >
@@ -281,6 +436,7 @@ export function ProcessSection() {
                   </button>
                 );
               })}
+            </div>
             </div>
           </div>
 
@@ -310,7 +466,10 @@ export function ProcessSection() {
                       : "border-ink/15 bg-card text-ink/65"
                   )}
                 >
-                  <span className="font-mono-stat text-xs">{index + 1}</span>
+                  {(() => {
+                    const Icon = STEP_ICONS[index];
+                    return <Icon className="h-4 w-4 shrink-0" aria-hidden />;
+                  })()}
                   {step.title}
                 </button>
               );
@@ -329,29 +488,49 @@ export function ProcessSection() {
                 aria-labelledby={`step-tab-${index}`}
                 aria-hidden={!isActive}
                 inert={!isActive}
+                /*
+                  The incoming panel starts arriving immediately and the
+                  outgoing one leaves in half the time.
+
+                  Before, the outgoing panel faded over 200ms while the
+                  incoming one waited 150ms before starting — so for a stretch
+                  of every change both were near zero and the card visibly
+                  blanked. Overlapping them means there is always something on
+                  screen; the shorter exit keeps the two from muddying each
+                  other in the middle of the cross.
+                */
+                style={{
+                  transitionDuration: `${isActive ? BEAT : BEAT_OUT}ms`,
+                }}
                 className={cn(
-                  "col-start-1 row-start-1 motion-safe:transition-[opacity,transform]",
+                  "col-start-1 row-start-1 motion-safe:transition-[opacity,translate]",
                   "motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]",
                   isActive
-                    ? "opacity-100 motion-safe:translate-y-0 motion-safe:delay-150 motion-safe:duration-500"
-                    : "pointer-events-none opacity-0 motion-safe:translate-y-3 motion-safe:duration-200"
+                    ? "opacity-100 motion-safe:translate-y-0"
+                    : "pointer-events-none opacity-0 motion-safe:translate-y-2"
                 )}
               >
-                <div className="tile flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:gap-10 sm:p-8 lg:gap-14 lg:p-10">
+                {/*
+                  The panel is the navy plate, not a white card. It is the one
+                  thing on this band the reader is meant to be looking at, and
+                  a white tile on a pale band was the quietest surface here
+                  rather than the loudest.
+                */}
+                <div className="standard-plate flex flex-col gap-6 rounded-[3px] p-7 sm:flex-row sm:items-start sm:gap-10 sm:p-10 lg:gap-14 lg:p-12">
                   <div
-                    className="h-20 w-20 shrink-0 text-primary sm:h-24 sm:w-24 lg:h-28 lg:w-28"
+                    className="h-20 w-20 shrink-0 text-accent sm:h-24 sm:w-24 lg:h-28 lg:w-28"
                     aria-hidden
                   >
                     <StepVignette index={index} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono-stat text-xs text-primary/70">
+                    <p className="font-mono-stat text-xs text-accent">
                       Step {index + 1} of {processSteps.length}
                     </p>
-                    <h3 className="display-md mt-2 font-display text-balance">
+                    <h3 className="display-md mt-2 font-display text-balance text-white">
                       {step.title}
                     </h3>
-                    <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-ink/70 lg:text-lg">
+                    <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-white/75 lg:text-lg">
                       {step.body}
                     </p>
                   </div>
