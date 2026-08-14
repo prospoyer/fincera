@@ -161,10 +161,19 @@ export default function AboutPage() {
       >
         <SiteShell>
           <div className="mx-auto max-w-3xl text-center">
-            <h2 id="firm-heading" className="display-lg font-display text-balance">
+            {/*
+              White at the client's direction. On the record because it was
+              measured: white on this gold is 1.97:1, under WCAG's 4.5 for body
+              copy and its 3.0 for large text. Navy on the same ground is
+              8.51:1 if it is ever revisited.
+            */}
+            <h2
+              id="firm-heading"
+              className="display-lg font-display text-balance text-white"
+            >
               Nothing here is unverifiable.
             </h2>
-            <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-accent-foreground/80 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-white sm:text-lg">
               Most firms ask you to take their word for it. Below is an address
               you can stand outside, a number that rings a desk, and the exact
               software your books already live in.
