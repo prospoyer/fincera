@@ -41,36 +41,6 @@ function Panel({
 }
 
 /** An index of links — used for the services hero. */
-export function HeroIndexAside({
-  label,
-  meta,
-  items,
-}: {
-  label: string;
-  meta?: string;
-  items: readonly { title: string; href: string }[];
-}) {
-  return (
-    <Panel label={label} meta={meta}>
-      <ul className="divide-y divide-border">
-        {items.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className="group flex items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-6"
-            >
-              <span className="text-foreground/85 group-hover:text-primary">
-                {item.title}
-              </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Panel>
-  );
-}
-
 /** A plain checked list — used for pricing factors and call facts. */
 export function HeroListAside({
   label,
@@ -103,65 +73,6 @@ export function HeroListAside({
           {footnote}
         </p>
       ) : null}
-    </Panel>
-  );
-}
-
-/** Rating with its star distribution — used for the reviews hero. */
-export function HeroRatingAside({
-  rating,
-  count,
-  distribution,
-}: {
-  rating: number;
-  count: number;
-  distribution: Readonly<Record<number, number>>;
-}) {
-  return (
-    <Panel label="Google rating" meta={`${count} verified`}>
-      <div className="px-5 py-5 sm:px-6">
-        <div className="flex items-end gap-3">
-          <p className="figure-xl text-foreground">
-            <NumberFlow
-              value={rating}
-              format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
-            />
-          </p>
-          <div className="mb-1.5 flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-4 w-4 fill-accent text-accent" aria-hidden />
-            ))}
-          </div>
-        </div>
-
-        <dl className="rule mt-5 space-y-2 pt-5">
-          {[5, 4, 3, 2, 1].map((stars) => {
-            const n = distribution[stars] ?? 0;
-            const pct = count > 0 ? (n / count) * 100 : 0;
-            return (
-              <div key={stars} className="flex items-center gap-3">
-                <dt className="font-mono-stat w-4 shrink-0 text-xs text-muted-foreground">
-                  {stars}
-                </dt>
-                <dd className="flex flex-1 items-center gap-3">
-                  <span
-                    className="h-1.5 flex-1 overflow-hidden rounded-full bg-border"
-                    aria-hidden
-                  >
-                    <span
-                      className="block h-full rounded-full bg-accent"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </span>
-                  <span className="font-mono-stat w-6 shrink-0 text-right text-xs text-muted-foreground">
-                    <NumberFlow value={n} />
-                  </span>
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
-      </div>
     </Panel>
   );
 }

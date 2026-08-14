@@ -179,14 +179,6 @@ export const industries = [
 
 
 /*
-  Software we work inside rather than replace.
-
-  Deliberately kept separate from `certificationBadges`: those are credentials
-  the firm holds and can evidence. These are tools, and listing them as
-  wordmarks rather than brand logos avoids implying a partner or reseller
-  relationship we have not verified.
-*/
-/*
   The trust lanes.
 
   One section replaces four bands that each said a version of "here is what we
@@ -232,8 +224,7 @@ export const trustLanes: TrustLane[] = [
         Their files were not real marks — each was a hand-drawn rectangle with
         the acronym set in Arial, which is a fabricated credential badge
         whatever the intent. Both also carry `confirmed: false` in
-        `certificationBadges` below, meaning nobody has verified the firm holds
-        them. Showing an invented BBB accreditation mark is a trademark and
+        no evidence on file that the firm holds them. Showing an invented BBB accreditation mark is a trademark and
         false-advertising problem, not a styling one. If the firm does hold
         either, add the real supplied asset and flip `confirmed`.
       */
@@ -276,161 +267,6 @@ export const trustLanes: TrustLane[] = [
   },
 ];
 
-export const stackTools = [
-  "QuickBooks Online",
-  "Xero",
-  "Wave",
-  "AppFolio",
-  "Buildium",
-  "Gusto",
-  "Bill.com",
-  "Ramp",
-  "Stripe",
-  "Shopify",
-  "Rent Manager",
-  "Expensify",
-] as const;
-
-
-export const trustBadges = [
-  {
-    title: "QuickBooks ProAdvisor",
-    body: "Every bookkeeper is a QuickBooks ProAdvisor with multi-year U.S. accounting experience.",
-    image: "/badges/quickbooks.svg",
-    width: 140,
-    height: 36,
-  },
-  {
-    title: "Big-4 CPA Supervised",
-    body: "Work reviewed under CPA oversight rooted in Ernst & Young LLP experience.",
-    image: "/badges/cpa.svg",
-    width: 48,
-    height: 48,
-  },
-  {
-    title: "Google Verified Reviews",
-    body: "Every review on our Google listing is from a client we have worked with, published unedited.",
-    image: "/badges/google-g.svg",
-    width: 48,
-    height: 48,
-  },
-  {
-    title: "Bank-Grade Security",
-    body: "256-bit encryption and multi-factor authentication around your financial data.",
-    image: "/badges/security.svg",
-    width: 48,
-    height: 48,
-  },
-] as const;
-
-export const certificationBadges = [
-  {
-    id: "quickbooks",
-    name: "QuickBooks ProAdvisor",
-    shortName: "QB ProAdvisor",
-    confirmed: true,
-    href: "https://quickbooks.intuit.com/accountants/proadvisor/",
-    image: "/badges/quickbooks.svg",
-    width: 130,
-    height: 34,
-  },
-  {
-    id: "google",
-    name: "Google Business Reviews",
-    shortName: "Google",
-    confirmed: true,
-    href: "https://www.google.com/maps/place/Fincera+Accounting/@40.745264,-73.988382,17z",
-    image: "/badges/google.svg",
-    width: 90,
-    height: 30,
-  },
-  {
-    id: "ey",
-    name: "Ernst & Young Alumni Network",
-    shortName: "EY Alumni",
-    confirmed: true,
-    href: "https://www.ey.com/",
-    image: "/badges/ey.svg",
-    width: 69,
-    height: 69,
-    imageClassName: "h-9",
-  },
-  {
-    id: "appfolio",
-    name: "AppFolio Certified",
-    shortName: "AppFolio",
-    confirmed: true,
-    href: "https://www.appfolio.com/",
-    image: "/badges/appfolio.svg",
-    width: 82,
-    height: 21,
-    imageClassName: "h-5",
-  },
-  {
-    id: "buildium",
-    name: "Buildium Certified",
-    shortName: "Buildium",
-    confirmed: true,
-    href: "https://www.buildium.com/",
-    image: "/badges/buildium.svg",
-    width: 189,
-    height: 60,
-    imageClassName: "h-8",
-  },
-  {
-    id: "rippling",
-    name: "Rippling Certified",
-    shortName: "Rippling",
-    confirmed: true,
-    href: "https://www.rippling.com/",
-    image: "/badges/rippling.svg",
-    width: 127,
-    height: 18,
-    imageClassName: "h-4",
-  },
-  {
-    id: "dext",
-    name: "Dext Certified",
-    shortName: "Dext",
-    confirmed: true,
-    href: "https://dext.com/",
-    image: "/badges/dext.svg",
-    width: 620,
-    height: 384,
-    imageClassName: "h-8",
-  },
-  {
-    id: "bill",
-    name: "Bill.com Certified",
-    shortName: "Bill.com",
-    confirmed: true,
-    href: "https://www.bill.com/",
-    image: "/badges/bill.svg",
-    width: 53,
-    height: 35,
-    imageClassName: "h-7",
-  },
-  {
-    id: "aicpa",
-    name: "AICPA Member Firm",
-    shortName: "AICPA",
-    confirmed: false,
-    href: "https://www.aicpa-cima.com/",
-    image: "/badges/aicpa.svg",
-    width: 100,
-    height: 28,
-  },
-  {
-    id: "bbb",
-    name: "BBB Accredited Business",
-    shortName: "BBB",
-    confirmed: false,
-    href: "https://www.bbb.org/",
-    image: "/badges/bbb.svg",
-    width: 100,
-    height: 34,
-  },
-] as const;
 
 export const pricingPreview = {
   title: "What this costs depends on your books.",
@@ -490,7 +326,6 @@ export const serviceFlow = [
   },
 ] as const;
 
-export type ServiceFlow = (typeof serviceFlow)[number];
 
 /** The two constants in the middle of the diagram, whatever the service. */
 export const serviceFlowSpine = [

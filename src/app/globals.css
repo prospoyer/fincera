@@ -301,14 +301,6 @@
     max-width: 68ch;
   }
 
-  /* Gold marker behind a word, the way a highlighter sits under text. */
-  .mark-gold {
-    background-image: linear-gradient(
-      180deg,
-      transparent 62%,
-      oklch(0.79 0.155 78 / 45%) 62%
-    );
-  }
 
   /* ---------------------------------------------------------------------
      Rhythm
@@ -322,9 +314,6 @@
     @apply py-12 sm:py-16 lg:py-20;
   }
 
-  .section-stack {
-    @apply mt-12 sm:mt-16 lg:mt-20;
-  }
 
   /* ---------------------------------------------------------------------
      Surfaces — full-bleed bands that give the page its alternating rhythm
@@ -351,10 +340,6 @@
     color: var(--primary-foreground);
   }
 
-  .surface-brand {
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
 
   .surface-wash {
     background: var(--wash);
@@ -544,19 +529,6 @@
     );
   }
 
-  /* The sheet's ordinary rule. One weight throughout. */
-  .return-rule {
-    border-top: 1px solid var(--return-rule);
-  }
-
-  /*
-    The double rule under a total. On a real return this is what says the
-    figure above it is final and checked — the page uses it for exactly that,
-    and nowhere else.
-  */
-  .return-total {
-    border-bottom: 3px double var(--return-rule-strong);
-  }
 
   /* A boxed field. Square by construction: forms have no rounded corners. */
   .field {
@@ -564,10 +536,6 @@
     border-radius: 0;
   }
 
-  .field-lit {
-    border-color: oklch(0.79 0.155 78 / 45%);
-    background: oklch(0.79 0.155 78 / 6%);
-  }
 
   /*
     A schedule row. The rule under the row thickens to gold and wipes in from
@@ -623,17 +591,6 @@
     background-blend-mode: multiply;
   }
 
-  .tile-flat {
-    @apply relative border border-border;
-    border-radius: 3px;
-  }
-
-  .tile-ink {
-    @apply relative border;
-    border-color: oklch(1 0 0 / 12%);
-    background: oklch(1 0 0 / 4%);
-    border-radius: 3px;
-  }
 
   .card-lift {
     transition:
@@ -669,34 +626,6 @@
       0 16px 36px -18px oklch(0.21 0.035 240 / 0.4);
   }
 
-  .glow-gold {
-    box-shadow:
-      0 1px 2px oklch(0.21 0.035 240 / 0.08),
-      0 14px 34px -16px oklch(0.79 0.155 78 / 0.55);
-  }
-
-  .glass-ink {
-    background: oklch(0.205 0.038 238 / 88%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-
-  /* ---------------------------------------------------------------------
-     Pieces
-     --------------------------------------------------------------------- */
-
-  .kicker-pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.06] px-3.5 py-1.5 text-primary;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .kicker-pill::before {
-    content: "";
-    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-accent;
-  }
 
   /* Big tabular figure used for stats and prices. */
   .figure-xl {
@@ -722,23 +651,6 @@
     z-index: 0;
   }
 
-  /* ---------------------------------------------------------------------
-     Motion
-     --------------------------------------------------------------------- */
-
-  .animate-marquee {
-    animation: marquee 38s linear infinite;
-  }
-
-  /*
-    Pause the rail on hover. A logo wall you cannot stop is a logo wall you
-    cannot read — this is a usability fix that happens to look considered.
-  */
-  @media (hover: hover) {
-    .marquee-mask:hover .animate-marquee {
-      animation-play-state: paused;
-    }
-  }
 
   /* ── Service flow diagram ──────────────────────────────────────────────
      SVG text cannot inherit Tailwind's utilities, so the diagram's type is
@@ -950,10 +862,6 @@
     }
   }
 
-  /* Typing caret. Steps(2) gives a hard blink rather than a soft pulse. */
-  .animate-caret {
-    animation: caret 1.05s steps(2, jump-none) infinite;
-  }
 
   /*
     The initials disc's ring. A slow breath on the border colour and shadow
@@ -1223,63 +1131,6 @@
     }
   }
 
-  /* ---------------------------------------------------------------------
-     Credential logo rail
-     --------------------------------------------------------------------- */
-
-  .credentials-static {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-
-  .credentials-grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .credentials-static.is-embedded,
-  .credentials-grid.is-embedded {
-    justify-content: flex-start;
-    gap: 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .credentials-static,
-    .credentials-grid {
-      gap: 1rem;
-    }
-
-    .credentials-static.is-embedded,
-    .credentials-grid.is-embedded {
-      gap: 1.25rem;
-    }
-  }
-
-  /*
-    The rail scrolls at every width, not just desktop.
-    It was gated at 1024px, which had it exactly backwards: on a phone seven
-    logos cannot sit side by side, so the static fallback wrapped into a tall
-    block while the one screen that actually needed scrolling did not get it.
-    The static list now serves only reduced-motion users, at any width.
-  */
-  .credentials-animated {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .credentials-static {
-      display: none;
-    }
-
-    .credentials-animated {
-      display: block;
-    }
-  }
 
   /* Fade the marquee into the band edges instead of clipping hard. */
   .marquee-mask {
@@ -1331,15 +1182,6 @@ details[open]::details-content {
   }
 }
 
-@keyframes caret {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
 
 @keyframes fade-up {
   from {
@@ -1399,24 +1241,7 @@ details[open]::details-content {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .close-cycle-field .cycle-rule {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
 
-  .close-cycle-field.is-visible .cycle-rule {
-    animation: trace 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .close-cycle-field .cycle-close {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .close-cycle-field.is-visible .cycle-close {
-    animation: mark-in 0.5s var(--ease-expo-out) both;
-  }
 
   .animate-pulse-ring {
     animation: pulse-ring 2.6s var(--ease-expo-out) infinite;
@@ -1424,8 +1249,6 @@ details[open]::details-content {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-caret,
   .animate-pulse-ring {
     animation: none;
   }

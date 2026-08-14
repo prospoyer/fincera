@@ -221,91 +221,14 @@ export const googleReviewStats = {
 } as const;
 
 /*
-  Segment presentation. `blurb` describes the reviewers, not the practice —
-  it may only restate what people in that bucket said about themselves, and
-  it is kept under ~34 characters so it holds one line at 320px and the
-  filter control never changes height when the reader switches.
+  The segment machinery that used to live here — a label/blurb record, a tab
+  order, a bucketed index and a summary type — is gone with the filtered
+  reviews wall it fed. The proof section now names the four industries the firm
+  sells to and picks its quote by author, so nothing derives tabs from the
+  review data any more.
+
+  `segment` stays on each review. It is evidence about who wrote the quote,
+  recorded where the quote is, and the rule it exists to enforce still holds:
+  a segment is only ever set from what the reviewer said about themselves.
 */
-export const reviewSegmentMeta: Record<
-  ReviewSegment,
-  { label: string; blurb: string }
-> = {
-  "small-business": {
-    label: "Small business",
-    blurb: "Owner-operators and contractors.",
-  },
-  ecommerce: {
-    label: "E-commerce",
-    blurb: "Clients running an online store.",
-  },
-  nonprofit: {
-    label: "Nonprofit",
-    blurb: "Clients running a nonprofit.",
-  },
-  "multi-entity": {
-    label: "Multi-entity",
-    blurb: "Books across several companies.",
-  },
-  "property-management": {
-    label: "Property management",
-    blurb: "Clients managing rental property.",
-  },
-  general: {
-    label: "General",
-    blurb: "No client type stated in the review.",
-  },
-};
 
-/**
- * Tab order. `general` is deliberately absent: it is the absence of evidence,
- * not a kind of business, so those reviews appear under "All" and nowhere else.
- */
-const SEGMENT_ORDER = [
-  "small-business",
-  "ecommerce",
-  "nonprofit",
-  "multi-entity",
-  "property-management",
-] as const satisfies readonly ReviewSegment[];
-
-/**
- * Exhaustive by construction: add a segment to the union and TypeScript
- * demands a bucket for it here.
- */
-export const reviewsBySegment = googleReviews.reduce<
-  Record<ReviewSegment, GoogleReview[]>
->(
-  (acc, review) => {
-    acc[review.segment].push(review);
-    return acc;
-  },
-  {
-    "small-business": [],
-    ecommerce: [],
-    nonprofit: [],
-    "multi-entity": [],
-    "property-management": [],
-    general: [],
-  }
-);
-
-export type ReviewSegmentSummary = {
-  id: ReviewSegment;
-  label: string;
-  blurb: string;
-  reviews: GoogleReview[];
-};
-
-/** Every declared segment in tab order, empty ones included. */
-export const reviewSegmentSummaries: ReviewSegmentSummary[] = SEGMENT_ORDER.map(
-  (id) => ({ id, ...reviewSegmentMeta[id], reviews: reviewsBySegment[id] })
-);
-
-/**
- * What a filter UI should offer. An unevidenced segment has no reviews, so it
- * has no tab — the alternative is a tab that promises a client type we cannot
- * show a single review for.
- */
-export const populatedReviewSegments = reviewSegmentSummaries.filter(
-  (segment) => segment.reviews.length > 0
-);

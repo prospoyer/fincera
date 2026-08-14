@@ -20,7 +20,3 @@ export function getResendConfig(): ResendConfig | null {
     domain: process.env.RESEND_DOMAIN?.trim(),
   };
 }
-
-export function isResendConfigured() {
-  return getResendConfig() !== null;
-}
