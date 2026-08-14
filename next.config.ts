@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
         carries that content rather than being left to 404.
       */
       { source: "/services", destination: "/#services", permanent: true },
+      { source: "/pricing", destination: "/#pricing", permanent: true },
       { source: "/services/:slug", destination: "/#services", permanent: true },
       { source: "/reviews", destination: "/about#reviews", permanent: true },
       { source: "/faq", destination: "/#faq", permanent: true },

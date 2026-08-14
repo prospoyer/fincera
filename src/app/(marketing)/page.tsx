@@ -21,7 +21,7 @@ export const metadata = homeMetadata;
   Cut rather than restyled: `StrugglesSection` ("Most weeks start the same
   way") opened by describing the reader's problem back to them, which is a
   paragraph of throat-clearing before the page says anything about Fincera.
-  `PricingPreviewSection` still exists at /pricing. `TrustSection`, the
+  `TrustSection`, the
   credentials strip, the platform rail and the client rail all collapsed into
   `TrustLanesSection` — four bands making one claim at four scroll depths.
 

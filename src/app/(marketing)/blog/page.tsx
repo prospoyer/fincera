@@ -13,6 +13,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { PageHero } from "@/components/marketing/page-hero";
 import { SiteShell } from "@/components/marketing/site-shell";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = createPageMetadata({
   path: "/blog",
@@ -80,7 +81,17 @@ export default function BlogIndexPage() {
       <PageHero
         title="What we would tell you on the call"
         description="No listicles and no news roundups. Each piece is one thing we end up explaining often enough that it was worth writing down properly — the checklist, the trade-off, the deadline that arrives sooner than people expect."
-      />
+      >
+        <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
+          <Link href="/book">
+            Book a 30-minute call with a CPA
+            <ArrowUpRight className="h-5 w-5" />
+          </Link>
+        </Button>
+        <Button asChild variant="quiet-ink" size="cta-lg" className="w-full sm:w-auto">
+          <Link href="#articles-heading">Read the articles</Link>
+        </Button>
+      </PageHero>
 
       <section aria-labelledby="articles-heading" className="surface-paper section-pad">
         <SiteShell>

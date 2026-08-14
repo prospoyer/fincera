@@ -51,7 +51,7 @@ export const navLinks = [
 export const footerLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/resources", label: "Resources" },
-  { href: "/pricing", label: "How pricing works" },
+  { href: "/#pricing", label: "How pricing works" },
   { href: "/#tools", label: "Free tools" },
 ] as const;
 

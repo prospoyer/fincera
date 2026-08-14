@@ -62,29 +62,51 @@ export function PageHero({
         )}
       >
         <SiteShell className="relative z-2 flex flex-1 flex-col justify-center">
+          {/*
+            Centred when there is nothing beside it, matching the homepage.
+
+            A page with an aside is a two-column composition and has to stay
+            left-aligned — `book` and `pricing` both carry one. Everything else
+            opens the way the homepage does, which is the point: the reader
+            should not be able to tell which route they landed on from the
+            shape of the first screen.
+          */}
           <div
             className={cn(
-              aside && "grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
+              aside
+                ? "grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
+                : "mx-auto w-full text-center"
             )}
           >
             <div className={cn(aside && "lg:col-span-7")}>
               <h1
                 className={cn(
-                  "display-xl font-display text-white",
-                  aside ? "max-w-2xl" : wideTitle ? "max-w-5xl" : "max-w-4xl"
+                  "display-xl font-display text-balance text-white",
+                  aside
+                    ? "max-w-2xl"
+                    : cn("mx-auto", wideTitle ? "max-w-5xl" : "max-w-4xl")
                 )}
               >
                 {title}
               </h1>
               <p
                 className={cn(
-                  "mt-6 text-pretty text-base leading-relaxed text-white/70 sm:text-lg lg:text-xl",
-                  aside ? "max-w-xl" : "max-w-2xl lg:max-w-3xl"
+                  "mt-6 text-pretty text-base leading-relaxed text-white/70 sm:mt-8 sm:text-lg lg:text-xl",
+                  aside ? "max-w-xl" : "mx-auto max-w-[62ch]"
                 )}
               >
                 {description}
               </p>
-              {children ? <div className="mt-8">{children}</div> : null}
+              {children ? (
+                <div
+                  className={cn(
+                    "mt-9",
+                    !aside && "flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap"
+                  )}
+                >
+                  {children}
+                </div>
+              ) : null}
             </div>
 
             {aside ? <div className="lg:col-span-5">{aside}</div> : null}
