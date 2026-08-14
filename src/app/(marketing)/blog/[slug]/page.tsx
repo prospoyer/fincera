@@ -125,15 +125,22 @@ function MetaRule() {
   return (
     <span
       aria-hidden
-      className="h-3 w-px shrink-0 bg-muted-foreground/35"
+      className="h-3 w-px shrink-0 bg-white/30"
     />
   );
 }
 
+/*
+  Sits on the navy hero, so it is tinted from white rather than using
+  `muted-foreground` — that token is a dark navy meant for paper, and on the
+  hero it rendered as navy on navy.
+*/
 function ArticleMeta({ article }: { article: Article }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
-      <span className="eyebrow text-primary">{article.category}</span>
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-white/60">
+      <span className="font-mono-stat text-xs tracking-[0.1em] text-accent uppercase">
+        {article.category}
+      </span>
       <MetaRule />
       <time dateTime={article.published}>
         {formatArticleDate(article.published)}
@@ -168,6 +175,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
         title={article.title}
         description={article.excerpt}
         wideTitle
+        compact
         showCredentials={false}
       >
         <ArticleMeta article={article} />

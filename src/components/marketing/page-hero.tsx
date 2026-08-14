@@ -17,6 +17,14 @@ type PageHeroProps = {
   wideTitle?: boolean;
   /** Show credential logo strip below intro (default on interior pages). */
   showCredentials?: boolean;
+  /**
+   * Drop the viewport-height floor.
+   *
+   * An article hero has one job — name the piece — and a full screen of navy
+   * before the first paragraph makes the reader scroll past the thing they
+   * came for. Index pages keep the tall hero; article pages do not.
+   */
+  compact?: boolean;
 };
 
 /**
@@ -37,6 +45,7 @@ export function PageHero({
   aside,
   wideTitle = false,
   showCredentials = true,
+  compact = false,
 }: PageHeroProps) {
   return (
     /*
@@ -46,7 +55,12 @@ export function PageHero({
       variant of the idea.
     */
     <div className="navy-stack">
-      <section className="relative flex min-h-[calc(100svh-4.25rem)] flex-col overflow-hidden py-0 pt-28 pb-14 sm:pb-20 lg:min-h-svh lg:py-24 lg:pt-32">
+      <section
+        className={cn(
+          "relative flex flex-col overflow-hidden py-0 pt-28 pb-14 sm:pb-20 lg:py-24 lg:pt-32",
+          !compact && "min-h-[calc(100svh-4.25rem)] lg:min-h-svh"
+        )}
+      >
         <SiteShell className="relative z-2 flex flex-1 flex-col justify-center">
           <div
             className={cn(
