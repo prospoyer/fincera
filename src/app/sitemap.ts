@@ -1,5 +1,4 @@
 import { siteConfig } from "@/lib/site-config";
-import { getAllServiceSlugs, servicePath } from "@/lib/service-pages";
 import { articles, blogPath } from "@/lib/blog";
 
 /** Approximate last content update — bump when pages change materially. */
@@ -14,12 +13,6 @@ const ROUTES: Array<{
 }> = [
   { path: "", changeFrequency: "weekly", priority: 1 },
   { path: "/book", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/services", changeFrequency: "monthly", priority: 0.9 },
-  ...getAllServiceSlugs().map((slug) => ({
-    path: servicePath(slug),
-    changeFrequency: "monthly" as const,
-    priority: 0.85,
-  })),
   { path: "/pricing", changeFrequency: "monthly", priority: 0.85 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },

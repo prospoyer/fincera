@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CredentialsMarquee } from "@/components/marketing/credentials-marquee";
+import { TrustLanesSection } from "@/components/marketing/trust-lanes-section";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { cn } from "@/lib/utils";
 
@@ -39,8 +39,15 @@ export function PageHero({
   showCredentials = true,
 }: PageHeroProps) {
   return (
-    <>
-      <section className="hero-ambient relative flex min-h-[calc(100svh-4.25rem)] flex-col overflow-hidden border-b border-border py-0 pb-14 sm:pb-20 lg:min-h-svh lg:py-24">        <SiteShell className="flex flex-1 flex-col justify-center">
+    /*
+      The same navy stack the homepage and about page open with: hero and logo
+      rails in one wrapper, sharing a single gradient and one ruling, so every
+      route opens identically instead of the interior pages carrying a paler
+      variant of the idea.
+    */
+    <div className="navy-stack">
+      <section className="relative flex min-h-[calc(100svh-4.25rem)] flex-col overflow-hidden py-0 pt-28 pb-14 sm:pb-20 lg:min-h-svh lg:py-24 lg:pt-32">
+        <SiteShell className="relative z-2 flex flex-1 flex-col justify-center">
           <div
             className={cn(
               aside && "grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
@@ -49,7 +56,7 @@ export function PageHero({
             <div className={cn(aside && "lg:col-span-7")}>
               <h1
                 className={cn(
-                  "display-xl font-display",
+                  "display-xl font-display text-white",
                   aside ? "max-w-2xl" : wideTitle ? "max-w-5xl" : "max-w-4xl"
                 )}
               >
@@ -57,7 +64,7 @@ export function PageHero({
               </h1>
               <p
                 className={cn(
-                  "mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl",
+                  "mt-6 text-pretty text-base leading-relaxed text-white/70 sm:text-lg lg:text-xl",
                   aside ? "max-w-xl" : "max-w-2xl lg:max-w-3xl"
                 )}
               >
@@ -70,9 +77,12 @@ export function PageHero({
           </div>
         </SiteShell>
       </section>
-      {showCredentials ? (
-        <CredentialsMarquee variant="strip" className="border-t-0" />
-      ) : null}
-    </>
+      {/*
+        The real logo rail, not the old credentials strip. That strip rendered
+        an empty list item for every mark without an image file on disk, which
+        is why interior pages showed a row of bare bullets under two labels.
+      */}
+      {showCredentials ? <TrustLanesSection /> : null}
+    </div>
   );
 }

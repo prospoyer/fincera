@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
   */
   async redirects() {
     return [
+      /*
+        The /services index and its six detail pages were removed. They were
+        indexed and linked, so each redirects to the homepage band that now
+        carries that content rather than being left to 404.
+      */
+      { source: "/services", destination: "/#services", permanent: true },
+      { source: "/services/:slug", destination: "/#services", permanent: true },
       { source: "/reviews", destination: "/about#reviews", permanent: true },
       { source: "/faq", destination: "/#faq", permanent: true },
       { source: "/tools", destination: "/#tools", permanent: true },

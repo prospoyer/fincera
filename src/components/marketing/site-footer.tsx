@@ -14,7 +14,7 @@ import {
   navLinks,
   siteConfig,
 } from "@/lib/site-config";
-import { serviceDetails, servicePath } from "@/lib/service-pages";
+import { services } from "@/lib/site-config";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Separator } from "@/components/ui/separator";
 
@@ -92,18 +92,14 @@ export function SiteFooter() {
           <div className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
             <div>
               <p className="eyebrow text-muted-foreground">Services</p>
-              <ul className="mt-3 grid gap-x-6 sm:grid-cols-1 lg:grid-cols-2">
-                {serviceDetails.map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      href={servicePath(service.slug)}
-                      className="inline-flex min-h-9 items-center text-sm text-muted-foreground transition hover:text-primary lg:min-h-7"
-                    >
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {/*
+                Names, not links: the per-service pages have been removed, so
+                linking each one would send the reader through a redirect to
+                the same homepage band.
+              */}
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                {services.map((service) => service.title).join(" · ")}
+              </p>
             </div>
 
             {/*

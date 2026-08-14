@@ -44,7 +44,6 @@ export const siteConfig = {
   The CTA carries the booking action rather than a nav item.
 */
 export const navLinks = [
-  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
 ] as const;

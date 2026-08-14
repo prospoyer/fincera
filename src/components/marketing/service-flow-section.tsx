@@ -10,12 +10,9 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { serviceFlow, serviceFlowSpine } from "@/lib/site-config";
-import { serviceDetails, servicePath } from "@/lib/service-pages";
 import { SiteShell } from "@/components/marketing/site-shell";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const ICONS = {
@@ -121,12 +118,6 @@ export function ServiceFlowSection() {
   const uid = useId().replace(/:/g, "");
 
   const service = serviceFlow[active];
-  /*
-    Not every flow has a page behind it — `nonprofit` is a flow the firm runs
-    but has no service page written for it — so the link is conditional rather
-    than assumed.
-  */
-  const detail = serviceDetails.find((item) => item.slug === service.slug);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -182,7 +173,8 @@ export function ServiceFlowSection() {
         base colours and with their own radial washes, so the join between this
         band and the rails showed as a step in tone. One class, one sheet.
       */
-      className="relative overflow-hidden section-pad"
+      id="services"
+      className="relative overflow-hidden section-pad scroll-mt-8"
       aria-labelledby="flow-heading"
     >
       <SiteShell className="relative z-2">
@@ -405,25 +397,14 @@ export function ServiceFlowSection() {
           </div>
 
           {/*
-            The service's own promise, and the way through to its page.
-
-            This is what the separate services band used to carry. Running both
-            put the same seven names on the page twice, a screen apart — once
-            as a picker and once as a list — so the list folded in here, where
-            the reader has already chosen which service they care about.
+            The service's own promise. The link that used to sit beside it
+            pointed at /services/[slug]; those pages have been removed, so the
+            promise stands alone rather than pointing at a redirect.
           */}
-          <div className="rule-ink mt-10 flex flex-col gap-5 pt-8 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+          <div className="rule-ink mt-10 pt-8 sm:mt-12">
             <p className="font-display text-pretty text-xl text-balance text-primary-foreground sm:text-2xl">
-              {detail?.tagline ?? service.outputs[0]}
+              {service.outputs[0]}
             </p>
-            {detail ? (
-              <Button asChild variant="quiet-ink" size="cta" className="shrink-0">
-                <Link href={servicePath(detail.slug)}>
-                  <span className="whitespace-nowrap">{detail.title} in detail</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            ) : null}
           </div>
         </div>
       </SiteShell>
