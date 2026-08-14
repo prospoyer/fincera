@@ -966,6 +966,119 @@
     }
   }
 
+  /* ---------------------------------------------------------------------
+     Sector orbit
+
+     The industries circling the mark. Two counter-rotating rings, so the
+     field reads as movement rather than as one turntable — and so a label on
+     the outer ring is never permanently opposite the same label on the inner
+     one.
+
+     Every moving part is a `transform` on its own element, which keeps the
+     whole thing on the compositor: fourteen labels animating position via
+     `top`/`left` would relayout the section sixty times a second.
+
+     Labels counter-spin at exactly the ring's duration in reverse, which is
+     what holds them upright while the ring turns underneath them. The radius
+     is a custom property so one rule serves both rings and every breakpoint.
+     --------------------------------------------------------------------- */
+
+  .orbit {
+    position: relative;
+    display: none;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+
+  /*
+    The paths themselves, drawn as hairline circles.
+
+    Without them the labels read as scattered text rather than as things in
+    orbit — the eye needs the track to understand that the arrangement is a
+    system and not an accident.
+  */
+  .orbit-path {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    aspect-ratio: 1;
+    width: calc(var(--orbit-radius) * 2);
+    translate: -50% -50%;
+    border: 1px dashed oklch(0.21 0.035 240 / 22%);
+    border-radius: 9999px;
+  }
+
+  /*
+    Shown only where there is room to draw it. Below 768px a 46rem field with
+    fourteen labels on it collapses into overlapping text, and the wrapped
+    list underneath is the better read — so that stays the mobile rendering
+    rather than a shrunken orbit nobody can parse.
+  */
+  @media (min-width: 768px) {
+    .orbit {
+      display: block;
+    }
+
+    .orbit-fallback {
+      display: none;
+    }
+  }
+
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit-ring {
+      animation: orbit-spin var(--orbit-duration) linear infinite;
+    }
+
+    .orbit-label {
+      animation: orbit-spin var(--orbit-duration) linear infinite reverse;
+    }
+
+    .orbit-ring--reverse {
+      animation-direction: reverse;
+    }
+
+    .orbit-ring--reverse .orbit-label {
+      animation-direction: normal;
+    }
+
+    /* Pause on hover so a name can actually be read. */
+    .orbit:hover .orbit-ring,
+    .orbit:hover .orbit-label {
+      animation-play-state: paused;
+    }
+  }
+
+  .orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: rotate(var(--orbit-angle)) translate(var(--orbit-radius))
+      rotate(calc(-1 * var(--orbit-angle)));
+  }
+
+  .orbit-label {
+    display: block;
+    translate: -50% -50%;
+    white-space: nowrap;
+    border-radius: 9999px;
+  }
+
+  @keyframes orbit-spin {
+    from {
+      rotate: 0deg;
+    }
+    to {
+      rotate: 360deg;
+    }
+  }
+
   /*
     The live tab's rule, sweeping across as its dwell runs down. The highlight
     and the countdown are the same object, so there is one thing to watch

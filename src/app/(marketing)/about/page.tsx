@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Award,
   CalendarCheck,
+  Clock,
   Laptop,
+  Lock,
+  Mail,
+  MapPin,
+  Phone,
   ShieldCheck,
   UserRound,
 } from "lucide-react";
@@ -12,6 +18,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { TrustLanesSection } from "@/components/marketing/trust-lanes-section";
+import { SectorOrbit } from "@/components/marketing/sector-orbit";
 import { SiteShell } from "@/components/marketing/site-shell";
 import { Button } from "@/components/ui/button";
 
@@ -110,7 +117,19 @@ export default function AboutPage() {
             {reviewStandard.pillars.map((pillar, index) => {
               const Icon = VALUE_ICONS[index] ?? ShieldCheck;
               return (
-                <li key={pillar.title} className="bg-card p-8 sm:p-10">
+                <li
+                  key={pillar.title}
+                  /*
+                    Alternating tints rather than four identical white cells.
+                    Navy and gold at 4% each: enough to give the grid a rhythm,
+                    far too little to compete with the text sitting on it.
+                  */
+                  className={
+                    index % 2 === 0
+                      ? "bg-card p-8 sm:p-10"
+                      : "bg-[color-mix(in_oklch,var(--primary),var(--card)_94%)] p-8 sm:p-10"
+                  }
+                >
                   <span
                     className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-foreground"
                     aria-hidden
@@ -133,63 +152,101 @@ export default function AboutPage() {
       {/* ── The checkable facts ──────────────────────────────────────── */}
       <section className="surface-paper section-pad" aria-labelledby="firm-heading">
         <SiteShell>
-          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-            <div>
-              <h2 id="firm-heading" className="display-md font-display text-balance">
-                Every claim on this page is checkable.
-              </h2>
-              <p className="mt-5 max-w-[40ch] text-base leading-relaxed text-muted-foreground">
-                An address you can visit, a number that rings, a listing you can
-                open, and the software your books already live in.
-              </p>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 id="firm-heading" className="display-lg font-display text-balance">
+              Nothing here is unverifiable.
+            </h2>
+            <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Most firms ask you to take their word for it. Below is an address
+              you can stand outside, a number that rings a desk, and the exact
+              software your books already live in.
+            </p>
+          </div>
+
+          {/*
+            A bento, not a definition list.
+
+            As eight ruled rows these read as equal weight, which is wrong: two
+            of them are things a visitor can do right now, and the rest are
+            things they can check. The actionable pair gets the largest tiles
+            and real controls; the rest stay quiet around them. Every claim is
+            still drawn from `site-config`, so the page can be audited against
+            the config rather than believed.
+          */}
+          <div className="mt-14 grid gap-4 sm:mt-20 lg:grid-cols-3">
+            {/* Reach us — the one thing a visitor can act on immediately. */}
+            <div className="standard-plate flex flex-col justify-between rounded-[3px] p-8 lg:col-span-2 lg:p-12">
+              <div>
+                <h3 className="font-display text-2xl text-white sm:text-3xl">
+                  A number that rings a desk.
+                </h3>
+                <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-white/70">
+                  Not a queue, not a form that promises a reply. You reach
+                  people who already know your chart of accounts.
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a
+                  href={telHref}
+                  className="font-display inline-flex min-h-12 items-center gap-2.5 rounded-full bg-accent px-6 text-base text-accent-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--accent),black_8%)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/50"
+                >
+                  <Phone className="h-4 w-4" aria-hidden />
+                  {siteConfig.phone}
+                </a>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/25 px-6 text-base text-white transition-colors hover:border-white/60 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/50"
+                >
+                  <Mail className="h-4 w-4" aria-hidden />
+                  {siteConfig.email}
+                </a>
+              </div>
+            </div>
+
+            {/* Where and when. */}
+            <div className="flex flex-col justify-between gap-8 rounded-[3px] border border-border bg-card p-8 lg:p-10">
+              <div>
+                <MapPin className="h-5 w-5 text-primary" aria-hidden />
+                <p className="font-display mt-4 text-lg leading-snug text-balance">
+                  {siteConfig.address}
+                </p>
+              </div>
+              <div>
+                <Clock className="h-5 w-5 text-primary" aria-hidden />
+                <p className="font-display mt-4 text-lg leading-snug">
+                  {siteConfig.hoursDetail.weekdays} ET
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {siteConfig.hoursDetail.weekend}
+                </p>
+              </div>
             </div>
 
             {/*
-              A definition list, not headings: these are peer details about one
-              firm, and eight `h3`s would put each in the document outline as
-              though it were a section of the page.
+              The three quiet tiles carry the bridge tones rather than three
+              identical white cards — teal, sea and brass are the hues that sit
+              between the brand's navy and its gold, so the row gains colour
+              without introducing anything that is not already in the palette.
             */}
-            <dl className="border-t border-border">
-              <Fact term="Where we are" detail={siteConfig.address} />
-              <Fact
-                term="Who we work with"
-                detail="Founders, operators and property managers across the United States — from solo operators and lean teams to multi-entity businesses reporting to a board or a lender."
-              />
-              <Fact
-                term="Direct line"
-                detail={
-                  <>
-                    <a href={telHref} className="text-primary underline-offset-4 hover:underline">
-                      {siteConfig.phone}
-                    </a>{" "}
-                    or{" "}
-                    <a
-                      href={`mailto:${siteConfig.email}`}
-                      className="text-primary underline-offset-4 hover:underline"
-                    >
-                      {siteConfig.email}
-                    </a>{" "}
-                    — you reach people who already know your chart of accounts.
-                  </>
-                }
-              />
-              <Fact
-                term="Hours"
-                detail={`${siteConfig.hoursDetail.weekdays} ET. ${siteConfig.hoursDetail.weekend}.`}
-              />
-              <Fact
-                term="Experience"
-                detail="A team carrying 50+ years of U.S. accounting, every bookkeeper a QuickBooks ProAdvisor, all of it reviewed under CPA oversight rooted in Ernst & Young LLP experience."
-              />
-              <Fact
-                term="Your software"
-                detail="QuickBooks Online, Xero, Wave, AppFolio, Buildium, and the banks and apps already feeding your books. We tighten what you run instead of charging you to migrate."
-              />
-              <Fact
-                term="Your data"
-                detail="256-bit encryption and multi-factor authentication, with access limited to the people working your engagement."
-              />
-            </dl>
+            <FactTile
+              icon={Award}
+              tint="var(--tide)"
+              title="50+ years of U.S. accounting"
+              body="Every bookkeeper a QuickBooks ProAdvisor, all of it reviewed under CPA oversight rooted in Ernst & Young LLP experience."
+            />
+            <FactTile
+              icon={Laptop}
+              tint="var(--sea)"
+              title="Your software, not ours"
+              body="QuickBooks Online, Xero, Wave, AppFolio, Buildium, and the banks and apps already feeding your books. We tighten what you run instead of charging you to migrate."
+            />
+            <FactTile
+              icon={Lock}
+              tint="var(--moss)"
+              title="Bank-grade on your data"
+              body="256-bit encryption and multi-factor authentication, with access limited to the people working your engagement."
+            />
           </div>
         </SiteShell>
       </section>
@@ -210,16 +267,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <ul className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-2.5 sm:mt-14 sm:gap-3">
-            {industries.map((industry) => (
-              <li
-                key={industry}
-                className="rounded-full border border-[var(--ink)]/25 bg-[var(--ink)]/[0.06] px-4 py-2 text-sm sm:px-5 sm:py-2.5 sm:text-base"
-              >
-                {industry}
-              </li>
-            ))}
-          </ul>
+          <SectorOrbit />
         </SiteShell>
       </section>
 
@@ -228,13 +276,43 @@ export default function AboutPage() {
   );
 }
 
-function Fact({ term, detail }: { term: string; detail: React.ReactNode }) {
+/**
+ * One quiet tile: a fact the reader can check rather than act on.
+ *
+ * `tint` colours the icon disc and a hairline at the top of the card. It is
+ * deliberately not applied to the card's ground — three saturated panels in a
+ * row would compete with the navy plate above them, which is the tile that
+ * actually wants the attention.
+ */
+function FactTile({
+  icon: Icon,
+  title,
+  body,
+  tint,
+}: {
+  icon: typeof Award;
+  title: string;
+  body: string;
+  tint: string;
+}) {
   return (
-    <div className="grid gap-x-10 gap-y-1.5 border-b border-border py-5 sm:grid-cols-[minmax(0,14ch)_minmax(0,1fr)] sm:py-6">
-      <dt className="font-display text-base sm:text-lg">{term}</dt>
-      <dd className="max-w-[64ch] text-base leading-relaxed text-muted-foreground">
-        {detail}
-      </dd>
+    <div
+      className="relative overflow-hidden rounded-[3px] border border-border bg-card p-8 lg:p-10"
+      style={{ borderTop: `3px solid ${tint}` }}
+    >
+      <span
+        className="flex h-11 w-11 items-center justify-center rounded-full"
+        style={{ background: `color-mix(in oklch, ${tint}, transparent 86%)` }}
+        aria-hidden
+      >
+        <Icon className="h-5 w-5" style={{ color: tint }} />
+      </span>
+      <h3 className="font-display mt-5 text-xl text-balance sm:text-2xl">
+        {title}
+      </h3>
+      <p className="mt-3 max-w-[46ch] text-base leading-relaxed text-muted-foreground">
+        {body}
+      </p>
     </div>
   );
 }
