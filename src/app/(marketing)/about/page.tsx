@@ -150,13 +150,21 @@ export default function AboutPage() {
       </section>
 
       {/* ── The checkable facts ──────────────────────────────────────── */}
-      <section className="surface-paper section-pad" aria-labelledby="firm-heading">
+      {/*
+        Gold ground, navy tiles. The band's job is to feel like evidence laid
+        out on a table, and navy plates on gold read as objects placed on a
+        surface where white cards on paper read as more page.
+      */}
+      <section
+        className="bg-accent section-pad text-accent-foreground"
+        aria-labelledby="firm-heading"
+      >
         <SiteShell>
           <div className="mx-auto max-w-3xl text-center">
             <h2 id="firm-heading" className="display-lg font-display text-balance">
               Nothing here is unverifiable.
             </h2>
-            <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-accent-foreground/80 sm:text-lg">
               Most firms ask you to take their word for it. Below is an address
               you can stand outside, a number that rings a desk, and the exact
               software your books already live in.
@@ -205,19 +213,19 @@ export default function AboutPage() {
             </div>
 
             {/* Where and when. */}
-            <div className="flex flex-col justify-between gap-8 rounded-[3px] border border-border bg-card p-8 lg:p-10">
+            <div className="flex flex-col justify-between gap-8 rounded-[3px] bg-[var(--ink)] p-8 text-white lg:p-10">
               <div>
-                <MapPin className="h-5 w-5 text-primary" aria-hidden />
+                <MapPin className="h-5 w-5 text-accent" aria-hidden />
                 <p className="font-display mt-4 text-lg leading-snug text-balance">
                   {siteConfig.address}
                 </p>
               </div>
               <div>
-                <Clock className="h-5 w-5 text-primary" aria-hidden />
+                <Clock className="h-5 w-5 text-accent" aria-hidden />
                 <p className="font-display mt-4 text-lg leading-snug">
                   {siteConfig.hoursDetail.weekdays} ET
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-sm text-white/60">
                   {siteConfig.hoursDetail.weekend}
                 </p>
               </div>
@@ -303,12 +311,12 @@ function FactTile({
 }) {
   return (
     <div
-      className="relative overflow-hidden rounded-[3px] border border-border bg-card p-8 lg:p-10"
+      className="relative overflow-hidden rounded-[3px] bg-[var(--ink)] p-8 text-white lg:p-10"
       style={{ borderTop: `3px solid ${tint}` }}
     >
       <span
         className="flex h-11 w-11 items-center justify-center rounded-full"
-        style={{ background: `color-mix(in oklch, ${tint}, transparent 86%)` }}
+        style={{ background: `color-mix(in oklch, ${tint}, transparent 80%)` }}
         aria-hidden
       >
         <Icon className="h-5 w-5" style={{ color: tint }} />
@@ -316,7 +324,7 @@ function FactTile({
       <h3 className="font-display mt-5 text-xl text-balance sm:text-2xl">
         {title}
       </h3>
-      <p className="mt-3 max-w-[46ch] text-base leading-relaxed text-muted-foreground">
+      <p className="mt-3 max-w-[46ch] text-base leading-relaxed text-white/70">
         {body}
       </p>
     </div>
