@@ -26,7 +26,14 @@ const nextConfig: NextConfig = {
       { source: "/services", destination: "/#services", permanent: true },
       { source: "/pricing", destination: "/#pricing", permanent: true },
       { source: "/services/:slug", destination: "/#services", permanent: true },
-      { source: "/reviews", destination: "/about#reviews", permanent: true },
+      { source: "/resources", destination: "/", permanent: true },
+      /*
+        The About page no longer carries a reviews band, so this can no longer
+        point at /about#reviews — that anchor was removed with the section and
+        the redirect was landing readers mid-page at nothing. The homepage
+        reviews band is where the quotes live now.
+      */
+      { source: "/reviews", destination: "/#reviews", permanent: true },
       { source: "/faq", destination: "/#faq", permanent: true },
       { source: "/tools", destination: "/#tools", permanent: true },
       { source: "/tools/scope", destination: "/#tools", permanent: true },

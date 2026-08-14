@@ -21,7 +21,6 @@ const ROUTES: Array<{
     priority: 0.7,
     lastModified: article.updated ?? article.published,
   })),
-  { path: "/resources", changeFrequency: "monthly", priority: 0.7 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/cookies", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
