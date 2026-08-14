@@ -72,7 +72,7 @@ export function SiteFooter() {
                 <Phone className="h-4 w-4 text-primary" />
                 <a
                   href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                  className="inline-flex min-h-9 items-center transition hover:text-foreground"
+                  className="inline-flex min-h-11 items-center transition hover:text-foreground lg:min-h-8"
                 >
                   {siteConfig.phone}
                 </a>
@@ -81,7 +81,7 @@ export function SiteFooter() {
                 <Mail className="h-4 w-4 text-primary" />
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="inline-flex min-h-9 items-center break-all transition hover:text-foreground"
+                  className="inline-flex min-h-11 items-center break-all transition hover:text-foreground lg:min-h-8"
                 >
                   {siteConfig.email}
                 </a>
@@ -140,7 +140,7 @@ export function SiteFooter() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="inline-flex min-h-9 items-center text-sm text-muted-foreground transition hover:text-primary lg:min-h-7"
+                        className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition hover:text-primary lg:min-h-7"
                       >
                         {link.label}
                       </Link>

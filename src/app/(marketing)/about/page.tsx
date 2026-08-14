@@ -252,8 +252,14 @@ export default function AboutPage() {
       </section>
 
       {/* ── Sectors ──────────────────────────────────────────────────── */}
+      {/*
+        Blue, not gold. The wordmark at the centre of the orbit carries the
+        brand's own gold, which disappeared into a gold band — and a full-bleed
+        accent panel this large was shouting at the same volume as the closing
+        CTA two sections below it.
+      */}
       <section
-        className="bg-accent section-pad text-accent-foreground"
+        className="standard-plate section-pad text-white"
         aria-labelledby="industries-heading"
       >
         <SiteShell>
@@ -261,7 +267,7 @@ export default function AboutPage() {
             <h2 id="industries-heading" className="display-lg font-display text-balance">
               Specialised for how you operate.
             </h2>
-            <p className="mx-auto mt-5 max-w-[54ch] text-pretty text-base leading-relaxed text-accent-foreground/80 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-[54ch] text-pretty text-base leading-relaxed text-white/70 sm:text-lg">
               Charts of accounts and close workflows matched to how these
               businesses actually earn and spend.
             </p>

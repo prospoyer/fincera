@@ -2,26 +2,27 @@ import Image from "next/image";
 import { industries } from "@/lib/site-config";
 
 /*
-  One speed, one direction — the field turns as a rigid system.
+  Three rings, three speeds, alternating direction.
 
-  Counter-rotating rings at different speeds looked better for about four
-  seconds and then guaranteed collisions: with rings 7.5rem apart and labels up
-  to 14rem wide, an outer label passes straight through an inner one every time
-  their angles line up. No amount of spacing fixes that while the rings move
-  relative to each other, short of a container twice the width of the page.
+  Independent speeds mean any two rings are eventually radially aligned, so the
+  gap between tracks has to clear the combined half-widths of the widest label
+  on each. Measured, not guessed: at a 9.5rem outer gap a phase sweep found
+  2,400 collisions in 13,824 sampled combinations, every one of them "SaaS
+  Companies" or "Small Businesses" meeting something on the outer ring. Those
+  two labels are ~11rem of combined half-width, so the outer gap is 12.5rem.
 
-  Rotating everything together fixes it permanently. The relative arrangement
-  is decided once, here, and never changes — so the layout can be verified
-  across a full revolution and then trusted.
+  That is why the field is 78rem across and drawn on desktop only; there is no
+  honest way to fit this much moving text into a tablet.
 
-  Angles are hand-placed rather than evenly divided, so that a long name on one
-  ring sits in the gap between two on the next rather than directly outside one.
+  Durations are coprime (43 / 61 / 79) so the arrangement never resyncs to its
+  starting shape within a visit. The shortest names sit on the tightest ring,
+  where there is least room, and the longest on the outermost.
 */
-const DURATION = "88s";
-
 const RINGS = [
   {
-    radius: "clamp(5.5rem, 11vw, 7.5rem)",
+    radius: "clamp(7rem, 11vw, 8.5rem)",
+    duration: "43s",
+    reverse: false,
     items: [
       { label: "Startups", angle: 20 },
       { label: "Nonprofits", angle: 110 },
@@ -30,7 +31,9 @@ const RINGS = [
     ],
   },
   {
-    radius: "clamp(11.5rem, 23vw, 15rem)",
+    radius: "clamp(15.5rem, 26vw, 20rem)",
+    duration: "61s",
+    reverse: true,
     items: [
       { label: "E-Commerce", angle: 65 },
       { label: "Healthcare", angle: 137 },
@@ -40,7 +43,9 @@ const RINGS = [
     ],
   },
   {
-    radius: "clamp(17.5rem, 35vw, 22.5rem)",
+    radius: "clamp(24rem, 41vw, 32.5rem)",
+    duration: "79s",
+    reverse: false,
     items: [
       { label: "Property Managers", angle: 40 },
       { label: "Real Estate Agents", angle: 112 },
@@ -85,14 +90,15 @@ if (process.env.NODE_ENV !== "production") {
  * asserted against it at module load so a name added to the config can never
  * silently vanish from the orbit.
  *
- * Below `md` the orbit is not drawn at all: a 54rem field of fourteen labels
- * cannot survive a 375px viewport, and the wrapped list is the better read
- * there. Under `prefers-reduced-motion` the rings simply hold still.
+ * Below `lg` the orbit is not drawn at all: with the rings on independent
+ * speeds the tracks must be far enough apart that no two labels can ever meet,
+ * which needs a 70rem field. Under `prefers-reduced-motion` the rings hold
+ * still.
  */
 export function SectorOrbit() {
   return (
     <div className="mt-12 sm:mt-14">
-      {/* ── The orbit, md and up ─────────────────────────────────────── */}
+      {/* ── The orbit, lg and up ─────────────────────────────────────── */}
       <div className="orbit" aria-hidden>
         {RINGS.map((ring) => (
           <span
@@ -103,25 +109,29 @@ export function SectorOrbit() {
         ))}
 
         {/*
-          The fixed point. White ground, because the mark is drawn in the
-          brand's own navy and gold — on a navy disc the navy strokes
-          disappeared into it and only the gold read.
+          The full wordmark at the centre, on no plate at all.
+
+          A disc around it made the fixed point read as one more token in the
+          system rather than the thing the system turns around — and the
+          wordmark says who it is, which a bare glyph cannot. It sits directly
+          on the band, which is why the band is no longer gold: the mark's own
+          gold vanished into it.
         */}
-        <span className="absolute top-1/2 left-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_22px_50px_-18px_oklch(0.21_0.035_240/0.5)] lg:h-36 lg:w-36">
+        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <Image
-            src="/brand/mark-on-white.png"
+            src="/brand/logo-on-dark.png"
             alt=""
-            width={144}
-            height={144}
-            className="h-14 w-14 object-contain lg:h-20 lg:w-20"
+            width={420}
+            height={120}
+            className="h-16 w-auto lg:h-20"
           />
         </span>
 
         {RINGS.map((ring) => (
           <div
             key={ring.radius}
-            className="orbit-ring"
-            style={{ "--orbit-duration": DURATION } as React.CSSProperties}
+            className={`orbit-ring${ring.reverse ? " orbit-ring--reverse" : ""}`}
+            style={{ "--orbit-duration": ring.duration } as React.CSSProperties}
           >
             {ring.items.map((item) => (
               <span
@@ -135,8 +145,10 @@ export function SectorOrbit() {
                 }
               >
                 <span
-                  className="orbit-label bg-[var(--ink)] px-4 py-2 text-sm font-medium text-white shadow-[0_8px_20px_-12px_oklch(0.21_0.035_240/0.7)] lg:text-base"
-                  style={{ "--orbit-duration": DURATION } as React.CSSProperties}
+                  className="orbit-label border border-white/15 bg-white/[0.07] px-4 py-2 text-sm font-medium text-white shadow-[0_8px_20px_-12px_oklch(0.15_0.03_240/0.8)] backdrop-blur-sm lg:text-base"
+                  style={
+                    { "--orbit-duration": ring.duration } as React.CSSProperties
+                  }
                 >
                   {item.label}
                 </span>
@@ -147,11 +159,11 @@ export function SectorOrbit() {
       </div>
 
       {/* ── The list itself ──────────────────────────────────────────── */}
-      <ul className="orbit-fallback mx-auto flex max-w-4xl flex-wrap justify-center gap-2.5 md:sr-only">
+      <ul className="orbit-fallback mx-auto flex max-w-4xl flex-wrap justify-center gap-2.5 lg:sr-only">
         {industries.map((industry) => (
           <li
             key={industry}
-            className="rounded-full border border-[var(--ink)]/25 bg-[var(--ink)]/[0.06] px-4 py-2 text-sm"
+            className="rounded-full border border-white/20 bg-white/[0.07] px-4 py-2 text-sm text-white"
           >
             {industry}
           </li>

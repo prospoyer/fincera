@@ -988,7 +988,7 @@
     display: none;
     aspect-ratio: 1;
     width: 100%;
-    max-width: 62rem;
+    max-width: 78rem;
     margin-inline: auto;
   }
 
@@ -1006,17 +1006,21 @@
     aspect-ratio: 1;
     width: calc(var(--orbit-radius) * 2);
     translate: -50% -50%;
-    border: 1px dashed oklch(0.21 0.035 240 / 22%);
+    /* On the blue band the tracks read from white, not navy. */
+    border: 1px dashed oklch(1 0 0 / 14%);
     border-radius: 9999px;
   }
 
   /*
-    Shown only where there is room to draw it. Below 768px a 46rem field with
-    fourteen labels on it collapses into overlapping text, and the wrapped
-    list underneath is the better read — so that stays the mobile rendering
-    rather than a shrunken orbit nobody can parse.
+    Desktop only, at 1024px and up.
+
+    The rings turn at different speeds, which means any two of them are
+    eventually radially aligned — so the gap between tracks has to exceed the
+    combined half-widths of the widest label on each. That forces a ~70rem
+    field. A tablet cannot give it that, and a shrunken orbit is unreadable
+    rather than merely small, so below `lg` the wrapped list is the rendering.
   */
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .orbit {
       display: block;
     }
