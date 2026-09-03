@@ -18,12 +18,16 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Header in normal flow, not fixed.
+ * The floating navigation capsule.
  *
- * It belongs to the hero and scrolls away with it, so the first screen reads
- * as the page rather than as a frame wrapped around one. Two destinations
- * only — everything else is a section of the homepage now — and the booking
- * action sits in the CTA rather than competing as a nav item.
+ * One fixed, detached bar rendered once by the marketing layout, rather than
+ * an in-flow header repeated inside every hero. It stays with the reader down
+ * the whole page: on a site whose primary action is booking a call, sending
+ * someone back to the top to find that button is the wrong trade.
+ *
+ * Two destinations only — everything else is a section of the homepage now —
+ * and the booking action sits in the capsule rather than competing as a nav
+ * item.
  */
 export function SiteHeader() {
   const pathname = usePathname();
@@ -31,32 +35,47 @@ export function SiteHeader() {
 
   const linkClass = (href: string) =>
     cn(
-      "relative py-1 text-sm font-medium transition-colors hover:text-foreground",
+      "relative py-1 text-sm font-medium transition-colors",
       "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100",
+      "hover:text-foreground",
       pathname === href
         ? "text-foreground after:scale-x-100"
         : "text-muted-foreground"
     );
 
   return (
-    <header className="relative z-50 bg-transparent pt-[env(safe-area-inset-top)]">
-      <SiteShell className="flex h-20 items-center justify-between sm:h-24 lg:h-28">
+    /*
+      A full-bleed bar at the top of the page, in normal flow.
+
+      Not fixed: it belongs to the top of the document and scrolls away with
+      it, so the first screen reads as the page rather than as a frame wrapped
+      around one, and nothing follows the reader down. The booking action is
+      carried by the hero and by the sticky bar on small screens, so leaving
+      with the scroll costs nothing.
+
+      It is the same object on every route, which is why it lives in the
+      marketing layout rather than inside each hero. The plate is paper: it
+      sits above the dark hero, and a light plate is what lets the wordmark
+      keep its own navy — on the bare navy ground the logo was navy on navy and
+      effectively disappeared.
+    */
+    <header className="relative z-50 border-b border-border/70 bg-paper pt-[env(safe-area-inset-top)]">
+      <SiteShell className="flex h-16 items-center justify-between gap-3 sm:h-20">
         <Link
           href="/"
           className="group flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {/* Larger than a utility header mark: this is the hero's wordmark. */}
           <Image
             src="/brand/logo.png"
             alt="Fincera Accounting"
             width={420}
             height={120}
             priority
-            className="h-11 w-auto transition group-hover:opacity-90 sm:h-14 md:h-16 lg:h-20"
+            className="h-10 w-auto transition group-hover:opacity-90 sm:h-12 lg:h-14"
           />
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -75,12 +94,12 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-            className="font-mono-stat inline-flex min-h-11 items-center gap-2 rounded-sm text-xs text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="font-mono-stat inline-flex min-h-11 items-center gap-2 rounded-full text-xs text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Phone className="h-3.5 w-3.5 text-primary" aria-hidden />
             {siteConfig.phone}
           </a>
-          <Button asChild variant="gold" size="cta" className="h-11">
+          <Button asChild variant="gold" size="cta" className="h-10">
             <Link href="/book">Book a call</Link>
           </Button>
         </div>
@@ -91,9 +110,9 @@ export function SiteHeader() {
               variant="ghost"
               size="icon"
               aria-label="Open menu"
-              className="min-h-11 min-w-11"
+              className="min-h-11 min-w-11 rounded-full text-primary hover:bg-primary/8 hover:text-primary"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
           <SheetContent

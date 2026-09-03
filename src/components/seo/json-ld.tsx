@@ -1,5 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
-import { serviceDetails, servicePath } from "@/lib/service-pages";
+import { services } from "@/lib/site-config";
 import { googleReviewStats } from "@/lib/google-reviews";
 import { absoluteUrl, businessId, websiteId } from "@/lib/seo/constants";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
@@ -70,13 +70,12 @@ export function JsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Accounting Services",
-      itemListElement: serviceDetails.map((service) => ({
+      itemListElement: services.map((service) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
           name: service.title,
           description: service.description,
-          url: absoluteUrl(servicePath(service.slug)),
         },
       })),
     },

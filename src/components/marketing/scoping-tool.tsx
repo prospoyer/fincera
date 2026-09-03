@@ -63,9 +63,9 @@ export function ScopingTool() {
 
   return (
     <MotionProvider>
-    <div className="tile overflow-hidden">
+    <div className="flex h-full min-h-[26rem] flex-col border-0 bg-card">
       {/* Progress reads as a filling rule, not a badge counter. */}
-      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
+      <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-5 sm:px-9">
         <span className="font-display text-sm font-semibold">
           {done ? "Your scope" : `Question ${step + 1} of ${scopeQuestions.length}`}
         </span>
@@ -80,7 +80,7 @@ export function ScopingTool() {
         </span>
       </div>
 
-      <div className="p-5 sm:p-7">
+      <div className="flex flex-1 flex-col justify-center p-6 sm:p-9">
         <StepTransition stepKey={done ? "result" : step} direction={direction}>
         {!done && current ? (
           <div>

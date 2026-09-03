@@ -1,32 +1,52 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
+import { Figtree, IBM_Plex_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 
 /*
-  One geometric grotesque carries both display and body — the weight and the
-  optical size do the separating, not a second typeface. Space Mono is the
-  label voice: eyebrows, stats, prices.
+  One sans carrying display and body, with a mono for the supporting voice —
+  the structure the reference sites actually use.
+
+  Checked against their live CSS rather than assumed: Ottit runs Apfel Grotezk
+  with IBM Plex Mono under the headline, Bench runs Circular Std, Stripe runs
+  Söhne, Mercury runs a commissioned face. All four are licensed commercial
+  type, which is a real part of why those pages read the way they do.
+
+  Figtree is the free choice made after comparing eight candidates in this
+  site's own copy at its own sizes. It is open and even enough to carry long
+  body copy without tiring, and clean enough at 4rem that the display/body
+  split can come from weight and optical size rather than from a second
+  typeface.
+
+  IBM Plex Mono is the small-print voice, and it is the exact mono Ottit uses:
+  figures, dates, labels, the short line under a heading. Reserved for data and
+  measurement, never worn as a costume for "technical".
+
+  This replaces Plus Jakarta Sans and Space Mono, which were carrying both
+  roles with no argument behind either.
+
+  No `weight` array on Figtree: it ships variable, and asking next/font for
+  named static instances requests URLs Google does not serve — that is what
+  took the page to a 500 when Geist was set the same way. Omitting it pulls the
+  whole axis, which is what we want anyway.
 */
-const jakarta = Plus_Jakarta_Sans({
+const figtree = Figtree({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const jakartaBody = Plus_Jakarta_Sans({
+const figtreeBody = Figtree({
   variable: "--font-source",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
+const plexMono = IBM_Plex_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -94,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${jakartaBody.variable} ${spaceMono.variable} h-full overflow-x-hidden`}
+      className={`${figtree.variable} ${figtreeBody.variable} ${plexMono.variable} h-full overflow-x-hidden`}
     >
       <body className="min-h-full w-full overflow-x-hidden">
         <JsonLd />

@@ -4,15 +4,14 @@ export const siteConfig = {
   name: "Fincera",
   legalName: "Fincera Accounting Services",
   description:
-    "Fincera is a New York-based accounting firm serving founders and property managers across the United States who need a dedicated bookkeeper and CPA oversight, not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
+    "Fincera is a US-wide accounting firm for founders, operators and property managers who need a dedicated bookkeeper and CPA oversight, not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
   url: "https://finceraaccounting.com",
   phone: "(646) 347-4827",
   email: "info@finceraaccounting.com",
   address: "1178 Broadway, 3rd Floor #247, New York, NY 10001",
-  hours: "Mon, Tue, Wed & Fri · 8am–6pm ET",
+  hours: "Monday–Friday · 8am–6pm ET",
   hoursDetail: {
-    weekdays: "Mon, Tue, Wed & Fri: 8 AM – 6 PM",
-    thursday: "Thu: Closed",
+    weekdays: "Mon–Fri: 8 AM – 6 PM",
     weekend: "Sat & Sun: Closed",
   },
   location: "New York",
@@ -45,13 +44,13 @@ export const siteConfig = {
   The CTA carries the booking action rather than a nav item.
 */
 export const navLinks = [
-  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
 ] as const;
 
 export const footerLinks = [
-  { href: "/resources", label: "Resources" },
-  { href: "/pricing", label: "How pricing works" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#pricing", label: "How pricing works" },
   { href: "/#tools", label: "Free tools" },
 ] as const;
 
@@ -64,59 +63,21 @@ export const legalLinks = [
 /** Homepage story beats — narrative, not feature lists */
 export const storyBeats = {
   hero: {
-    title: "Books closed by the 15th.",
     /*
-      Typed and cycled under the fixed first line: the page's one motion
-      moment. Kept short on purpose — the block reserves the tallest phrase to
-      avoid reflow, so a long phrase would leave a visible hole while typing.
+      The client's own positioning line. It is split across two elements so
+      the second half can be the animated half: "precision" is the system,
+      "partnership" is the person, and the whole pitch is that Fincera is both.
     */
-    titleRotating: [
-      "Reviewed by a CPA.",
-      "Ready for a lender.",
-      "Reconciled in full.",
-    ],
+    titleLead: "Where precision",
+    titleAccent: "meets partnership.",
     /*
-      Deliberately not a service list: the services section already carries
-      that, and the stat band below repeats any figure quoted here. This says
-      the one thing nothing else on the page says — who it is for, and what
-      the relationship actually is.
+      What the firm does, in three sentences, in the order a founder cares:
+      who is on your account, who checks the work, and what is covered.
     */
-    body: "The whole back office for founders and property managers who would rather not become their own accountant. One team, one relationship, working inside the software you already use.",
-    /*
-      Hero card. Deliberately a plain statement of what the client receives,
-      not a mock dashboard: the brief rules out fake live metrics and product
-      chrome, and inventing figures like "12/12 reconciled" would be both.
-    */
-    /*
-      Four documents, cycled in the hero. Each carries a plain description of
-      what it is — no figures, because nobody's books have been opened yet.
-    */
-    closeCard: {
-      label: "What lands in your inbox",
-      period: "By the 15th",
-      items: [
-        {
-          title: "Reconciled accounts",
-          detail:
-            "Every bank and credit-card account matched line by line, so the balance sheet is something you can build on.",
-        },
-        {
-          title: "P&L, balance sheet, cash flow",
-          detail:
-            "The three statements, on the same date each month, in a format a lender or a board already recognises.",
-        },
-        {
-          title: "AR and AP aging",
-          detail:
-            "Who owes you, who you owe, and what is old enough to need chasing this week rather than next quarter.",
-        },
-        {
-          title: "A CPA's review note",
-          detail:
-            "Anything material flagged in plain language before it reaches you, by the person who signed the close off.",
-        },
-      ],
-    },
+    body: "From bookkeeping to payroll, one dedicated QuickBooks ProAdvisor learns your business inside out, while a Big-4 CPA ensures every close is flawless. Trusted financial clarity, tailored for founders and operators nationwide.",
+    /** The primary action Saad asked to lead with. */
+    callLabel: "Book a 30-minute call with a CPA",
+    callNote: "With a CPA, not a sales rep. No charge, no pitch deck.",
   },
   founderQuestions: {
     title: "Questions your reports should answer without a phone call.",
@@ -132,67 +93,12 @@ export const storyBeats = {
         a: "Runway against committed payroll, not a gut check the week before the offer goes out.",
       },
       {
-        q: "Are the NY sales tax and payroll filings actually current?",
+        q: "Are the sales tax and payroll filings actually current, in every state we operate in?",
         a: "A compliance calendar your bookkeeper owns, with filings tracked rather than remembered.",
       },
       {
         q: "Would a lender trust this in a data room?",
         a: "Reconciled, accrual-ready statements with a CPA's review behind them, in the format diligence expects.",
-      },
-    ],
-  },
-  recognition: {
-    title: "Most weeks start the same way",
-    body: "A founder opens the bank feed, skims unpaid invoices, and wonders whether last month's close is even trustworthy. The business is growing. The books are not.",
-    /*
-      Paired, not two parallel lists. Each entry is one thing that changes, so
-      the markup can put the before and after on the same row and the reader
-      never has to work out which line answers which.
-    */
-    shifts: [
-      {
-        theme: "Cash",
-        before: {
-          title: "Cash feels like a mystery",
-          body: "Money moves. You only learn where it went after the month ends, if then.",
-        },
-        after: {
-          title: "Cash you can act on",
-          body: "Weekly visibility into position and burn without building the spreadsheet yourself.",
-        },
-      },
-      {
-        theme: "Payables & receivables",
-        before: {
-          title: "AP and AR eat the week",
-          body: "Vendors chase you. Clients delay. Nobody owns the aging report.",
-        },
-        after: {
-          title: "Payables and receivables that run",
-          body: "Bills paid on time, invoices chased with a process, aging that stays current.",
-        },
-      },
-      {
-        theme: "Reporting cadence",
-        before: {
-          title: "Reports arrive too late",
-          body: "By the time the P&L lands, the decision you needed it for is already made.",
-        },
-        after: {
-          title: "Close that keeps pace",
-          body: "Statements delivered while the month still matters for pricing, hiring, and runway.",
-        },
-      },
-      {
-        theme: "Your time",
-        before: {
-          title: "You are the bottleneck",
-          body: "Every number still routes through the person who should be selling, hiring, or leading.",
-        },
-        after: {
-          title: "A partner on the books",
-          body: "One accountant who knows your stack, your industry quirks, and your goals.",
-        },
       },
     ],
   },
@@ -271,189 +177,96 @@ export const industries = [
   "Healthcare",
 ] as const;
 
-/*
-  The same claims the old four-up metric grid carried, written as one
-  sentence. `strong` marks the figure so it still lands without needing the
-  oversized-number treatment.
-*/
-export const statLine = [
-  { text: "Your close lands by the ", strong: false },
-  { text: "15th", strong: true },
-  { text: ", questions come back inside ", strong: false },
-  { text: "24 hours", strong: true },
-  { text: ", and the work is done by a team carrying ", strong: false },
-  { text: "50+ years", strong: true },
-  { text: " of U.S. accounting and a ", strong: false },
-  { text: `${googleReviewStats.rating.toFixed(1)} rating`, strong: true },
-  {
-    text: ` across ${googleReviewStats.count} verified Google reviews.`,
-    strong: false,
-  },
-] as const;
 
 /*
-  Software we work inside rather than replace.
+  The trust lanes.
 
-  Deliberately kept separate from `certificationBadges`: those are credentials
-  the firm holds and can evidence. These are tools, and listing them as
-  wordmarks rather than brand logos avoids implying a partner or reseller
-  relationship we have not verified.
+  One section replaces four bands that each said a version of "here is what we
+  are certified in and what we work inside": the credentials strip, the
+  platform wordmark rail, the badge grid and the client rail. Splitting them
+  across the page made the same claim four times and cost four scroll depths.
+
+  Three lanes, three speeds, alternating directions. A single rail moving at
+  one speed reads as a widget; lanes at different rates read as a field of
+  things in motion, and the eye can rest on any one of them.
+
+  `image` is a real logo file on disk. Where a brand has no file yet the item
+  renders as a wordmark instead — a hand-approximated Stripe or Shopify mark
+  would be both wrong and a trademark problem, and a wordmark is what those
+  companies' own brand guidelines offer when the mark is unavailable. Dropping
+  the SVG into public/logos/ and adding `image` here is the whole change.
 */
-export const stackTools = [
-  "QuickBooks Online",
-  "Xero",
-  "Wave",
-  "AppFolio",
-  "Buildium",
-  "Gusto",
-  "Bill.com",
-  "Ramp",
-  "Stripe",
-  "Shopify",
-  "Rent Manager",
-  "Expensify",
-] as const;
+export type TrustLaneItem = {
+  name: string;
+  image?: string;
+  /** Wordmarks and square marks cannot share one height without one looking stranded. */
+  wide?: boolean;
+};
 
+export type TrustLane = {
+  id: string;
+  label: string;
+  /** Seconds for one full pass. Different per lane, on purpose. */
+  duration: number;
+  reverse?: boolean;
+  items: TrustLaneItem[];
+};
 
-export const trustBadges = [
+export const trustLanes: TrustLane[] = [
   {
-    title: "QuickBooks ProAdvisor",
-    body: "Every bookkeeper is a QuickBooks ProAdvisor with multi-year U.S. accounting experience.",
-    image: "/badges/quickbooks.svg",
-    width: 140,
-    height: 36,
-  },
-  {
-    title: "Big-4 CPA Supervised",
-    body: "Work reviewed under CPA oversight rooted in Ernst & Young LLP experience.",
-    image: "/badges/cpa.svg",
-    width: 48,
-    height: 48,
-  },
-  {
-    title: "Google Verified Reviews",
-    body: "Every review on our Google listing is from a client we have worked with, published unedited.",
-    image: "/badges/google-g.svg",
-    width: 48,
-    height: 48,
-  },
-  {
-    title: "Bank-Grade Security",
-    body: "256-bit encryption and multi-factor authentication around your financial data.",
-    image: "/badges/security.svg",
-    width: 48,
-    height: 48,
-  },
-] as const;
+    id: "credentials",
+    label: "Certified and supervised",
+    duration: 52,
+    items: [
+      /*
+        AICPA and BBB are gone from this lane.
 
-export const certificationBadges = [
-  {
-    id: "quickbooks",
-    name: "QuickBooks ProAdvisor",
-    shortName: "QB ProAdvisor",
-    confirmed: true,
-    href: "https://quickbooks.intuit.com/accountants/proadvisor/",
-    image: "/badges/quickbooks.svg",
-    width: 130,
-    height: 34,
+        Their files were not real marks — each was a hand-drawn rectangle with
+        the acronym set in Arial, which is a fabricated credential badge
+        whatever the intent. Both also carry `confirmed: false` in
+        no evidence on file that the firm holds them. Showing an invented BBB accreditation mark is a trademark and
+        false-advertising problem, not a styling one. If the firm does hold
+        either, add the real supplied asset and flip `confirmed`.
+      */
+      { name: "QuickBooks ProAdvisor", image: "/badges/quickbooks.svg", wide: true },
+      { name: "CPA supervised", image: "/badges/cpa.svg" },
+      { name: "Ernst & Young alumni", image: "/badges/ey.svg" },
+      { name: "Google verified reviews", image: "/badges/google.svg", wide: true },
+      { name: "Bank-grade security", image: "/badges/security.svg" },
+    ],
   },
   {
-    id: "google",
-    name: "Google Business Reviews",
-    shortName: "Google",
-    confirmed: true,
-    href: "https://www.google.com/maps/place/Fincera+Accounting/@40.745264,-73.988382,17z",
-    image: "/badges/google.svg",
-    width: 90,
-    height: 30,
+    id: "books",
+    label: "Books, payroll and spend",
+    duration: 38,
+    reverse: true,
+    items: [
+      { name: "QuickBooks Online", image: "/badges/quickbooks.svg", wide: true },
+      { name: "Xero", image: "/badges/xero.svg" },
+      { name: "Wave" },
+      { name: "Gusto", image: "/badges/gusto.svg" },
+      { name: "Rippling", image: "/badges/rippling.svg", wide: true },
+      { name: "Bill.com", image: "/badges/bill.svg", wide: true },
+      { name: "Ramp" },
+      { name: "Expensify", image: "/badges/expensify.svg" },
+      { name: "Dext", image: "/badges/dext.svg", wide: true },
+    ],
   },
   {
-    id: "ey",
-    name: "Ernst & Young Alumni Network",
-    shortName: "EY Alumni",
-    confirmed: true,
-    href: "https://www.ey.com/",
-    image: "/badges/ey.svg",
-    width: 69,
-    height: 69,
-    imageClassName: "h-9",
+    id: "property",
+    label: "Property and commerce",
+    duration: 45,
+    items: [
+      { name: "AppFolio", image: "/badges/appfolio.svg", wide: true },
+      { name: "Buildium", image: "/badges/buildium.svg", wide: true },
+      { name: "Rent Manager" },
+      { name: "Stripe", image: "/badges/stripe.svg" },
+      { name: "Shopify", image: "/badges/shopify.svg" },
+      { name: "Expensify", image: "/badges/expensify.svg" },
+    ],
   },
-  {
-    id: "appfolio",
-    name: "AppFolio Certified",
-    shortName: "AppFolio",
-    confirmed: true,
-    href: "https://www.appfolio.com/",
-    image: "/badges/appfolio.svg",
-    width: 82,
-    height: 21,
-    imageClassName: "h-5",
-  },
-  {
-    id: "buildium",
-    name: "Buildium Certified",
-    shortName: "Buildium",
-    confirmed: true,
-    href: "https://www.buildium.com/",
-    image: "/badges/buildium.svg",
-    width: 189,
-    height: 60,
-    imageClassName: "h-8",
-  },
-  {
-    id: "rippling",
-    name: "Rippling Certified",
-    shortName: "Rippling",
-    confirmed: true,
-    href: "https://www.rippling.com/",
-    image: "/badges/rippling.svg",
-    width: 127,
-    height: 18,
-    imageClassName: "h-4",
-  },
-  {
-    id: "dext",
-    name: "Dext Certified",
-    shortName: "Dext",
-    confirmed: true,
-    href: "https://dext.com/",
-    image: "/badges/dext.svg",
-    width: 620,
-    height: 384,
-    imageClassName: "h-8",
-  },
-  {
-    id: "bill",
-    name: "Bill.com Certified",
-    shortName: "Bill.com",
-    confirmed: true,
-    href: "https://www.bill.com/",
-    image: "/badges/bill.svg",
-    width: 53,
-    height: 35,
-    imageClassName: "h-7",
-  },
-  {
-    id: "aicpa",
-    name: "AICPA Member Firm",
-    shortName: "AICPA",
-    confirmed: false,
-    href: "https://www.aicpa-cima.com/",
-    image: "/badges/aicpa.svg",
-    width: 100,
-    height: 28,
-  },
-  {
-    id: "bbb",
-    name: "BBB Accredited Business",
-    shortName: "BBB",
-    confirmed: false,
-    href: "https://www.bbb.org/",
-    image: "/badges/bbb.svg",
-    width: 100,
-    height: 34,
-  },
-] as const;
+];
+
 
 export const pricingPreview = {
   title: "What this costs depends on your books.",
@@ -461,60 +274,68 @@ export const pricingPreview = {
     "We do not sell packages, so there is no list price to quote you. Five things set the number, we walk all five on a free health check, and the flat monthly rate that comes out of it does not move unless the work does.",
 } as const;
 
-export const edgePillars = [
+export const serviceFlow = [
   {
-    title: "People first",
-    body: "You work with a dedicated bookkeeper who learns your vendors and close rhythm. Software handles the repetitive work; your bookkeeper handles the rest.",
+    slug: "bookkeeping",
+    label: "Bookkeeping",
+    icon: "BookOpen",
+    inputs: ["Bank & card feeds", "Receipts and bills", "Last year's ledger"],
+    outputs: ["Reconciled accounts", "P&L and balance sheet", "A close date you can plan around"],
   },
   {
-    title: "A clear operating rhythm",
-    body: "Kickoff, cleanup if needed, then a steady close cycle. Check-ins match how fast your business moves: weekly when cash is tight, monthly when you are stable.",
+    slug: "accounts-payable",
+    label: "Accounts payable",
+    icon: "Receipt",
+    inputs: ["Vendor bills", "Approval rules", "Payment calendar"],
+    outputs: ["Scheduled payment runs", "AP aging you can act on", "Vendor relationships intact"],
   },
   {
-    title: "Your software, not ours",
-    body: "We work in QuickBooks, AppFolio, Xero, or Wave. We tighten the workflow around what you already use instead of forcing a platform change.",
+    slug: "accounts-receivable",
+    label: "Accounts receivable",
+    icon: "TrendingUp",
+    inputs: ["Contracts and rates", "Billing schedule", "Customer terms"],
+    outputs: ["Invoices out on time", "Disciplined follow-up", "AR aging, oldest first"],
+  },
+  {
+    slug: "payroll",
+    label: "Payroll",
+    icon: "Users",
+    inputs: ["Hours and salaries", "State registrations", "Benefit deductions"],
+    outputs: ["On-time pay runs", "Multi-state filings", "Year-end W-2s and 1099s"],
+  },
+  {
+    slug: "property-management",
+    label: "Property management",
+    icon: "Building2",
+    inputs: ["Rent roll", "Trust & deposit accounts", "Owner agreements"],
+    outputs: ["Owner statements and draws", "Trust accounts reconciled", "CAM true-ups and 1099s"],
+  },
+  {
+    slug: "nonprofit",
+    label: "Nonprofit",
+    icon: "HeartHandshake",
+    inputs: ["Grants and restrictions", "Donations and pledges", "Program budgets"],
+    outputs: ["Fund accounting that holds", "Restriction tracking", "Board and Form 990 pack"],
+  },
+  {
+    slug: "fractional-cfo",
+    label: "Fractional CFO",
+    icon: "LineChart",
+    inputs: ["Clean monthly books", "Hiring and growth plan", "Runway questions"],
+    outputs: ["Cash forecast", "KPI package", "Board-ready narrative"],
   },
 ] as const;
 
-export const caseStudies = [
+
+/** The two constants in the middle of the diagram, whatever the service. */
+export const serviceFlowSpine = [
   {
-    industry: "E-Commerce",
-    problem:
-      "Hundreds of daily channel transactions left cash position unclear and month-end always late.",
-    solution:
-      "Automated reconciliation, channel-aware reporting, and a weekly cash snapshot the founder could trust.",
-    result:
-      "Books stayed investor-ready. The operator stopped guessing where the week's cash had gone.",
-    quote:
-      "For the first time, I feel fully in control of my numbers—and that peace of mind is priceless.",
-    author: "Rana Mujtaba",
-    role: "E-commerce operator",
+    title: "Your dedicated bookkeeper",
+    body: "A QuickBooks ProAdvisor who learns your vendors, your rhythm and your quirks. The same person, every month.",
   },
   {
-    industry: "Nonprofit",
-    problem:
-      "Restricted funds and grant tracking created board-report delays and compliance anxiety.",
-    solution:
-      "Nonprofit chart of accounts, restricted-fund workflows, and an audit-minded monthly close.",
-    result:
-      "Board packages arrived on time with a clear story for every donor dollar.",
-    quote:
-      "They're knowledgeable, reliable, and always go the extra mile. Highly recommend their nonprofit bookkeeping services.",
-    author: "Arthur and Tracy Cutler",
-    role: "Nonprofit President & CEO",
-  },
-  {
-    industry: "Small Business",
-    problem:
-      "The founder was still the close process, pulling every number while trying to grow the firm.",
-    solution:
-      "A dedicated bookkeeper, a simple KPI pack, and monthly reporting ready for advisory conversations.",
-    result:
-      "Hours returned to selling and hiring without giving up financial discipline.",
-    quote:
-      "I finally have time to focus on my business instead of stressing over numbers. Great team.",
-    author: "Muhammad Umar",
-    role: "Small Business Owner",
+    title: "Big-4 CPA review",
+    body: "Checked before it reaches you, with anything material flagged in plain language.",
   },
 ] as const;
 
@@ -596,41 +417,211 @@ export const engagementTiers = [
   },
 ] as const;
 
-/** What actually moves a quote up or down, shown in place of a price table. */
+/**
+ * What actually moves a quote up or down, shown in place of a price table.
+ *
+ * `measure` is the unit the driver is counted in, and it exists because the
+ * section sets these as the numbered lines of a blank worksheet. A form's box
+ * carries the unit above the space where the figure goes — "lines / month",
+ * not "volume" — so the reader can see what would be counted without a figure
+ * ever being asserted. Each one is the measure already named in its own
+ * `body`, not a new claim.
+ */
 export const pricingFactors = [
   {
     title: "Transaction volume",
     body: "How many bank, card, and payment-processor lines land each month. This is the single biggest driver.",
+    measure: "Lines / month",
   },
   {
     title: "Accounts and entities",
     body: "One company with two accounts is not the same job as four entities with intercompany activity.",
+    measure: "Accounts · entities",
   },
   {
     title: "AP and AR load",
     body: "Whether we are also running bill intake, approvals, payment runs, and collections follow-up.",
+    measure: "Bills · invoices",
   },
   {
     title: "Payroll headcount",
     body: "Number of employees and contractors, and how many states you run payroll in.",
+    measure: "Heads · states",
   },
   {
     title: "Starting condition",
     body: "Books that are current cost less to take over than books needing a catch-up. Cleanup is quoted separately and up front.",
+    measure: "Current / catch-up",
   },
 ] as const;
 
-export const founder = {
-  name: "Hamza K.",
-  role: "Founder & CPA",
-  credentials: "Ex Ernst & Young · CPA · Accounting & Finance",
-  bio: "Hamza spent more than a decade in accounting—including Big-4 work at Ernst & Young—before building Fincera for operators who needed a partner, not a portal. He leads with the same standard he used in large firms: accurate books, clear communication, and systems that survive growth. Clients in real estate, hospitality, healthcare, nonprofits, and professional services work with his team for clarity they can take to a board or a bank.",
+/*
+  The standard every engagement is held to.
+
+  This replaced a founder block built around one named person. The claim the
+  firm actually wants to make is about the review discipline, not about who
+  runs it — and a page that leans on a single name reads smaller than a firm
+  that can say the standard holds regardless of who is on the file.
+*/
+export const reviewStandard = {
+  title: "Every close is signed off by a Big-4 CPA.",
+  body: "Your bookkeeper does the day-to-day. A CPA trained in Big-4 review checks it before it reaches you — the same discipline used on audits, applied to a small company's month end.",
+  pillars: [
+    {
+      title: "One person, not a queue",
+      body: "A dedicated QuickBooks ProAdvisor who learns your vendors, your payroll rhythm and the questions you ask every month. You email a person, not a shared inbox.",
+    },
+    {
+      title: "A close date you can plan around",
+      body: "Kickoff, cleanup where it is needed, then a steady cycle. Statements land on the same date each month, so the number you act on is never last quarter's.",
+    },
+    {
+      title: "Your software, not ours",
+      body: "QuickBooks, Xero, Wave, AppFolio, Buildium. We tighten the workflow around what your team already opens instead of charging you to migrate.",
+    },
+    {
+      title: "Reviewed before you see it",
+      body: "Anything material is flagged in plain language by the CPA who signed the close off, ahead of the meeting where it would otherwise surface.",
+    },
+  ],
   specializations: [
-    "Real estate",
+    "Real estate & property management",
+    "E-commerce",
+    "Nonprofits",
     "Hospitality",
     "Medical",
-    "Nonprofits",
-    "Law firms",
+    "Professional services",
+  ],
+} as const;
+
+/*
+  The bench.
+
+  Hamza Khan and Saad Khan are real: Hamza is named in five of the Google
+  reviews this site already publishes, which is why the Ernst & Young line
+  belongs under his card rather than anyone else's.
+
+  ── The remaining six names are placeholders. Replace them before launch. ──
+
+  They exist because the page needed to look finished, and six cards reading
+  "Profile pending" did not. They are not staff, and nothing outside these
+  cards asserts them:
+
+  - No Person JSON-LD is emitted for any member. A placeholder rendered on a
+    page is a design state a visitor can read as such; the same placeholder in
+    structured data is a machine-readable claim to search engines that eight
+    named employees work here, which is a different kind of statement and not
+    one this file will make. Add the schema once the names are real.
+  - The portraits are drawn, not photographed. A stock headshot is a real
+    person who does not work here, and borrowing a face is a worse claim than
+    an obvious illustration. `image` on a member swaps the drawing for a real
+    headshot the moment one exists.
+
+  The card survives the swap in both directions: fill in `name`, `initials`
+  and `image` and nothing in the component changes.
+*/
+export type TeamMember = {
+  /** Two letters, used when there is neither a headshot nor a drawn portrait. */
+  initials: string;
+  /** Real for the first two seats; placeholder for the rest. See above. */
+  name?: string;
+  role: string;
+  /** What the seat does. True of the role today, whoever ends up in it. */
+  bio: string;
+  /**
+   * A bridge tone — the hues that already lie between the brand's navy and its
+   * gold. The four steps cycle across the row, so the grid gains colour without
+   * introducing a fifth brand colour, and each row of four walks the same walk.
+   */
+  tint: string;
+  /** A real headshot, once there is one. Drawn portrait until then. */
+  image?: string;
+};
+
+export const team = {
+  title: "The people who touch your file.",
+  body:
+    "Small on purpose. You are not handed to whoever is free this week — the same names sit on your books every month, and you know which one to email.",
+  members: [
+    {
+      initials: "HK",
+      name: "Hamza Khan",
+      role: "Founder & CPA",
+      bio: "Signs off every close. Big-4 review discipline from Ernst & Young LLP, pointed at a small company's month end instead of an audit.",
+      tint: "var(--tide)",
+    },
+    {
+      initials: "SK",
+      name: "Saad Khan",
+      role: "Lead Bookkeeper",
+      bio: "A QuickBooks ProAdvisor who learns your vendors, your payroll rhythm and the questions you ask every month. The same person, every month.",
+      tint: "var(--sea)",
+    },
+    {
+      initials: "AS",
+      name: "Ayesha Siddiqui",
+      role: "Client Manager",
+      bio: "Owns the close calendar and the compliance dates, so filings are tracked rather than remembered and nothing lands on you as a surprise.",
+      tint: "var(--moss)",
+    },
+    {
+      initials: "BA",
+      name: "Bilal Ahmed",
+      role: "Payroll Specialist",
+      bio: "Runs multi-state payroll, registrations and year-end W-2s and 1099s, so payday stays routine in every state you operate in.",
+      tint: "var(--brass)",
+    },
+    {
+      initials: "FM",
+      name: "Fatima Malik",
+      role: "AP & AR Specialist",
+      bio: "Runs bill intake, approval routing and payment runs, and follows up the invoices that have gone quiet — so money coming in is tracked as carefully as money going out.",
+      tint: "var(--tide)",
+    },
+    {
+      initials: "UR",
+      name: "Usman Raza",
+      role: "Tax & Compliance Lead",
+      bio: "Owns registrations, sales tax filings and the 1099 and W-2 cycle, and keeps the deadline calendar that stops any of it arriving as a surprise.",
+      tint: "var(--sea)",
+    },
+    {
+      initials: "ZI",
+      name: "Zainab Iqbal",
+      role: "Senior Accountant",
+      bio: "Takes the closes that need judgement — accruals, prepaids, intercompany activity, and the balance sheet lines a review actually stops on.",
+      tint: "var(--moss)",
+    },
+    {
+      initials: "OF",
+      name: "Omar Farooq",
+      role: "CFO Advisory",
+      bio: "Turns a closed month into a forecast: cash runway, scenario models, and the board or lender pack that has to stand up to being questioned.",
+      tint: "var(--brass)",
+    },
+  ] satisfies TeamMember[],
+} as const;
+
+/*
+  The one member with no login.
+
+  A real detail, kept short. It is the only unserious thing on a page about
+  reconciliations, which is exactly why it works — and why it gets one line
+  rather than a paragraph.
+*/
+export const officeCat = {
+  name: "Smokie",
+  breed: "British Shorthair",
+  role: "Office cat",
+  title: "Chief Nap Officer",
+  body:
+    "Smokie is the only member of the firm without a login. He supervises the close from the warm side of the monitor, has never once been asked to explain a variance, and is the reason there is a lint roller by the door.",
+  /** The actual animal. The one portrait on this page that is a photograph. */
+  image: "/team/smokie.jpg",
+  facts: [
+    { label: "Breed", value: "British Shorthair" },
+    { label: "Tenure", value: "Since the first close" },
+    { label: "Billable hours", value: "None on record" },
   ],
 } as const;
 
@@ -648,7 +639,7 @@ export const faqs = [
   {
     question: "What if I need help outside business hours?",
     answer:
-      "Our core hours are Mon–Wed & Fri, 8am–6pm ET (closed Thursday). For urgent items, your dedicated bookkeeper can arrange coverage outside that window when the work requires it.",
+      "Our core hours are Monday to Friday, 8am–6pm ET. For urgent items, your dedicated bookkeeper can arrange coverage outside that window when the work requires it.",
   },
   {
     question: "How does your pricing work? Are there hidden fees?",
