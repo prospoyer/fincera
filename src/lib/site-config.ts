@@ -417,27 +417,41 @@ export const engagementTiers = [
   },
 ] as const;
 
-/** What actually moves a quote up or down, shown in place of a price table. */
+/**
+ * What actually moves a quote up or down, shown in place of a price table.
+ *
+ * `measure` is the unit the driver is counted in, and it exists because the
+ * section sets these as the numbered lines of a blank worksheet. A form's box
+ * carries the unit above the space where the figure goes — "lines / month",
+ * not "volume" — so the reader can see what would be counted without a figure
+ * ever being asserted. Each one is the measure already named in its own
+ * `body`, not a new claim.
+ */
 export const pricingFactors = [
   {
     title: "Transaction volume",
     body: "How many bank, card, and payment-processor lines land each month. This is the single biggest driver.",
+    measure: "Lines / month",
   },
   {
     title: "Accounts and entities",
     body: "One company with two accounts is not the same job as four entities with intercompany activity.",
+    measure: "Accounts · entities",
   },
   {
     title: "AP and AR load",
     body: "Whether we are also running bill intake, approvals, payment runs, and collections follow-up.",
+    measure: "Bills · invoices",
   },
   {
     title: "Payroll headcount",
     body: "Number of employees and contractors, and how many states you run payroll in.",
+    measure: "Heads · states",
   },
   {
     title: "Starting condition",
     body: "Books that are current cost less to take over than books needing a catch-up. Cleanup is quoted separately and up front.",
+    measure: "Current / catch-up",
   },
 ] as const;
 
@@ -477,6 +491,137 @@ export const reviewStandard = {
     "Hospitality",
     "Medical",
     "Professional services",
+  ],
+} as const;
+
+/*
+  The bench.
+
+  Hamza Khan and Saad Khan are real: Hamza is named in five of the Google
+  reviews this site already publishes, which is why the Ernst & Young line
+  belongs under his card rather than anyone else's.
+
+  ── The remaining six names are placeholders. Replace them before launch. ──
+
+  They exist because the page needed to look finished, and six cards reading
+  "Profile pending" did not. They are not staff, and nothing outside these
+  cards asserts them:
+
+  - No Person JSON-LD is emitted for any member. A placeholder rendered on a
+    page is a design state a visitor can read as such; the same placeholder in
+    structured data is a machine-readable claim to search engines that eight
+    named employees work here, which is a different kind of statement and not
+    one this file will make. Add the schema once the names are real.
+  - The portraits are drawn, not photographed. A stock headshot is a real
+    person who does not work here, and borrowing a face is a worse claim than
+    an obvious illustration. `image` on a member swaps the drawing for a real
+    headshot the moment one exists.
+
+  The card survives the swap in both directions: fill in `name`, `initials`
+  and `image` and nothing in the component changes.
+*/
+export type TeamMember = {
+  /** Two letters, used when there is neither a headshot nor a drawn portrait. */
+  initials: string;
+  /** Real for the first two seats; placeholder for the rest. See above. */
+  name?: string;
+  role: string;
+  /** What the seat does. True of the role today, whoever ends up in it. */
+  bio: string;
+  /**
+   * A bridge tone — the hues that already lie between the brand's navy and its
+   * gold. The four steps cycle across the row, so the grid gains colour without
+   * introducing a fifth brand colour, and each row of four walks the same walk.
+   */
+  tint: string;
+  /** A real headshot, once there is one. Drawn portrait until then. */
+  image?: string;
+};
+
+export const team = {
+  title: "The people who touch your file.",
+  body:
+    "Small on purpose. You are not handed to whoever is free this week — the same names sit on your books every month, and you know which one to email.",
+  members: [
+    {
+      initials: "HK",
+      name: "Hamza Khan",
+      role: "Founder & CPA",
+      bio: "Signs off every close. Big-4 review discipline from Ernst & Young LLP, pointed at a small company's month end instead of an audit.",
+      tint: "var(--tide)",
+    },
+    {
+      initials: "SK",
+      name: "Saad Khan",
+      role: "Lead Bookkeeper",
+      bio: "A QuickBooks ProAdvisor who learns your vendors, your payroll rhythm and the questions you ask every month. The same person, every month.",
+      tint: "var(--sea)",
+    },
+    {
+      initials: "AS",
+      name: "Ayesha Siddiqui",
+      role: "Client Manager",
+      bio: "Owns the close calendar and the compliance dates, so filings are tracked rather than remembered and nothing lands on you as a surprise.",
+      tint: "var(--moss)",
+    },
+    {
+      initials: "BA",
+      name: "Bilal Ahmed",
+      role: "Payroll Specialist",
+      bio: "Runs multi-state payroll, registrations and year-end W-2s and 1099s, so payday stays routine in every state you operate in.",
+      tint: "var(--brass)",
+    },
+    {
+      initials: "FM",
+      name: "Fatima Malik",
+      role: "AP & AR Specialist",
+      bio: "Runs bill intake, approval routing and payment runs, and follows up the invoices that have gone quiet — so money coming in is tracked as carefully as money going out.",
+      tint: "var(--tide)",
+    },
+    {
+      initials: "UR",
+      name: "Usman Raza",
+      role: "Tax & Compliance Lead",
+      bio: "Owns registrations, sales tax filings and the 1099 and W-2 cycle, and keeps the deadline calendar that stops any of it arriving as a surprise.",
+      tint: "var(--sea)",
+    },
+    {
+      initials: "ZI",
+      name: "Zainab Iqbal",
+      role: "Senior Accountant",
+      bio: "Takes the closes that need judgement — accruals, prepaids, intercompany activity, and the balance sheet lines a review actually stops on.",
+      tint: "var(--moss)",
+    },
+    {
+      initials: "OF",
+      name: "Omar Farooq",
+      role: "CFO Advisory",
+      bio: "Turns a closed month into a forecast: cash runway, scenario models, and the board or lender pack that has to stand up to being questioned.",
+      tint: "var(--brass)",
+    },
+  ] satisfies TeamMember[],
+} as const;
+
+/*
+  The one member with no login.
+
+  A real detail, kept short. It is the only unserious thing on a page about
+  reconciliations, which is exactly why it works — and why it gets one line
+  rather than a paragraph.
+*/
+export const officeCat = {
+  name: "Smokie",
+  breed: "British Shorthair",
+  role: "Office cat",
+  title: "Chief Nap Officer",
+  body:
+    "Smokie is the only member of the firm without a login. He supervises the close from the warm side of the monitor, has never once been asked to explain a variance, and is the reason there is a lint roller by the door.",
+  /** The actual animal. The one portrait on this page that is a photograph. */
+  image: "/team/smokie.jpg",
+  facts: [
+    { label: "Breed", value: "British Shorthair" },
+    { label: "Tenure", value: "Since the first close" },
+    { label: "Billable hours", value: "None on record" },
   ],
 } as const;
 

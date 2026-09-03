@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import type { Article, ArticleBlock } from "@/lib/blog";
 import {
+  articleAuthor,
+  articleHeadings,
+  articleWordCount,
   articleReadingTime,
   blogPath,
   formatArticleDate,
@@ -11,6 +14,7 @@ import {
   getArticle,
   getRelatedArticles,
 } from "@/lib/blog";
+import { ArticleVignette } from "@/components/graphics/article-vignette";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { BlogPostingJsonLd } from "@/components/seo/blog-json-ld";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
@@ -49,11 +53,22 @@ export async function generateMetadata({
 const PROSE =
   "text-base leading-[1.75] text-foreground/85 sm:text-lg sm:leading-[1.8]";
 
-function ArticleBlockView({ block }: { block: ArticleBlock }) {
+function ArticleBlockView({
+  block,
+  id,
+}: {
+  block: ArticleBlock;
+  /** Anchor for the contents list. Only ever set on a `heading`. */
+  id?: string;
+}) {
   switch (block.kind) {
     case "heading":
       return (
-        <h2 className="display-md mt-12 font-display first:mt-0 sm:mt-16">
+        /* `scroll-mt` clears the fixed site header when a contents link jumps here. */
+        <h2
+          id={id}
+          className="display-md mt-12 scroll-mt-24 font-display first:mt-0 sm:mt-16"
+        >
           {block.text}
         </h2>
       );
@@ -147,7 +162,188 @@ function ArticleMeta({ article }: { article: Article }) {
       </time>
       <MetaRule />
       <span>{articleReadingTime(article)} min read</span>
+      <MetaRule />
+      {/*
+        The firm, not a person. Attributing a piece to one of the names on the
+        about page would assert that a specific individual wrote it, and those
+        names are placeholders.
+      */}
+      <span>By {articleAuthor(article)}</span>
+      {/*
+        Only when the body has actually changed. A revision line on a piece
+        that has never been revised is furniture pretending to be provenance —
+        the field exists so that a real edit can say so.
+      */}
+      {article.updated ? (
+        <>
+          <MetaRule />
+          <span>
+            Updated{" "}
+            <time dateTime={article.updated}>
+              {formatArticleDate(article.updated)}
+            </time>
+          </span>
+        </>
+      ) : null}
     </p>
+  );
+}
+
+/**
+ * The contents list.
+ *
+ * These pieces run to eight sections and the better part of eight thousand
+ * pixels, with no way to see the shape of the argument or to get back to a
+ * section you half-remember. On a wide screen it sticks beside the prose; on a
+ * phone it sits at the top, which is where a printed contents page would be.
+ *
+ * No JavaScript, and so no highlighted current section: that would cost a
+ * client boundary on the one page whose entire job is to be read, and an
+ * anchor list is already the whole of what a reader needs here.
+ */
+type Heading = { id: string; text: string };
+
+function ContentsList({ headings }: { headings: Heading[] }) {
+  return (
+    <ol className="space-y-3.5 border-l border-border pl-5">
+      {headings.map((heading, index) => (
+        <li key={heading.id} className="flex gap-3">
+          <span
+            className="font-mono-stat mt-0.5 text-xs text-accent"
+            aria-hidden
+          >
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <a
+            href={`#${heading.id}`}
+            className="text-sm leading-snug text-pretty text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:text-primary"
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Contents({ headings }: { headings: Heading[] }) {
+  return (
+    <>
+      {/*
+        Folded away on a phone, open on a wide screen.
+
+        A contents list is a margin object, and on a narrow column it stops
+        being one: eight entries would sit between the headline and the first
+        sentence, which is the one place this site already refuses to put
+        anything — it is the argument the article hero uses for dropping the
+        credentials strip. Collapsed, it is one line the reader can ignore or
+        open. `details` because that behaviour is native, needs no client
+        boundary on the one page whose whole job is to be read, and works
+        before any script does.
+      */}
+      <details className="group border-y border-border py-4 lg:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+          <span className="eyebrow text-muted-foreground">In this piece</span>
+          <span
+            aria-hidden
+            className="text-xs text-muted-foreground transition-transform duration-300 group-open:rotate-180"
+          >
+            ▾
+          </span>
+        </summary>
+        <div className="mt-5">
+          <ContentsList headings={headings} />
+        </div>
+      </details>
+
+      <nav
+        aria-labelledby="contents-heading"
+        className="hidden lg:sticky lg:top-24 lg:block lg:self-start"
+      >
+        <h2 id="contents-heading" className="eyebrow text-muted-foreground">
+          In this piece
+        </h2>
+        <div className="mt-5">
+          <ContentsList headings={headings} />
+        </div>
+      </nav>
+    </>
+  );
+}
+
+/** One labelled fact in the article's own record card. */
+function Fact({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 border-b border-border py-2.5 last:border-b-0">
+      <dt className="eyebrow text-muted-foreground">{label}</dt>
+      <dd className="font-display text-sm text-foreground">{value}</dd>
+    </div>
+  );
+}
+
+/**
+ * The right rail.
+ *
+ * The reading column is capped at a measure, which is correct and which leaves
+ * a wide screen with a great deal of nothing on both sides of it. The left
+ * side earns its width with the contents list; this is what earns the right.
+ *
+ * Two things only, and neither repeats the prose. The record card states what
+ * the piece is — when it was published, how long, how many sections, what it
+ * is about — which the hero says once in a line and which a reader halfway
+ * down can no longer see. The plate under it is the one ask, kept small and
+ * kept beside the argument rather than only at the end of it.
+ *
+ * `xl` and up. Below that the measure needs the room more than the rail does,
+ * and nothing here is lost: the closing band already carries the same offer.
+ */
+function ArticleAside({ article }: { article: Article }) {
+  const sections = articleHeadings(article).length;
+
+  return (
+    <aside
+      aria-label="About this article"
+      className="hidden xl:sticky xl:top-24 xl:block xl:self-start"
+    >
+      <div className="tile p-6">
+        <p className="eyebrow text-primary">This piece</p>
+        <dl className="mt-4">
+          <Fact label="Published" value={formatArticleDate(article.published)} />
+          {article.updated ? (
+            <Fact label="Updated" value={formatArticleDate(article.updated)} />
+          ) : null}
+          <Fact label="Length" value={`${articleReadingTime(article)} min read`} />
+          <Fact label="Words" value={articleWordCount(article).toLocaleString("en-US")} />
+          <Fact label="Written by" value={articleAuthor(article)} />
+          {sections > 0 ? (
+            <Fact label="Sections" value={String(sections)} />
+          ) : null}
+          <Fact label="Topic" value={article.category} />
+        </dl>
+      </div>
+
+      {/*
+        The ask, in the margin. A navy plate rather than another white tile, so
+        it reads as a different kind of object from the record above it and is
+        not mistaken for more of the article.
+      */}
+      <div className="standard-plate mt-5 rounded-[3px] p-6">
+        <p className="eyebrow text-accent">Free health check</p>
+        <p className="font-display mt-3 text-lg text-balance text-white">
+          Behind, or not sure the numbers are right?
+        </p>
+        <p className="mt-2.5 text-sm leading-relaxed text-white/70">
+          Thirty minutes with a CPA. We walk your books, and you get the five
+          things that set a rate before anyone quotes you one.
+        </p>
+        <Button asChild variant="gold" size="cta" className="mt-5 w-full">
+          <Link href="/book">
+            Book a call
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </Button>
+      </div>
+    </aside>
   );
 }
 
@@ -157,6 +353,19 @@ export default async function BlogArticlePage({ params }: PageProps) {
   if (!article) notFound();
 
   const related = getRelatedArticles(article);
+  const headings = articleHeadings(article);
+
+  /*
+    Anchors aligned to body positions, so the heading a link points at is the
+    heading that renders it. Computed once here rather than threaded through
+    the block component, which has no business knowing its own ordinal.
+  */
+  const headingIds = (() => {
+    let next = 0;
+    return article.body.map((block) =>
+      block.kind === "heading" ? headings[next++]?.id : undefined
+    );
+  })();
 
   return (
     <>
@@ -169,24 +378,78 @@ export default async function BlogArticlePage({ params }: PageProps) {
         ]}
       />
 
-      {/* No credential strip here: it would sit between the headline and the
-          first paragraph, which is the one place a reader wants nothing. */}
+      {/*
+        The same opening as about and the blog index, deliberately.
+
+        This page used to open shorter and without the logo rails, on the
+        argument that an article hero has one job and everything above the
+        first paragraph is a tax on the reader. That argument is still true in
+        isolation and it lost to a stronger one: a reader should not be able to
+        tell which route they landed on from the shape of the first screen, and
+        an article opening half the height of every other page read as an
+        unfinished template rather than as a considered exception.
+      */}
       <PageHero
         title={article.title}
         description={article.excerpt}
         wideTitle
-        compact
-        showCredentials={false}
+        height="index"
       >
-        <ArticleMeta article={article} />
+        {/*
+          Hidden once the record card in the margin takes over.
+
+          The two were saying the same thing at the same time on a wide screen:
+          category, date and length in the hero, and again in the panel beside
+          the prose a few hundred pixels below. Neither is wrong on its own, so
+          the fix is to let exactly one of them exist at any width — the line
+          here below `xl`, the panel at `xl` and up, where there is a margin to
+          put it in.
+        */}
+        <div className="xl:hidden">
+          <ArticleMeta article={article} />
+        </div>
       </PageHero>
 
       <article>
         <section className="section-pad">
-          <SiteShell narrow>
-            {article.body.map((block, index) => (
-              <ArticleBlockView key={index} block={block} />
-            ))}
+          <SiteShell>
+            {/*
+              Contents beside the prose rather than above it, once there is a
+              column to spare. The measure stays near the `narrow` shell's, so
+              the reading line is unchanged — the rail is taken from the margin
+              the page already had, not from the text.
+            */}
+            {/*
+              Two columns at `lg`, three at `xl`. The measure is the fixed
+              point — it stays near the `narrow` shell's either way — and the
+              rails are taken from the margin the page already had rather than
+              from the text.
+            */}
+            <div className="mx-auto grid max-w-[72rem] gap-10 lg:grid-cols-[minmax(0,14rem)_minmax(0,48rem)] lg:gap-14 xl:max-w-[84rem] xl:grid-cols-[minmax(0,13rem)_minmax(0,46rem)_minmax(0,17rem)] xl:gap-10">
+              {headings.length > 1 ? <Contents headings={headings} /> : null}
+
+              {/*
+                The body sits on a sheet rather than directly on the band.
+
+                With a contents rail on one side and a record card on the
+                other, unbounded prose in the middle read as the gap between
+                two objects instead of as the thing they are attached to. The
+                same `.tile` the rest of the site uses for something you can
+                pick up gives the reading column an edge, and the paper grain
+                on it is what stops a large white area going flat.
+              */}
+              <div className="tile min-w-0 p-6 sm:p-9 lg:p-10 xl:p-12">
+                {article.body.map((block, index) => (
+                  <ArticleBlockView
+                    key={index}
+                    block={block}
+                    id={headingIds[index]}
+                  />
+                ))}
+              </div>
+
+              <ArticleAside article={article} />
+            </div>
           </SiteShell>
         </section>
 
@@ -235,6 +498,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
                   href={blogPath(item.slug)}
                   className="tile card-lift group flex h-full flex-col p-6 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-8"
                 >
+                  <div className="mb-6 h-14 w-14 text-primary/40 transition-colors group-hover:text-primary/70">
+                    <ArticleVignette slug={item.slug} />
+                  </div>
                   <span className="eyebrow text-primary">{item.category}</span>
                   <h3 className="mt-5 font-display text-xl text-pretty sm:text-2xl">
                     {item.title}

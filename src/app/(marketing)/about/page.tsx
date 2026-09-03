@@ -20,6 +20,7 @@ import { CtaSection } from "@/components/marketing/cta-section";
 import { TrustLanesSection } from "@/components/marketing/trust-lanes-section";
 import { SectorOrbit } from "@/components/marketing/sector-orbit";
 import { SiteShell } from "@/components/marketing/site-shell";
+import { TeamSection } from "@/components/marketing/team-section";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = createPageMetadata({
@@ -148,6 +149,9 @@ export default function AboutPage() {
           </ul>
         </SiteShell>
       </section>
+
+      {/* ── Who is actually on the file ──────────────────────────────── */}
+      <TeamSection />
 
       {/* ── The checkable facts ──────────────────────────────────────── */}
       {/*

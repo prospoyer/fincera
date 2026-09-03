@@ -652,6 +652,20 @@
   }
 
 
+  /*
+    Vignette accent.
+
+    Declared on the one element each drawing is actually about, and until now
+    never defined anywhere — the step vignettes sit inside a `text-accent` box,
+    so every stroke was already gold and the omission was invisible. Defining
+    it changes nothing there and makes the two-tone drawings possible: a base
+    in the container's own colour, with gold on the one thing that matters.
+  */
+  .v-accent {
+    stroke: var(--accent);
+  }
+
+
   /* ── Service flow diagram ──────────────────────────────────────────────
      SVG text cannot inherit Tailwind's utilities, so the diagram's type is
      declared here against the same scale as the rest of the page. Sizes are
@@ -1173,12 +1187,21 @@ details[open]::details-content {
   }
 }
 
+/*
+  The loop is seamless only if it travels a whole number of copies.
+
+  This animated to -50% of a track built from three copies, which is one and a
+  half of them: at the end of every cycle the track snapped back half a copy
+  out of phase, so the rail visibly jumped rather than continuing. The distance
+  now arrives as `--marquee-shift`, set by the component from the same constant
+  that builds the copies, so the two cannot disagree again.
+*/
 @keyframes marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(var(--marquee-shift, -50%), 0, 0);
   }
 }
 
@@ -1257,5 +1280,96 @@ details[open]::details-content {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Portraits
+   ---------------------------------------------------------------------
+   The drawn people on the bench, and the same restraint the cat gets: a
+   blink on a long cycle and a breath under it, both `scale` on their own
+   group, so a row of four costs no layout and stays on the compositor.
+
+   Durations and offsets are set inline per portrait — they are per-figure
+   values, and four near-identical rules here would be the stylesheet
+   accumulating what a prop already expresses. This file owns only the
+   shape of the motion.
+   --------------------------------------------------------------------- */
+
+.portrait-figure,
+.portrait-eyes {
+  transform-box: fill-box;
+}
+
+.portrait-figure {
+  transform-origin: 50% 100%;
+}
+
+.portrait-eyes {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-figure {
+    animation: portrait-breath 7.9s ease-in-out infinite;
+  }
+
+  /*
+    Duration and delay arrive inline. Held open for almost the whole cycle,
+    then shut and open inside a fifth of a second — a blink is an event, and
+    easing it across the cycle would give the drawing heavy lids instead.
+  */
+  .portrait-eyes {
+    animation-name: portrait-blink;
+    animation-timing-function: var(--ease-expo-out);
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes portrait-breath {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.006 1.012;
+  }
+}
+
+@keyframes portrait-blink {
+  0%,
+  92% {
+    scale: 1 1;
+  }
+  95% {
+    scale: 1 0.08;
+  }
+  98%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Smokie's plate
+   ---------------------------------------------------------------------
+   The photograph is a still, so the one honest motion for it is the frame
+   breathing rather than the animal: a very slow push on the image inside
+   its circle. Scale only, and the circle clips it, so nothing reflows.
+   --------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-drift {
+    animation: portrait-drift 24s ease-in-out infinite;
+  }
+}
+
+@keyframes portrait-drift {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.045;
   }
 }

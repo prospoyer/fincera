@@ -18,14 +18,39 @@ type PageHeroProps = {
   /** Show credential logo strip below intro (default on interior pages). */
   showCredentials?: boolean;
   /**
-   * Drop the viewport-height floor.
+   * How much room the hero takes. Three shapes exist on this site and one
+   * boolean was trying to name all of them.
    *
-   * An article hero has one job — name the piece — and a full screen of navy
-   * before the first paragraph makes the reader scroll past the thing they
-   * came for. Index pages keep the tall hero; article pages do not.
+   * - `viewport` reserves a full screen, the way the home page does. Right
+   *   where the fold is doing work and the hero has an `aside` to fill it.
+   * - `index` is the about page's shape: sized by its own content, on generous
+   *   padding, with the logo rails landing just past the fold. The correct
+   *   default for an interior page whose content starts immediately below.
+   * - `article` is shorter again. An article hero has one job, name the piece,
+   *   and every pixel of navy above the first paragraph is a pixel the reader
+   *   has to scroll past to reach what they came for.
    */
-  compact?: boolean;
+  height?: "viewport" | "index" | "article";
 };
+
+/*
+  Padding per shape. `index` matches the about page exactly, which is the whole
+  point of it — interior pages should not each invent their own opening.
+*/
+const HEIGHTS = {
+  viewport:
+    "min-h-[calc(100svh-4.25rem)] pt-28 pb-14 sm:pb-20 lg:min-h-svh lg:py-24 lg:pt-32",
+  /*
+    The floor is what makes the rails land just past the fold rather than
+    inside it. About reaches that height on the strength of a very long
+    headline; an index page with a short one would otherwise stop 200px
+    short and show a band of logos above the fold, which is the opposite of
+    the intended opening. Content still grows the box past the floor.
+  */
+  index:
+    "pt-28 pb-20 sm:pt-32 sm:pb-24 lg:min-h-[calc(100svh-4.75rem)] lg:pt-40 lg:pb-28",
+  article: "pt-28 pb-14 sm:pb-20 lg:py-24 lg:pt-32",
+} as const;
 
 /**
  * Shared interior-page hero.
@@ -45,7 +70,7 @@ export function PageHero({
   aside,
   wideTitle = false,
   showCredentials = true,
-  compact = false,
+  height = "viewport",
 }: PageHeroProps) {
   return (
     /*
@@ -57,8 +82,8 @@ export function PageHero({
     <div className="navy-stack">
       <section
         className={cn(
-          "relative flex flex-col overflow-hidden py-0 pt-28 pb-14 sm:pb-20 lg:py-24 lg:pt-32",
-          !compact && "min-h-[calc(100svh-4.25rem)] lg:min-h-svh"
+          "relative flex flex-col overflow-hidden",
+          HEIGHTS[height]
         )}
       >
         <SiteShell className="relative z-2 flex flex-1 flex-col justify-center">

@@ -4,11 +4,25 @@ import { SiteShell } from "@/components/marketing/site-shell";
 import { cn } from "@/lib/utils";
 
 /*
-  The track animates by -50%, so half of it must be wider than the widest
-  viewport or the loop shows a gap before it repeats. Three copies of the
-  shortest lane (six items) clears 1920.
+  How many times each lane is repeated in the track.
+
+  Two constraints, and the old value satisfied neither cleanly.
+
+  The loop must travel exactly one copy, or it snaps back out of phase at the
+  end of every cycle — which is what three copies travelling -50% was doing,
+  since that is one and a half of them. The shift is therefore derived from
+  this number rather than written separately.
+
+  And the track has to stay wider than the viewport for the whole of that
+  travel: with one copy of width C moving out of frame, the remaining
+  `(COPIES - 1) * C` has to cover the screen or a gap opens at the tail. The
+  shortest lane is five marks, around 750px, so three copies left 1500px of
+  cover and fell short above 1500. Four clears a 2560 display.
 */
-const COPIES = 3;
+const COPIES = 4;
+
+/** Exactly one copy, as a percentage of the whole track. */
+const MARQUEE_SHIFT = `${-100 / COPIES}%`;
 
 /**
  * Certifications and the software we work inside — one section, three lanes.
@@ -92,10 +106,13 @@ function Lane({ lane }: { lane: TrustLane }) {
       <div className="lane-animated overflow-hidden" aria-hidden>
         <ul
           className="lane-track flex w-max items-center gap-3"
-          style={{
-            animationDuration: `${lane.duration}s`,
-            animationDirection: lane.reverse ? "reverse" : "normal",
-          }}
+          style={
+            {
+              animationDuration: `${lane.duration}s`,
+              animationDirection: lane.reverse ? "reverse" : "normal",
+              "--marquee-shift": MARQUEE_SHIFT,
+            } as React.CSSProperties
+          }
         >
           {Array.from({ length: COPIES }).map((_, copy) =>
             lane.items.map((item) => (

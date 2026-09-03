@@ -117,12 +117,6 @@ export function ProofSection() {
   const [autoplay, setAutoplay] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const sectionRef = useRef<HTMLDivElement>(null);
-  /*
-    Whether the reader has taken control. A ref, not state: the observer below
-    registers its callback once and has to read the current value from inside
-    it without re-running.
-  */
-  const tookOver = useRef(false);
 
   const industry = INDUSTRIES[activeIndex]!;
   const review = googleReviews.find(
@@ -136,15 +130,7 @@ export function ProofSection() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
-        /*
-          Never re-arm behind the reader. Picking an industry before the
-          section had scrolled into view would otherwise be undone the moment
-          the observer fired.
-        */
-        if (
-          !tookOver.current &&
-          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           setAutoplay(true);
         }
         observer.disconnect();
@@ -164,10 +150,14 @@ export function ProofSection() {
     return () => window.clearTimeout(id);
   }, [autoplay, activeIndex]);
 
-  /** Any deliberate choice ends autoplay for the rest of the session. */
+  /*
+    Picking an industry moves the rail to it and lets it carry on from there,
+    rather than ending autoplay for the session. Only `activeIndex` changes,
+    and the dwell effect above depends on it, so the clock restarts from the
+    industry just chosen. Autoplay is re-timed here, never armed — under
+    `prefers-reduced-motion` it stays false and a click will not start motion.
+  */
   function choose(index: number) {
-    tookOver.current = true;
-    setAutoplay(false);
     setActiveIndex(index);
   }
 

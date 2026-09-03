@@ -111,14 +111,6 @@ export function ProcessSection() {
   const [autoplay, setAutoplay] = useState(false);
   const spineRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef(new Map<number, HTMLButtonElement | null>());
-  /*
-    Whether the reader has taken control.
-
-    A ref rather than state: the observer below has to read the current value
-    from inside a callback it registered once, and it must not re-run when this
-    changes.
-  */
-  const tookOver = useRef(false);
 
   /*
     Draw the spine, and start the clock, when the section arrives rather than
@@ -133,20 +125,7 @@ export function ProcessSection() {
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         setDrawn(true);
-        /*
-          Do not start the clock if the reader has already picked a step.
-
-          Clicking a node before the section had scrolled 20% into view set
-          `autoplay` false, and then this observer fired a moment later and set
-          it straight back to true — so the timeline re-armed itself behind the
-          reader, and the travelled line carried on creeping toward the next
-          node instead of resting on the one that had just been chosen. It
-          looked like the line had frozen partway between two steps.
-        */
-        if (
-          !tookOver.current &&
-          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           setAutoplay(true);
         }
         observer.disconnect();
@@ -182,10 +161,24 @@ export function ProcessSection() {
   */
   const creeping = autoplay && active < processSteps.length - 1;
 
-  /** Any deliberate choice ends autoplay for the rest of the session. */
+  /*
+    Picking a step moves the timeline to it and lets it carry on from there.
+
+    It used to end autoplay for the rest of the session, which is the opposite
+    of what a click reads as: the reader who taps step 3 to look at step 3 has
+    said where to start, not that the sequence should stop. Stopping dead also
+    took the countdown ring and the creeping line with it, so a single click
+    turned a live timeline into a static diagram with no way back.
+
+    Only `active` changes here. The dwell effect below already depends on it,
+    so setting it restarts the clock from the step just chosen — which is what
+    makes the next step arrive a full dwell later rather than in whatever was
+    left of the previous one.
+
+    Autoplay is never armed here, only re-timed: under `prefers-reduced-motion`
+    it was never true, and a click must not be what starts motion.
+  */
   const choose = useCallback((index: number) => {
-    tookOver.current = true;
-    setAutoplay(false);
     setActive(index);
   }, []);
 
@@ -271,6 +264,21 @@ export function ProcessSection() {
               Holding the ratio fixes the stroke and costs nothing else: the
               node overlay below positions by percentage of the same box, so
               with both axes on one scale its arithmetic stays exact.
+
+              Holding the ratio was only half of it. `non-scaling-stroke` is
+              the other half, and both dashed paths below have now lost it.
+              With it, the dash pattern resolves in screen space against the
+              rendered length (~1159px at this width) while `pathLength={1}`
+              scales the dash values by the path's own user-space length
+              (883.34) — two different lengths, so a `stroke-dashoffset` of 1,
+              which means "nothing travelled", put the visible dash on the
+              final 24% of the line instead of nowhere. The gold read as
+              almost complete while the reader was on step 1, and the navy
+              line under it lost its last segment for the same reason.
+
+              Uniform scaling is what makes dropping it free: 1.5 and 2.5 user
+              units now scale with the box, which is ordinary SVG behaviour and
+              is why the dash arithmetic and the stroke finally agree.
             */}
             <svg
               viewBox="0 0 1000 120"
@@ -292,7 +300,6 @@ export function ProcessSection() {
                 strokeOpacity="0.28"
                 strokeWidth="1.5"
                 strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
                 pathLength={1}
                 className="spine-line"
               />
@@ -319,7 +326,6 @@ export function ProcessSection() {
                 stroke="var(--accent)"
                 strokeWidth="2.5"
                 strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
                 pathLength={1}
                 className={cn(creeping && "spine-progress-auto")}
                 style={
