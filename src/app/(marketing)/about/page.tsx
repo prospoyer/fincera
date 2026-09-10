@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-import { industries, reviewStandard, siteConfig } from "@/lib/site-config";
+import { reviewStandard, siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { CtaSection } from "@/components/marketing/cta-section";
@@ -25,9 +25,9 @@ import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = createPageMetadata({
   path: "/about",
-  title: "About",
+  title: "About Our Bookkeeping Team",
   description:
-    "A US-wide accounting firm for founders, operators and property managers: a dedicated QuickBooks ProAdvisor on your books, and a Big-4 trained CPA on every close.",
+    "One dedicated bookkeeper in your software and a CPA review on every close, for property managers, nonprofits, law firms and growing US businesses.",
   openGraphTitle: "About Fincera Accounting",
 });
 
@@ -69,12 +69,12 @@ export default function AboutPage() {
               id="about-heading"
               className="display-xl font-display text-balance text-white"
             >
-              A Big-4 CPA and a bookkeeper who knows your vendors.
+              A bookkeeper who knows your vendors, and a CPA who checks the work.{" "}
               <span className="block text-white/50">On the same file.</span>
             </h1>
             <p className="mx-auto mt-8 max-w-[62ch] text-pretty text-base leading-relaxed text-white/70 sm:text-lg lg:text-xl">
               Most firms give you one or the other: a cheap bookkeeper with
-              nobody checking the work, or a CPA who sees your books once a year
+              nobody checking the work, or an accountant who sees your books once a year
               and bills like it. Fincera exists because the useful version is
               both, every month — and because operators should stop reconciling
               on weekends.
@@ -254,7 +254,7 @@ export default function AboutPage() {
               icon={Award}
               tint="var(--tide)"
               title="50+ years of U.S. accounting"
-              body="Every bookkeeper a QuickBooks ProAdvisor, all of it reviewed under CPA oversight rooted in Ernst & Young LLP experience."
+              body="Every bookkeeper a QuickBooks ProAdvisor, and every close reviewed before it reaches you."
             />
             <FactTile
               icon={Laptop}

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, IBM_Plex_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
+import { HOME_TITLE } from "@/lib/seo/metadata";
+import { seoConfig } from "@/lib/seo/constants";
 import { JsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 
@@ -52,7 +54,7 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight, US-Wide`,
+    default: HOME_TITLE,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -87,7 +89,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — Dedicated bookkeeping and CPA oversight for US businesses`,
+        alt: seoConfig.defaultOgImageAlt,
       },
     ],
   },

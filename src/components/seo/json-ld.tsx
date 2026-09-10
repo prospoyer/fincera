@@ -1,5 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
-import { services } from "@/lib/site-config";
+import { industries, services } from "@/lib/site-config";
 import { googleReviewStats } from "@/lib/google-reviews";
 import { absoluteUrl, businessId, websiteId } from "@/lib/seo/constants";
 import { JsonLdScript } from "@/components/seo/json-ld-script";
@@ -15,6 +15,13 @@ export function JsonLd() {
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: siteConfig.phone,
+    /*
+      What the firm does and who it does it for, stated once for machines. The
+      services come from the list the footer and contact form use and the
+      industries from the list the About orbit draws, so the structured data
+      cannot drift from what the pages say.
+    */
+    knowsAbout: [...services.map((service) => service.title), ...industries],
     priceRange: "$$",
     logo: `${siteConfig.url}/brand/mark.png`,
     image: `${siteConfig.url}/images/hero.jpg`,

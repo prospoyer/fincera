@@ -19,14 +19,14 @@ import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = createPageMetadata({
   path: "/blog",
-  title: "Blog",
+  title: "Bookkeeping & Accounting Blog",
   description:
-    "Practical notes on month-end close, working with an accountant, and the sales tax and 1099 work that catches US founders out. Written by the people doing the closes.",
+    "Practical notes on month-end close, payroll, catch-up bookkeeping and working with an accountant, from the people doing the closes for US businesses.",
   keywords: [
     "small business bookkeeping blog",
     "month end close checklist",
     "when to hire a bookkeeper",
-    "ecommerce sales tax guide",
+    "catch up bookkeeping",
     "1099 filing small business",
   ],
 });
@@ -125,7 +125,7 @@ export default function BlogIndexPage() {
       >
         <Button asChild variant="gold" size="cta-lg" className="w-full sm:w-auto">
           <Link href="/book">
-            Book a 30-minute call with a CPA
+            Book a free 30-minute call
             <ArrowUpRight className="h-5 w-5" />
           </Link>
         </Button>
