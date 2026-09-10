@@ -229,7 +229,14 @@ export function ProofSection() {
             id="proof-heading"
             className="display-lg font-display text-balance text-white"
           >
-            Sorted by the kind of business behind them.
+            {/*
+              Not "Sorted by the kind of business behind them." Three of the
+              five tabs show the closest real review rather than one from that
+              industry, so a heading promising the quotes were sorted by who
+              wrote them was the one claim on this band the reviews could not
+              back.
+            */}
+            What clients say about working with us.
           </h2>
           <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-white/60 sm:text-lg">
             Every quote is a client&rsquo;s own words from our Google Business

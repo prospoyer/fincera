@@ -69,7 +69,12 @@ export function JsonLd() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Friday"],
+        /*
+          Monday to Friday, matching `siteConfig.hours`. Thursday was missing,
+          so Google's structured data disagreed with the hours printed on the
+          page, the footer and the book page.
+        */
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         opens: "08:00",
         closes: "18:00",
       },
