@@ -68,8 +68,8 @@ export const healthQuestions: HealthQuestion[] = [
   },
   {
     id: "filings",
-    question: "Are your sales tax and payroll filings current?",
-    help: "Filed and paid on time, every period.",
+    question: "Are your payroll filings current?",
+    help: "Filed and paid on time, every period, in every state you run payroll.",
     options: [
       { value: "yes", label: "Yes, all current", score: 3 },
       { value: "mostly", label: "Mostly, with the odd late one", score: 1, risk: "Late filings attract penalties and interest that compound quietly." },

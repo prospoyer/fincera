@@ -3,8 +3,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import {
   BookOpen,
-  Building2,
-  HeartHandshake,
   LineChart,
   Receipt,
   TrendingUp,
@@ -20,8 +18,6 @@ const ICONS = {
   Receipt,
   TrendingUp,
   Users,
-  Building2,
-  HeartHandshake,
   LineChart,
 } as const;
 
@@ -183,7 +179,7 @@ export function ServiceFlowSection() {
             id="flow-heading"
             className="display-lg font-display text-balance text-primary-foreground"
           >
-            One person does the work.
+            One person does the work.{" "}
             <span className="block text-primary-foreground/55">
               A CPA checks it. Every service, every month.
             </span>
@@ -196,8 +192,8 @@ export function ServiceFlowSection() {
           */}
           <p className="mx-auto mt-6 max-w-[54ch] text-pretty text-base leading-relaxed text-primary-foreground/70 sm:text-lg">
             Choose a service to see what you hand over and what comes back. The
-            two in the middle never change: the same bookkeeper, and a CPA who
-            checks the work before you see it.
+            two in the middle never change: the same bookkeeper, and a review
+            before anything reaches you.
           </p>
         </div>
 
@@ -255,7 +251,7 @@ export function ServiceFlowSection() {
             viewBox={`0 0 ${W} ${H}`}
             className={cn("service-flow hidden w-full md:block", drawn && "is-drawn")}
             role="img"
-            aria-label={`${service.label}: ${service.inputs.join(", ")} go to your dedicated bookkeeper, are reviewed by a Big-4 CPA, and come back as ${service.outputs.join(", ")}.`}
+            aria-label={`${service.label}: ${service.inputs.join(", ")} go to your dedicated bookkeeper, are reviewed by a CPA, and come back as ${service.outputs.join(", ")}.`}
           >
             <defs>
               {/*

@@ -3,8 +3,15 @@ import { googleReviewStats } from "@/lib/google-reviews";
 export const siteConfig = {
   name: "Fincera",
   legalName: "Fincera Accounting Services",
+  /*
+    The homepage meta description, the manifest description and the JSON-LD
+    description. Kept under ~155 characters so Google shows the whole thing:
+    the previous 250-character version was cut mid-sentence in results, and
+    the half that survived was the part about a support queue. Services first,
+    then the industries, then the one differentiator.
+  */
   description:
-    "Fincera is a US-wide accounting firm for founders, operators and property managers who need a dedicated bookkeeper and CPA oversight, not a shared support queue. Bookkeeping, AP/AR, payroll, and fractional CFO built around the software you already use.",
+    "Outsourced bookkeeping, AP & AR, payroll and fractional CFO for property managers, nonprofits, law firms and growing US businesses, reviewed by a CPA.",
   url: "https://finceraaccounting.com",
   phone: "(646) 347-4827",
   email: "info@finceraaccounting.com",
@@ -71,13 +78,21 @@ export const storyBeats = {
     titleLead: "Where precision",
     titleAccent: "meets partnership.",
     /*
-      What the firm does, in three sentences, in the order a founder cares:
-      who is on your account, who checks the work, and what is covered.
+      What the firm does, in the order a founder cares: who is on your
+      account, who checks the work, and who it is for.
+
+      Platform-neutral on purpose. This used to open on "one dedicated
+      QuickBooks ProAdvisor", which told a property manager running AppFolio
+      or Buildium in the first sentence that the firm was not for them — and
+      property management is the first industry on the list. The logo rail
+      directly underneath names every platform, so nothing is lost by not
+      naming one here. "Flawless" went with it: no review process can promise
+      that, and the claim invites the reader to test it.
     */
-    body: "From bookkeeping to payroll, one dedicated QuickBooks ProAdvisor learns your business inside out, while a Big-4 CPA ensures every close is flawless. Trusted financial clarity, tailored for founders and operators nationwide.",
+    body: "From bookkeeping to payroll, one dedicated bookkeeper works inside the software you already run and learns your business inside out, and a CPA reviews every close before it reaches you. For founders and operators across the US.",
     /** The primary action Saad asked to lead with. */
-    callLabel: "Book a 30-minute call with a CPA",
-    callNote: "With a CPA, not a sales rep. No charge, no pitch deck.",
+    callLabel: "Book a free 30-minute call",
+    callNote: "No charge, no sales rep, no pitch deck.",
   },
   founderQuestions: {
     title: "Questions your reports should answer without a phone call.",
@@ -93,41 +108,47 @@ export const storyBeats = {
         a: "Runway against committed payroll, not a gut check the week before the offer goes out.",
       },
       {
-        q: "Are the sales tax and payroll filings actually current, in every state we operate in?",
-        a: "A compliance calendar your bookkeeper owns, with filings tracked rather than remembered.",
+        q: "Is payroll actually current in every state we run it in?",
+        a: "A compliance calendar your bookkeeper owns, with payroll filings tracked rather than remembered.",
       },
       {
         q: "Would a lender trust this in a data room?",
-        a: "Reconciled, accrual-ready statements with a CPA's review behind them, in the format diligence expects.",
+        a: "Reconciled, accrual-ready statements, reviewed before they leave us and in the format diligence expects.",
       },
     ],
   },
 } as const;
 
+/*
+  What the firm sells: four services, in the order Saad lists them.
+
+  Property management used to be a fifth entry here, which put it in the
+  footer, the contact form and the OfferCatalog structured data as if it were a
+  product. It is an industry the firm serves — bookkeeping, AP & AR and payroll
+  for property managers — so it lives in `industries`, and nothing on the site
+  offers it as a separate service.
+
+  AP and AR are one service here and two chips in the flow diagram. What a
+  client hands over for payables is genuinely different from receivables, so
+  the diagram keeps them apart; everywhere a service is named as something to
+  buy, it is one.
+*/
 export const services = [
   {
     slug: "bookkeeping",
-    title: "Online Bookkeeping",
+    title: "Bookkeeping",
     tagline: "Books that stay current while you run the company",
     description:
-      "Transaction categorization, bank and credit-card reconciliation, and a clean monthly close—reviewed by experts who live in QuickBooks, Xero, or Wave the way your team already does.",
+      "Transaction categorization, bank and credit-card reconciliation, and a clean monthly close, kept inside the software you already run: QuickBooks, Xero, Wave, AppFolio or Buildium.",
     icon: "BookOpen",
   },
   {
-    slug: "accounts-payable",
-    title: "Accounts Payable",
-    tagline: "Vendors paid correctly, on schedule",
+    slug: "accounts-payable-receivable",
+    title: "Accounts Payable & Receivable",
+    tagline: "Vendors paid on schedule, invoices turned into cash",
     description:
-      "Bill intake, approval workflows, and payment runs that protect vendor relationships and keep surprises out of your cash forecast.",
+      "Bill intake, approval workflows and payment runs for what you owe; accurate invoicing, disciplined follow-up and a usable AR aging for what you are owed.",
     icon: "Receipt",
-  },
-  {
-    slug: "accounts-receivable",
-    title: "Accounts Receivable",
-    tagline: "Invoices that turn into cash faster",
-    description:
-      "Accurate invoicing, disciplined follow-up, and AR aging you can act on—so revenue isn't trapped in someone's inbox.",
-    icon: "TrendingUp",
   },
   {
     slug: "fractional-cfo",
@@ -138,19 +159,11 @@ export const services = [
     icon: "LineChart",
   },
   {
-    slug: "property-management",
-    title: "Property Management Accounting",
-    tagline: "Owner statements, trust accounts, and a rent roll that agrees",
-    description:
-      "Per-property books kept inside AppFolio, Buildium, or Rent Manager: owner statements and draws, trust and security-deposit reconciliation, rent roll tied back to the ledger, CAM true-ups, and annual 1099 filing.",
-    icon: "Building2",
-  },
-  {
     slug: "payroll",
     title: "Payroll",
     tagline: "On-time pay, multi-state compliance",
     description:
-      "Payroll processing with the accuracy your team and state rules expect—so payday is routine, not a scramble.",
+      "Payroll processing with the accuracy your team and state rules expect, so payday is routine rather than a scramble.",
     icon: "Users",
   },
 ] as const;
@@ -160,21 +173,20 @@ export const serviceOptions = [
   { value: "not-sure", label: "Not sure yet" },
 ] as const;
 
+/*
+  The industries the firm specialises in, as Saad set them out.
+
+  This replaced a fourteen-name list — doctors, dentists, SaaS, construction,
+  insurance agencies — that described everyone and so specialised in no one.
+  Five a prospect can find themselves in. The proof section tabs, the About
+  orbit, the footer and the JSON-LD all read from here.
+*/
 export const industries = [
-  "Startups",
-  "SaaS Companies",
-  "E-Commerce",
-  "Law Firms",
-  "Doctors",
-  "Dentists",
+  "Property Management",
   "Nonprofits",
-  "Small Businesses",
-  "Independent Contractors",
-  "Property Managers",
-  "Real Estate Agents",
-  "Construction Companies",
-  "Insurance Agencies",
-  "Healthcare",
+  "Law Firms",
+  "Small & Medium Businesses",
+  "PE/VC-Backed Businesses",
 ] as const;
 
 
@@ -274,6 +286,14 @@ export const pricingPreview = {
     "We do not sell packages, so there is no list price to quote you. Five things set the number, we walk all five on a free health check, and the flat monthly rate that comes out of it does not move unless the work does.",
 } as const;
 
+/*
+  The flow diagram's picker: services only.
+
+  Property management and nonprofit sat here as chips beside bookkeeping and
+  payroll, which put two industries in a row of services and made both read as
+  products. They are in `industries` now, and the chips are the four services,
+  with AP and AR drawn separately because what you hand over for each differs.
+*/
 export const serviceFlow = [
   {
     slug: "bookkeeping",
@@ -304,20 +324,6 @@ export const serviceFlow = [
     outputs: ["On-time pay runs", "Multi-state filings", "Year-end W-2s and 1099s"],
   },
   {
-    slug: "property-management",
-    label: "Property management",
-    icon: "Building2",
-    inputs: ["Rent roll", "Trust & deposit accounts", "Owner agreements"],
-    outputs: ["Owner statements and draws", "Trust accounts reconciled", "CAM true-ups and 1099s"],
-  },
-  {
-    slug: "nonprofit",
-    label: "Nonprofit",
-    icon: "HeartHandshake",
-    inputs: ["Grants and restrictions", "Donations and pledges", "Program budgets"],
-    outputs: ["Fund accounting that holds", "Restriction tracking", "Board and Form 990 pack"],
-  },
-  {
     slug: "fractional-cfo",
     label: "Fractional CFO",
     icon: "LineChart",
@@ -331,10 +337,10 @@ export const serviceFlow = [
 export const serviceFlowSpine = [
   {
     title: "Your dedicated bookkeeper",
-    body: "A QuickBooks ProAdvisor who learns your vendors, your rhythm and your quirks. The same person, every month.",
+    body: "Works inside the software you already run, and learns your vendors, your rhythm and your quirks. The same person, every month.",
   },
   {
-    title: "Big-4 CPA review",
+    title: "CPA review",
     body: "Checked before it reaches you, with anything material flagged in plain language.",
   },
 ] as const;
@@ -343,7 +349,7 @@ export const processSteps = [
   {
     step: "01",
     title: "Discovery",
-    body: "A short call with a CPA. We map your stack, transaction volume, industry needs, and what “caught up” should mean for you.",
+    body: "A short call. We map your software, transaction volume and industry, and what “caught up” should mean for you.",
   },
   {
     step: "02",
@@ -464,12 +470,19 @@ export const pricingFactors = [
   that can say the standard holds regardless of who is on the file.
 */
 export const reviewStandard = {
-  title: "Every close is signed off by a Big-4 CPA.",
-  body: "Your bookkeeper does the day-to-day. A CPA trained in Big-4 review checks it before it reaches you — the same discipline used on audits, applied to a small company's month end.",
+  /*
+    The one band that is about the credential, so it is stated here once and
+    in full, and the bands either side can refer to "the review" without
+    repeating it. The title used to say "Big-4 CPA" and the body said "CPA" and
+    "Big-4" again, directly under a hero and a flow diagram that had each just
+    said CPA twice.
+  */
+  title: "Every close is reviewed before it reaches you.",
+  body: "Your bookkeeper does the day-to-day. A CPA with Big-4 audit experience checks it first — the same discipline used on audits, applied to your month end.",
   pillars: [
     {
       title: "One person, not a queue",
-      body: "A dedicated QuickBooks ProAdvisor who learns your vendors, your payroll rhythm and the questions you ask every month. You email a person, not a shared inbox.",
+      body: "A dedicated bookkeeper who learns your vendors, your payroll rhythm and the questions you ask every month. You email a person, not a shared inbox.",
     },
     {
       title: "A close date you can plan around",
@@ -481,16 +494,8 @@ export const reviewStandard = {
     },
     {
       title: "Reviewed before you see it",
-      body: "Anything material is flagged in plain language by the CPA who signed the close off, ahead of the meeting where it would otherwise surface.",
+      body: "Anything material is flagged in plain language before the close is signed off, not in the meeting where it would otherwise surface.",
     },
-  ],
-  specializations: [
-    "Real estate & property management",
-    "E-commerce",
-    "Nonprofits",
-    "Hospitality",
-    "Medical",
-    "Professional services",
   ],
 } as const;
 
@@ -568,7 +573,7 @@ export const team = {
       initials: "BA",
       name: "Bilal Ahmed",
       role: "Payroll Specialist",
-      bio: "Runs multi-state payroll, registrations and year-end W-2s and 1099s, so payday stays routine in every state you operate in.",
+      bio: "Runs the pay runs themselves — hours, deductions and on-time pay in every state you operate in, so payday stays routine.",
       tint: "var(--brass)",
     },
     {
@@ -581,8 +586,8 @@ export const team = {
     {
       initials: "UR",
       name: "Usman Raza",
-      role: "Tax & Compliance Lead",
-      bio: "Owns registrations, sales tax filings and the 1099 and W-2 cycle, and keeps the deadline calendar that stops any of it arriving as a surprise.",
+      role: "Payroll Compliance Lead",
+      bio: "Owns state payroll registrations and the year-end W-2 and 1099 cycle, and keeps the deadline calendar that stops any of it arriving as a surprise.",
       tint: "var(--sea)",
     },
     {
@@ -649,7 +654,7 @@ export const faqs = [
   {
     question: "Can you handle my industry-specific accounting needs?",
     answer:
-      "Yes. We work across e-commerce, professional services, healthcare, real estate, nonprofits, law firms, startups, SaaS, and more—with charts of accounts and workflows matched to how those businesses actually earn and spend.",
+      "Yes. We specialise in property management, nonprofits, law firms, small and medium businesses, and PE/VC-backed companies, with charts of accounts and close workflows matched to how each one actually earns and spends.",
   },
   {
     question: "What if my current books are a mess?",
@@ -683,7 +688,7 @@ export const contactPage = {
   callFacts: [
     { icon: "Clock", label: "30 minutes", body: "Long enough to scope, short enough to fit in a normal week." },
     { icon: "Video", label: "Google Meet", body: "The invite lands in your inbox the moment you pick a slot." },
-    { icon: "UserCheck", label: "With a CPA", body: "You talk to the person who reviews the work, not a sales rep." },
+    { icon: "UserCheck", label: "Not a sales rep", body: "You talk to someone who reviews books for a living." },
   ],
   callCovers: [
     "The software and bank feeds your books already run on",
@@ -694,5 +699,5 @@ export const contactPage = {
   reachTitle: "Talk to us directly",
   techTitle: "We work inside your tools",
   techBody:
-    "QuickBooks Online, Xero, Wave, and the banks and apps already feeding your books. The goal is less tool sprawl—not another login to manage.",
+    "QuickBooks Online, Xero, Wave, AppFolio, Buildium, and the banks and apps already feeding your books. The goal is less tool sprawl, not another login to manage.",
 } as const;

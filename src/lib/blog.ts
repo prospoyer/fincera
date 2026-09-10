@@ -154,7 +154,7 @@ const monthEndClose: Article = {
   published: "2026-07-29",
   metaTitle: "A month-end close checklist you can actually run",
   metaDescription:
-    "A month-end close checklist built for small companies: cut-off, cash and processor reconciliation, accruals, the balance sheet review, and what to triage when the month gets away from you.",
+    "A month-end close checklist for small companies: cut-off, cash and processor reconciliation, accruals, and the balance sheet review.",
   keywords: [
     "month end close checklist",
     "small business monthly close",
@@ -286,7 +286,7 @@ const stopDoingYourOwnBooks: Article = {
   published: "2026-07-08",
   metaTitle: "When to stop doing your own books",
   metaDescription:
-    "Honest signals that DIY bookkeeping has stopped working, what you give up when you hand the books over, the failure modes of outsourcing badly, and the middle options between the two.",
+    "The signals that DIY bookkeeping has stopped working, what handing it over really costs, and the options in between.",
   keywords: [
     "when to hire a bookkeeper",
     "DIY bookkeeping",
@@ -379,7 +379,7 @@ const stopDoingYourOwnBooks: Article = {
       items: [
         "Fix the system and keep the work. Clean bank feeds, categorization rules that hold, a chart of accounts that matches how you actually think about the business, and one protected hour a week. A surprising number of DIY setups are slow because they were never set up, not because the owner is doing them wrong.",
         "Keep the data entry, buy the review. Someone senior looks at the books quarterly and at year end, catches the structural mistakes, and leaves the routine with you.",
-        "Hand over the parts with deadlines attached. Payroll filings and sales tax returns first — they carry penalties, and they do not wait for a quiet week.",
+        "Hand over the parts with deadlines attached. Payroll filings first — they carry penalties, and they do not wait for a quiet week.",
       ],
     },
     { kind: "heading", text: "When to keep doing it yourself" },
@@ -412,7 +412,7 @@ const ecommerceCompliance: Article = {
   published: "2026-06-17",
   metaTitle: "Sales tax and 1099 basics for e-commerce sellers",
   metaDescription:
-    "Nexus, marketplace facilitator rules, registration and remittance, and the 1099 and 1099-K work that catches online sellers out — written for operators, not for tax advisers.",
+    "Nexus, marketplace facilitator rules, registration, and the 1099 and 1099-K work that catches online sellers out, written for operators.",
   keywords: [
     "ecommerce sales tax",
     "economic nexus",
@@ -535,9 +535,9 @@ const catchUpBookkeeping: Article = {
   excerpt:
     "Catch-up is not ordinary bookkeeping done late. It is reconstruction, the evidence decays while you wait, and folding it into a monthly fee hides the one number you actually need before you start.",
   published: "2026-08-31",
-  metaTitle: "What catch-up bookkeeping costs, and why it is quoted separately",
+  metaTitle: "What catch-up bookkeeping costs, and why",
   metaDescription:
-    "Why catch-up bookkeeping is priced apart from a monthly fee: what drives the number, how evidence decay raises it, what prior filings do to the scope, and what you should receive at the end.",
+    "Why catch-up bookkeeping is priced apart from a monthly fee: what drives the number, why waiting raises it, and what you should get at the end.",
   keywords: [
     "catch up bookkeeping cost",
     "clean up bookkeeping services",
@@ -658,7 +658,7 @@ const multiStatePayroll: Article = {
   published: "2026-08-24",
   metaTitle: "Where multi-state payroll actually bites",
   metaDescription:
-    "What a remote hire in another state actually requires: withholding and unemployment registration, which state gets the unemployment tax, reciprocity, local taxes, and year-end W-2 reporting.",
+    "What a remote hire in another state requires: withholding and unemployment registration, reciprocity, local taxes and year-end W-2s.",
   keywords: [
     "multi state payroll",
     "remote employee payroll registration",
@@ -769,7 +769,7 @@ const handingOverBooks: Article = {
   published: "2026-08-17",
   metaTitle: "How to hand your books over without losing a month",
   metaDescription:
-    "A practical handover sequence for changing bookkeepers: agreeing the cut-over month, keeping ownership of your own accounts, what to transfer, and the checks that prove the transition actually worked.",
+    "A handover sequence for changing bookkeepers: agree the cut-over month, own your accounts, move the right access, and prove it worked.",
   keywords: [
     "changing bookkeepers",
     "switching accountants",
@@ -867,7 +867,7 @@ const chartOfAccounts: Article = {
   published: "2026-08-10",
   metaTitle: "What a chart of accounts should actually look like",
   metaDescription:
-    "How to build a chart of accounts a small company can actually run: how much detail belongs in accounts, when to use classes or departments instead, and how to clean one up without losing comparability.",
+    "How to build a chart of accounts a small company can run: how much detail belongs in accounts, when to use classes, and how to clean one up.",
   keywords: [
     "chart of accounts small business",
     "chart of accounts best practices",

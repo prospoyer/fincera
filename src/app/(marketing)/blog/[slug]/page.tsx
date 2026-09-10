@@ -333,8 +333,8 @@ function ArticleAside({ article }: { article: Article }) {
           Behind, or not sure the numbers are right?
         </p>
         <p className="mt-2.5 text-sm leading-relaxed text-white/70">
-          Thirty minutes with a CPA. We walk your books, and you get the five
-          things that set a rate before anyone quotes you one.
+          Thirty minutes. We walk your books, and you get the five things that
+          set a rate before anyone quotes you one.
         </p>
         <Button asChild variant="gold" size="cta" className="mt-5 w-full">
           <Link href="/book">

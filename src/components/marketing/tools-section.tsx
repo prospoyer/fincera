@@ -103,7 +103,7 @@ export function ToolsSection() {
             <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-accent-foreground/80 sm:text-lg">
               {toolCount} tools, no sign-up and no email address. None of them
               pretends to have seen your books, and none of them quotes you a
-              price a CPA has not stood behind.
+              price.
             </p>
 
             {/*

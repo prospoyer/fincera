@@ -62,15 +62,26 @@ export function createPageMetadata({
   };
 }
 
+/*
+  The homepage title, shared with the root layout's default.
+
+  Services, not the credential. "Dedicated Bookkeeping & CPA Oversight,
+  US-Wide" described how the work is checked rather than what the firm sells,
+  and at 64 characters it was truncated in results. Under 60, and every word
+  is something a prospect types.
+*/
+export const HOME_TITLE = `${siteConfig.name} | Outsourced Bookkeeping, Payroll & Fractional CFO`;
+const HOME_SOCIAL_TITLE = `${siteConfig.legalName} | Bookkeeping, Payroll & Fractional CFO`;
+
 export const homeMetadata: Metadata = {
   title: {
-    absolute: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight, US-Wide`,
+    absolute: HOME_TITLE,
   },
   description: siteConfig.description,
   keywords: [...seoConfig.siteKeywords],
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight`,
+    title: HOME_SOCIAL_TITLE,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -80,7 +91,7 @@ export const homeMetadata: Metadata = {
   },
   twitter: {
     card: seoConfig.twitterCard,
-    title: `${siteConfig.name} | Dedicated Bookkeeping & CPA Oversight`,
+    title: HOME_SOCIAL_TITLE,
     description: siteConfig.description,
     images: [seoConfig.defaultOgImage],
   },

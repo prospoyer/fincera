@@ -151,7 +151,7 @@ export function ScopingTool() {
                 quoted, or it becomes the price list we just removed. */}
             <p className="mt-7 rounded-[3px] border border-border bg-muted/50 p-4 text-sm leading-relaxed text-muted-foreground">
               This is a scope, not a quote. The monthly figure comes from the
-              free health check, once a CPA has seen the actual books.
+              free health check, once someone has seen the actual books.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

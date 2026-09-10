@@ -5,10 +5,10 @@ import { SiteShell } from "@/components/marketing/site-shell";
 /**
  * The objection band, immediately before the closing CTA.
  *
- * Built to a reference the client pinned: the word FAQ set enormous in the
- * accent colour on a dark ground, then the questions as full-width ruled rows,
- * each with a down arrow that turns as it opens. Rendered in this site's own
- * palette — gold on navy rather than lime on olive.
+ * Built to a reference the client pinned: the questions as full-width ruled
+ * rows, each with a down arrow that turns as it opens, rendered in this site's
+ * own palette — gold on navy rather than lime on olive. The reference's
+ * oversized FAQ wordmark has since come down to an ordinary section heading.
  *
  * Without the reference's row numbers, which counted nothing the reader needed:
  * the rows are already visibly a list, and the arrow is the only affordance
@@ -35,18 +35,20 @@ export function FaqSection() {
     >
       <SiteShell>
         {/*
-          The wordmark. Set as the heading itself rather than as decoration
-          behind one, so the thing filling the viewport is the thing the
-          section is called — no duplicate title for screen readers to read
-          twice. `leading-[0.78]` pulls the cap height tight the way display
-          lettering at this size needs.
+          A section heading at the site's own scale, not a wordmark.
+
+          This was the acronym set at up to 17rem — larger than the hero — on
+          the one band whose job is to be quiet and answer things, and three
+          letters carry no more meaning at 17rem than at 3.5. It now uses
+          `display-lg` like every other band, keeps the gold, and spells the
+          words out, which is also the heading a search engine and a screen
+          reader should be given.
         */}
         <h2
           id="faq-heading"
-          className="font-display text-center leading-[0.78] font-bold tracking-[-0.045em] text-accent"
-          style={{ fontSize: "clamp(5rem, 22vw, 17rem)" }}
+          className="display-lg font-display text-center text-balance text-accent"
         >
-          FAQ
+          Frequently asked questions
         </h2>
 
         {/*

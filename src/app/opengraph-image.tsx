@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/site-config";
+import { seoConfig } from "@/lib/seo/constants";
 
-export const alt = `${siteConfig.name} — Accounting for growth-minded businesses`;
+/* One alt text for the image everywhere it is referenced, not three. */
+export const alt = seoConfig.defaultOgImageAlt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -1,8 +1,9 @@
+import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { articles, blogPath } from "@/lib/blog";
 
 /** Approximate last content update — bump when pages change materially. */
-const SITE_LAST_UPDATED = "2026-08-10";
+const SITE_LAST_UPDATED = "2026-09-10";
 
 const ROUTES: Array<{
   path: string;
@@ -26,7 +27,7 @@ const ROUTES: Array<{
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
 ];
 
-export default function sitemap() {
+export default function sitemap(): MetadataRoute.Sitemap {
   const siteLastModified = new Date(SITE_LAST_UPDATED);
 
   return ROUTES.map(({ path, changeFrequency, priority, lastModified }) => ({

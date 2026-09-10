@@ -4,26 +4,32 @@ import { siteConfig } from "@/lib/site-config";
 export const seoConfig = {
   locale: "en_US",
   defaultOgImage: "/opengraph-image",
-  defaultOgImageAlt: `${siteConfig.name} — Dedicated bookkeeping and CPA oversight for US businesses`,
+  defaultOgImageAlt: `${siteConfig.name} — Bookkeeping, AP & AR, payroll and fractional CFO for US businesses`,
   twitterCard: "summary_large_image" as const,
   /*
-    National intent leads, local intent kept. The firm has a New York office but serves
-    the whole US, so dropping the city terms would lose the local pack while
-    dropping the national terms would understate the service area.
+    The four services and the five industries, then local intent.
+
+    National intent leads because the firm serves the whole US; the New York
+    term stays for the local pack. The industry terms are the ones a property
+    manager or a law firm actually searches — "AppFolio bookkeeping", not
+    "real estate accounting solutions". Google ignores the keywords meta for
+    ranking, so this list exists to keep the metadata, JSON-LD and llms.txt
+    describing the same firm, not to rank.
   */
   siteKeywords: [
+    "outsourced bookkeeping services",
     "online bookkeeping services USA",
-    "remote bookkeeper USA",
-    "CPA supervised bookkeeping",
-    "nationwide bookkeeping services",
-    "outsourced accounting for small business",
-    "QuickBooks ProAdvisor",
-    "accounts payable outsourcing",
-    "property management accounting",
+    "property management bookkeeping",
+    "AppFolio bookkeeping",
+    "nonprofit bookkeeping",
+    "law firm bookkeeping",
+    "bookkeeping for PE-backed companies",
+    "small business bookkeeping",
+    "accounts payable and receivable outsourcing",
+    "outsourced payroll services",
     "fractional CFO services",
+    "CPA reviewed bookkeeping",
     "bookkeeping New York",
-    "fractional CFO New York",
-    "monthly bookkeeping services",
   ],
 } as const;
 

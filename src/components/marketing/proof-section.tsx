@@ -16,9 +16,12 @@ import { cn } from "@/lib/utils";
   Two things this deliberately does not do.
 
   It does not claim the reviewer works in the industry whose tab is open. The
-  tabs name what Fincera does — every one of these is a service the firm sells
-  — and the quote below is a real Google review with the reviewer's own stated
-  role printed verbatim underneath. Where someone never said what they run, the
+  tabs name the five industries the firm specialises in, and the quote under
+  each is the closest fit among the real Google reviews, with the reviewer's
+  own stated role printed verbatim underneath. Only nonprofits and small and
+  medium businesses have a review from that kind of business. Property
+  management, law firms and PE/VC-backed businesses show the nearest one until
+  a review from that kind of client exists — each is marked below. Where someone never said what they run, the
   card says "Verified Google review" and nothing more. Filing a real person
   under an industry they never claimed would be inventing evidence, which is the
   one thing a proof section must not do.
@@ -39,7 +42,7 @@ const DWELL = 6000;
 type Industry = {
   id: string;
   label: string;
-  /** What the firm actually does for this kind of business. All real services. */
+  /** What the firm does for this kind of business, drawn from services it sells. */
   capabilities: string[];
   /** Author of the closest real review. Never presented as being in this industry. */
   reviewAuthor: string;
@@ -47,44 +50,67 @@ type Industry = {
 
 const INDUSTRIES: Industry[] = [
   {
-    id: "ecommerce",
-    label: "E-commerce",
-    capabilities: [
-      "Payment-processor reconciliation",
-      "Inventory and COGS",
-      "Sales tax, state by state",
-    ],
-    reviewAuthor: "Rana mujtaba",
-  },
-  {
-    id: "property",
+    id: "property-management",
     label: "Property management",
+    /*
+      AppFolio and Buildium named first. Property managers run their books in
+      them, and a firm that seems to know only QuickBooks is the one they close
+      the tab on.
+    */
     capabilities: [
+      "Books kept in AppFolio or Buildium",
       "Owner statements and draws",
-      "Trust and deposit accounts",
-      "Rent roll tied to the ledger",
+      "Trust accounts reconciled",
     ],
-    reviewAuthor: "Robert Kurland",
+    // No review from a property manager yet. Closest fit: a catch-up project
+    // that became the client's full accounting function.
+    reviewAuthor: "Rafay Ashraf",
   },
   {
-    id: "nonprofit",
+    id: "nonprofits",
     label: "Nonprofits",
     capabilities: [
       "Fund accounting that holds",
       "Restriction tracking",
       "Board and Form 990 pack",
     ],
+    // A nonprofit President & CEO, in their own words.
     reviewAuthor: "Arthur and Tracy Cutler",
   },
   {
-    id: "small-business",
-    label: "Startups and small business",
+    id: "law-firms",
+    label: "Law firms",
+    capabilities: [
+      "Client trust accounts reconciled",
+      "Receivables followed up, oldest first",
+      "Partner draws tracked cleanly",
+    ],
+    // No review from a law firm yet. Closest fit: a team that got its time
+    // back once someone else kept the records current.
+    reviewAuthor: "Michael Spooner",
+  },
+  {
+    id: "small-medium",
+    label: "Small & medium businesses",
     capabilities: [
       "A close date you can plan around",
       "One dedicated bookkeeper",
-      "Big-4 CPA review",
+      "Reviewed before you see it",
     ],
+    // "I am a small business", stated in the review.
     reviewAuthor: "Ron Waltz",
+  },
+  {
+    id: "pe-vc-backed",
+    label: "PE/VC-backed",
+    capabilities: [
+      "Accrual books that pass diligence",
+      "Board and investor reporting",
+      "Runway and cash forecasting",
+    ],
+    // No review from a PE/VC-backed company yet. Closest fit: one person
+    // managing five companies, who handed over two more after the first.
+    reviewAuthor: "Robert Kurland",
   },
 ];
 
@@ -203,7 +229,14 @@ export function ProofSection() {
             id="proof-heading"
             className="display-lg font-display text-balance text-white"
           >
-            Sorted by the kind of business behind them.
+            {/*
+              Not "Sorted by the kind of business behind them." Three of the
+              five tabs show the closest real review rather than one from that
+              industry, so a heading promising the quotes were sorted by who
+              wrote them was the one claim on this band the reviews could not
+              back.
+            */}
+            What clients say about working with us.
           </h2>
           <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-white/60 sm:text-lg">
             Every quote is a client&rsquo;s own words from our Google Business
@@ -285,7 +318,7 @@ export function ProofSection() {
           */}
           <ul
             className="mb-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4"
-            aria-label={`What we do for ${industry.label.toLowerCase()}`}
+            aria-label={`What we do for ${industry.label}`}
           >
             {industry.capabilities.map((capability) => (
               <li

@@ -182,7 +182,7 @@ export function HealthCheckTool() {
             <p className="mt-7 rounded-[3px] border border-border bg-muted/50 p-4 text-sm leading-relaxed text-muted-foreground">
               This reflects what you told us, not a review of your ledgers.
               Nobody has looked at your books yet. The free health check is
-              where a CPA actually opens them.
+              where someone actually opens them.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

@@ -13,10 +13,10 @@ import { SiteShell } from "@/components/marketing/site-shell";
 
 export const metadata: Metadata = createPageMetadata({
   path: "/book",
-  title: "Book a Free Discovery Call",
+  title: "Book a Free Books Health Check",
   description:
-    "Book a free 30-minute discovery call with a Fincera CPA. QuickBooks bookkeeping, AP/AR, payroll, and fractional CFO for businesses across the US.",
-  openGraphTitle: "Book a Free Discovery Call | Fincera",
+    "Free 30-minute books health check. Bookkeeping, AP & AR, payroll and fractional CFO for property managers, nonprofits, law firms and growing businesses.",
+  openGraphTitle: "Book a Free Books Health Check | Fincera",
 });
 
 export default function BookPage() {
@@ -36,7 +36,7 @@ export default function BookPage() {
             label="On the call"
             meta="30 minutes"
             items={contactPage.callCovers}
-            footnote="With a CPA, not a sales rep. Google Meet invite sent on booking."
+            footnote="Not a sales call. Google Meet invite sent on booking."
           />
         }
         wideTitle

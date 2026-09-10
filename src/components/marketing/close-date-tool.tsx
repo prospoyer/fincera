@@ -73,7 +73,7 @@ export function CloseDateTool() {
         },
         {
           when: "By the 15th",
-          what: "CPA review, then statements in your inbox.",
+          what: "Reviewed, then statements in your inbox.",
         },
       ],
     };

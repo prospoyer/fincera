@@ -223,9 +223,9 @@ export const googleReviewStats = {
 /*
   The segment machinery that used to live here — a label/blurb record, a tab
   order, a bucketed index and a summary type — is gone with the filtered
-  reviews wall it fed. The proof section now names the four industries the firm
-  sells to and picks its quote by author, so nothing derives tabs from the
-  review data any more.
+  reviews wall it fed. The proof section now names the five industries the firm
+  specialises in and picks its quote by author, so nothing derives tabs from
+  the review data any more.
 
   `segment` stays on each review. It is evidence about who wrote the quote,
   recorded where the quote is, and the rule it exists to enforce still holds:
