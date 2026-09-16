@@ -65,6 +65,7 @@ export const legalLinks = [
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/cookies", label: "Cookies Policy" },
   { href: "/terms", label: "Terms of Service" },
+  { href: "/email-policy", label: "Email Policy" },
 ] as const;
 
 /** Homepage story beats — narrative, not feature lists */
