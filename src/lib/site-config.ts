@@ -63,8 +63,10 @@ export const footerLinks = [
 
 export const legalLinks = [
   { href: "/privacy", label: "Privacy Policy" },
-  { href: "/cookies", label: "Cookies Policy" },
+  { href: "/cookies", label: "Cookie Policy" },
   { href: "/terms", label: "Terms of Service" },
+  { href: "/disclaimer", label: "Disclaimer" },
+  { href: "/accessibility", label: "Accessibility" },
   { href: "/email-policy", label: "Email Policy" },
 ] as const;
 
