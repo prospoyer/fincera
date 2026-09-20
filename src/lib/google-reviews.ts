@@ -35,7 +35,23 @@ export type GoogleReview = {
   segment: ReviewSegment;
 };
 
-/** Verified Google reviews for Fincera Accounting (formerly listed as Stellar Accounting). */
+/**
+ * Verified Google reviews for Fincera Accounting (formerly listed as Stellar
+ * Accounting).
+ *
+ * Quotes are as written, with one exception. Six of them named the founder,
+ * who has asked for his name off the site; "[the founder]" stands in its
+ * place. The substitution is stored here rather than applied at render time
+ * because this file is imported by a client component, so anything left in
+ * the string ships to the browser in the JS bundle — which is still the
+ * website. Square brackets are the ordinary editorial convention: the reader
+ * can see the words were changed, and the sentence still says what the
+ * reviewer meant.
+ *
+ * The reviews themselves are unchanged on Google, which is not ours to edit.
+ * The old firm name is bracketed too, at display time — see `displayQuote`
+ * in proof-section.tsx.
+ */
 export const googleReviews: GoogleReview[] = [
   {
     id: "scott-burch",
@@ -73,7 +89,7 @@ export const googleReviews: GoogleReview[] = [
     author: "Arthur and Tracy Cutler",
     role: "Nonprofit President & CEO",
     quote:
-      "As a nonprofit President & CEO, we needed a bookkeeper who understood our unique needs. Hamza's team has been incredible. They're knowledgeable, reliable, and always go the extra mile. Highly recommend their nonprofit bookkeeping services.",
+      "As a nonprofit President & CEO, we needed a bookkeeper who understood our unique needs. [the founder]'s team has been incredible. They're knowledgeable, reliable, and always go the extra mile. Highly recommend their nonprofit bookkeeping services.",
     relativeDate: "a year ago",
     rating: 5,
     // "As a nonprofit President & CEO" — stated outright.
@@ -84,7 +100,7 @@ export const googleReviews: GoogleReview[] = [
     author: "Rana mujtaba",
     role: "E-commerce operator",
     quote:
-      "Running an eCommerce store means handling hundreds of transactions every day, which can make bookkeeping a nightmare. Ever since Hamza's team took over, it's been a game-changer. They truly understand the ins and outs of eCommerce, and their detailed yet easy-to-read reports give me complete clarity over my finances. For the first time, I feel fully in control of my numbers—and that peace of mind is priceless.",
+      "Running an eCommerce store means handling hundreds of transactions every day, which can make bookkeeping a nightmare. Ever since [the founder]'s team took over, it's been a game-changer. They truly understand the ins and outs of eCommerce, and their detailed yet easy-to-read reports give me complete clarity over my finances. For the first time, I feel fully in control of my numbers—and that peace of mind is priceless.",
     relativeDate: "a year ago",
     rating: 5,
     // "Running an eCommerce store" — stated outright.
@@ -95,7 +111,7 @@ export const googleReviews: GoogleReview[] = [
     author: "Muhammad Umar",
     role: "Small business owner",
     quote:
-      "I was so stressed trying to handle my books while running my small business. Then I found Hamza and his team. They're amazing! Everything is done online, so I don't have to worry about meeting in person. Hamza explained everything so clearly, and now my books are always up-to-date. I finally have time to focus on my business instead of stressing over numbers. Great team.",
+      "I was so stressed trying to handle my books while running my small business. Then I found [the founder] and his team. They're amazing! Everything is done online, so I don't have to worry about meeting in person. [the founder] explained everything so clearly, and now my books are always up-to-date. I finally have time to focus on my business instead of stressing over numbers. Great team.",
     relativeDate: "a year ago",
     rating: 5,
     // "running my small business", stated in the review and in the role.
@@ -105,7 +121,7 @@ export const googleReviews: GoogleReview[] = [
     id: "muhammad-adil",
     author: "muhammad adil",
     quote:
-      "I was nervous about hiring someone online, but Hamza and his team made it so easy! They're super responsive, and my books have never been cleaner. Highly recommend their remote bookkeeping services!",
+      "I was nervous about hiring someone online, but [the founder] and his team made it so easy! They're super responsive, and my books have never been cleaner. Highly recommend their remote bookkeeping services!",
     relativeDate: "a year ago",
     rating: 5,
     // About remote delivery, not about the business behind the books.
@@ -115,7 +131,7 @@ export const googleReviews: GoogleReview[] = [
     id: "h-s",
     author: "H S",
     quote:
-      "I was drowning in paperwork when a friend recommended Hamza's remote bookkeeping services, and it's been a game-changer. They're quick, accurate, and always available when I need them. Hamza even helped me save on taxes last year. If you're looking for reliable remote bookkeepers, this is the team!",
+      "I was drowning in paperwork when a friend recommended [the founder]'s remote bookkeeping services, and it's been a game-changer. They're quick, accurate, and always available when I need them. [the founder] even helped me save on taxes last year. If you're looking for reliable remote bookkeepers, this is the team!",
     relativeDate: "a year ago",
     rating: 5,
     // Remote bookkeeping and tax. No industry stated.
@@ -150,7 +166,7 @@ export const googleReviews: GoogleReview[] = [
     id: "sam-samsonov",
     author: "Sam Samsonov",
     quote:
-      "Hamza and Julia were very quick and responsive. They were able get to my budget and get the work done fast and efficiently.",
+      "[The founder] and Julia were very quick and responsive. They were able get to my budget and get the work done fast and efficiently.",
     relativeDate: "a year ago",
     rating: 5,
     // Speed and budget. Nothing about the business.

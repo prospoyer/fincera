@@ -43,7 +43,7 @@ export function TeamSection() {
 
         <ul className="mt-14 grid gap-5 sm:mt-20 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {team.members.map((member, index) => (
-            <TeamCard key={member.role} member={member} index={index} />
+            <TeamCard key={member.initials} member={member} index={index} />
           ))}
         </ul>
 

@@ -115,7 +115,7 @@ const INDUSTRIES: Industry[] = [
 ];
 
 /*
-  The firm's previous name, substituted in brackets.
+  Two substitutions, both in brackets.
 
   Several reviewers wrote "Stellar Accounting", which is what the firm was
   called when they wrote it. Silently swapping that for "Fincera" would edit a
@@ -123,8 +123,13 @@ const INDUSTRIES: Industry[] = [
   Square brackets are the ordinary convention for an editorial substitution:
   the reader can see the word was changed, the sentence still says what the
   reviewer meant, and nothing is passed off as something it is not.
+
+  The other bracketed substitution — the founder's name, removed at his
+  request — is stored in `google-reviews.ts` instead of being applied here,
+  because this is a client component and an unsubstituted string would ship in
+  the bundle. Same convention, done one step earlier.
 */
-function withCurrentName(quote: string) {
+function displayQuote(quote: string) {
   return quote.replace(/Stellar Accounting|Stellar/g, "[Fincera]");
 }
 
@@ -240,8 +245,9 @@ export function ProofSection() {
           </h2>
           <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-white/60 sm:text-lg">
             Every quote is a client&rsquo;s own words from our Google Business
-            Profile. Where one names our previous brand, Stellar Accounting, we
-            show [Fincera] in its place &mdash; same team, same service.
+            Profile. Anything in square brackets is ours, not theirs &mdash; our
+            previous brand name, and a name we were asked to leave off the
+            site. Same team, same service.
           </p>
         </div>
 
@@ -376,7 +382,7 @@ export function ProofSection() {
 
             <blockquote className="lg:border-l lg:border-white/12 lg:pl-16">
               <p className="font-display max-w-[60ch] text-pretty text-lg leading-snug text-balance text-white sm:text-xl lg:text-[1.6rem] lg:leading-[1.4]">
-                &ldquo;{review ? withCurrentName(review.quote) : ""}&rdquo;
+                &ldquo;{review ? displayQuote(review.quote) : ""}&rdquo;
               </p>
             </blockquote>
           </figure>

@@ -31,23 +31,32 @@ import { cn } from "@/lib/utils";
 /**
  * Skin, hair, beard and glasses, per seat.
  *
- * Eight combinations rather than eight drawings: four hair silhouettes crossed
+ * Ten combinations rather than ten drawings: four hair silhouettes crossed
  * with tone, facial hair and eyewear give every card a distinct figure without
- * eight hand-authored heads, and without any of them drifting out of the one
- * drawing style. Tones sit in a warm mid-brown range with real spread across
- * it, because a row of identically-coloured figures reads as one person
- * repeated rather than as a team.
+ * ten hand-authored heads, and without any of them drifting out of the one
+ * drawing style. Tones carry real spread across the range, because a row of
+ * identically-coloured figures reads as one person repeated rather than as a
+ * team.
+ *
+ * The order matches `team.members` in site-config: entry n draws seat n, so
+ * reordering the bench means reordering this list with it.
  */
 const FIGURES = [
-  { skin: "oklch(0.62 0.055 58)", hair: "oklch(0.2 0.02 40)", style: 0, beard: true, glasses: true },
   { skin: "oklch(0.68 0.06 60)", hair: "oklch(0.24 0.025 45)", style: 0, beard: false, glasses: false },
+  { skin: "oklch(0.85 0.03 64)", hair: "oklch(0.42 0.05 66)", style: 0, beard: false, glasses: false },
+  { skin: "oklch(0.82 0.028 60)", hair: "oklch(0.3 0.022 52)", style: 0, beard: false, glasses: true },
+  { skin: "oklch(0.87 0.026 68)", hair: "oklch(0.6 0.07 74)", style: 3, beard: true, glasses: false },
   { skin: "oklch(0.71 0.055 58)", hair: "oklch(0.22 0.02 40)", style: 1, beard: false, glasses: false },
-  { skin: "oklch(0.58 0.06 55)", hair: "oklch(0.19 0.018 38)", style: 3, beard: true, glasses: false },
-  { skin: "oklch(0.74 0.05 62)", hair: "oklch(0.26 0.03 42)", style: 2, beard: false, glasses: false },
-  { skin: "oklch(0.65 0.058 56)", hair: "oklch(0.3 0.035 48)", style: 0, beard: false, glasses: true },
   { skin: "oklch(0.69 0.052 60)", hair: "oklch(0.21 0.02 40)", style: 1, beard: false, glasses: true },
+  { skin: "oklch(0.58 0.06 55)", hair: "oklch(0.19 0.018 38)", style: 3, beard: true, glasses: false },
+  { skin: "oklch(0.65 0.058 56)", hair: "oklch(0.3 0.035 48)", style: 0, beard: false, glasses: true },
+  { skin: "oklch(0.74 0.05 62)", hair: "oklch(0.26 0.03 42)", style: 2, beard: false, glasses: false },
   { skin: "oklch(0.6 0.062 54)", hair: "oklch(0.23 0.024 44)", style: 3, beard: true, glasses: false },
 ] as const;
+
+/** Blink cycle and its offset, per seat — coprime-ish so no two cards blink together. */
+const BLINK_SECONDS = [6.7, 8.3, 7.1, 9.7, 7.9, 8.9, 6.1, 9.1, 7.3, 8.7] as const;
+const BLINK_OFFSETS = [0, 1.9, 3.4, 0.8, 2.6, 4.1, 1.2, 3.1, 2.2, 4.6] as const;
 
 /*
   The hair, which is most of what makes one portrait a different person from
@@ -124,8 +133,8 @@ export function Portrait({
     `globals.css` because they are per-portrait values, and four near-identical
     rules is exactly the thing the stylesheet should not accumulate.
   */
-  const blink = [6.7, 8.3, 7.1, 9.7, 7.9, 8.9, 6.1, 9.1][index % 8]!;
-  const delay = [0, 1.9, 3.4, 0.8, 2.6, 4.1, 1.2, 3.1][index % 8]!;
+  const blink = BLINK_SECONDS[index % BLINK_SECONDS.length]!;
+  const delay = BLINK_OFFSETS[index % BLINK_OFFSETS.length]!;
 
   return (
     <svg

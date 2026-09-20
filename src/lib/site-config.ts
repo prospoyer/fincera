@@ -505,13 +505,15 @@ export const reviewStandard = {
 /*
   The bench.
 
-  Hamza Khan and Saad Khan are real: Hamza is named in five of the Google
-  reviews this site already publishes, which is why the Ernst & Young line
-  belongs under his card rather than anyone else's.
+  Saad Khan is the only real name on this bench. The founder's card was
+  removed at his own request, along with his name everywhere else on the site
+  (see `withCurrentName` in proof-section.tsx for the reviews that named him).
+  The firm-level Big-4 line now lives where it always did — the review-standard
+  band, the credential badges and the FAQ — and is no longer attached to a card.
 
-  ── The remaining six names are placeholders. Replace them before launch. ──
+  ── The remaining nine names are placeholders. Replace them before launch. ──
 
-  They exist because the page needed to look finished, and six cards reading
+  They exist because the page needed to look finished, and nine cards reading
   "Profile pending" did not. They are not staff, and nothing outside these
   cards asserts them:
 
@@ -531,7 +533,7 @@ export const reviewStandard = {
 export type TeamMember = {
   /** Two letters, used when there is neither a headshot nor a drawn portrait. */
   initials: string;
-  /** Real for the first two seats; placeholder for the rest. See above. */
+  /** Real for the first seat only; placeholder for the rest. See above. */
   name?: string;
   role: string;
   /** What the seat does. True of the role today, whoever ends up in it. */
@@ -552,31 +554,59 @@ export const team = {
     "Small on purpose. You are not handed to whoever is free this week — the same names sit on your books every month, and you know which one to email.",
   members: [
     {
-      initials: "HK",
-      name: "Hamza Khan",
-      role: "Founder & CPA",
-      bio: "Signs off every close. Big-4 review discipline from Ernst & Young LLP, pointed at a small company's month end instead of an audit.",
-      tint: "var(--tide)",
-    },
-    {
       initials: "SK",
       name: "Saad Khan",
       role: "Lead Bookkeeper",
       bio: "A QuickBooks ProAdvisor who learns your vendors, your payroll rhythm and the questions you ask every month. The same person, every month.",
+      tint: "var(--tide)",
+    },
+    {
+      initials: "AH",
+      name: "Andrew Hopkins",
+      role: "Senior Bookkeeper",
+      bio: "Carries a full book of monthly closes — bank and card reconciliations, clean categorisation, and the question asked in week two rather than at year end.",
       tint: "var(--sea)",
+    },
+    {
+      initials: "SV",
+      name: "Simon Vance",
+      role: "Senior Bookkeeper",
+      bio: "Second set of eyes before a close is signed off: reconciliation breaks, anything on the balance sheet that moved without being asked, and the fix explained in plain language.",
+      tint: "var(--moss)",
+    },
+    {
+      initials: "NR",
+      name: "Nathan Reed",
+      role: "Onboarding & Cleanup Lead",
+      bio: "Owns the first ninety days — catch-up months, a chart of accounts worth keeping, and an opening balance sheet the following closes can stand on.",
+      tint: "var(--brass)",
     },
     {
       initials: "AS",
       name: "Ayesha Siddiqui",
       role: "Client Manager",
       bio: "Owns the close calendar and the compliance dates, so filings are tracked rather than remembered and nothing lands on you as a surprise.",
-      tint: "var(--moss)",
+      tint: "var(--tide)",
+    },
+    {
+      initials: "ZI",
+      name: "Zainab Iqbal",
+      role: "Senior Accountant",
+      bio: "Takes the closes that need judgement — accruals, prepaids, intercompany activity, and the balance sheet lines a review actually stops on.",
+      tint: "var(--sea)",
     },
     {
       initials: "BA",
       name: "Bilal Ahmed",
       role: "Payroll Specialist",
       bio: "Runs the pay runs themselves — hours, deductions and on-time pay in every state you operate in, so payday stays routine.",
+      tint: "var(--moss)",
+    },
+    {
+      initials: "UR",
+      name: "Usman Raza",
+      role: "Payroll Compliance Lead",
+      bio: "Owns state payroll registrations and the year-end W-2 and 1099 cycle, and keeps the deadline calendar that stops any of it arriving as a surprise.",
       tint: "var(--brass)",
     },
     {
@@ -587,25 +617,11 @@ export const team = {
       tint: "var(--tide)",
     },
     {
-      initials: "UR",
-      name: "Usman Raza",
-      role: "Payroll Compliance Lead",
-      bio: "Owns state payroll registrations and the year-end W-2 and 1099 cycle, and keeps the deadline calendar that stops any of it arriving as a surprise.",
-      tint: "var(--sea)",
-    },
-    {
-      initials: "ZI",
-      name: "Zainab Iqbal",
-      role: "Senior Accountant",
-      bio: "Takes the closes that need judgement — accruals, prepaids, intercompany activity, and the balance sheet lines a review actually stops on.",
-      tint: "var(--moss)",
-    },
-    {
       initials: "OF",
       name: "Omar Farooq",
       role: "CFO Advisory",
       bio: "Turns a closed month into a forecast: cash runway, scenario models, and the board or lender pack that has to stand up to being questioned.",
-      tint: "var(--brass)",
+      tint: "var(--sea)",
     },
   ] satisfies TeamMember[],
 } as const;
